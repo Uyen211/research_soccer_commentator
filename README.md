@@ -119,3 +119,4 @@ Chi tiết xem tại [`KAGGLE_PIPELINE_REPORT.md`](Temporally_Aware_Pooling/KAGG
 * Baseline Model: [sn-caption (CVPR 2023)](https://github.com/SoccerNet/sn-caption).
 * DeLTA Lab Solution: [gladuz/soccernet-caption-deltalab](https://github.com/gladuz/soccernet-caption-deltalab).
 * GPT Language Model: [nanoGPT by Andrej Karpathy](https://github.com/karpathy/nanoGPT).
+
