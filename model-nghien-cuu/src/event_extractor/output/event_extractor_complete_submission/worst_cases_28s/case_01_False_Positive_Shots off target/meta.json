@@ -1,0 +1,12 @@
+{
+  "type": "False Positive",
+  "game": "england_epl/2016-2017/2017-05-13 - 14-30 Manchester City 2 - 1 Leicester",
+  "label": "Shots off target",
+  "half": "1",
+  "pred_time": 2125.670576171875,
+  "confidence": 0.491455078125,
+  "severity": 0.491455078125,
+  "window_start_sec": 2111.670576171875,
+  "window_end_sec": 2139.670576171875,
+  "center_sec": 2125.670576171875
+}

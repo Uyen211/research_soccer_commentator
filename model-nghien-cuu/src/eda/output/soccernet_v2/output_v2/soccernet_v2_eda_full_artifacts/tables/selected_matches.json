@@ -1,0 +1,28 @@
+{
+  "selected_matches": [
+    "spain_laliga/2015-2016/2015-12-20 - 18-00 Real Madrid 1 - 0 Rayo Vallecano",
+    "spain_laliga/2016-2017/2017-05-21 - 21-00 Barcelona 4 - 2 Eibar"
+  ],
+  "details": [
+    {
+      "match_id": "spain_laliga/2015-2016/2015-12-20 - 18-00 Real Madrid 1 - 0 Rayo Vallecano",
+      "unique_classes": 17,
+      "total_events": 264,
+      "red_cards": 2,
+      "penalties": 1,
+      "goals": 12,
+      "unshown_cnt": 58,
+      "rare_score": 20
+    },
+    {
+      "match_id": "spain_laliga/2016-2017/2017-05-21 - 21-00 Barcelona 4 - 2 Eibar",
+      "unique_classes": 16,
+      "total_events": 208,
+      "red_cards": 2,
+      "penalties": 2,
+      "goals": 8,
+      "unshown_cnt": 25,
+      "rare_score": 18
+    }
+  ]
+}

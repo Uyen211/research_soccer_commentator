@@ -1,0 +1,21 @@
+{
+  "accuracy": {
+    "tight_map_1s": 0.0,
+    "average_map": 0.006694560669456067,
+    "total_gt": 237,
+    "total_preds": 2
+  },
+  "total_windows_processed": 415,
+  "simulated_match_duration_sec": 415.0,
+  "total_wall_time_sec": 930.9369333410067,
+  "realtime_factor_xrt": 0.44578744825454625,
+  "effective_processing_fps": 5.349449379054555,
+  "peak_vram_allocated_mb": 9344.47314453125,
+  "per_window_latency_ms": {
+    "mean": 2243.221526122908,
+    "std": 227.9198278778323,
+    "median_p50": 2302.8003699946566,
+    "p95": 2549.3336161031034,
+    "p99": 2614.5692943022004
+  }
+}

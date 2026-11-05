@@ -1,0 +1,37 @@
+# Environment variables and secrets (CRITICAL)
+.env
+*.env
+.env.*
+access_token
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Large datasets & raw videos
+soccernet_data/
+videos/
+*.mkv
+*.mp4
+*.avi
+*.zip
+*.tar
+*.gz
+*.npy
+
+# Temporary and log files
+*.log
+src/debug_log/
+.system_generated/

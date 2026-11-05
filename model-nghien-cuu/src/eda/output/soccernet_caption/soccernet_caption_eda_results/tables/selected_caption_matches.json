@@ -1,0 +1,38 @@
+[
+  {
+    "match_id": "europe_uefa-champions-league/2014-2015/2014-12-09 - 22-45 Galatasaray 1 - 4 Arsenal",
+    "tournament": "europe_uefa-champions-league",
+    "season": "2014-2015",
+    "match_name": "2014-12-09 - 22-45 Galatasaray 1 - 4 Arsenal",
+    "total_captions": 145,
+    "total_entities": 329,
+    "bursts_5s": 21,
+    "key_moments": 0,
+    "unique_contexts": 9,
+    "Criterion": "Trận A (Đa dạng Thực thể)"
+  },
+  {
+    "match_id": "europe_uefa-champions-league/2015-2016/2015-11-24 - 22-45 Maccabi Tel Aviv 0 - 4 Chelsea",
+    "tournament": "europe_uefa-champions-league",
+    "season": "2015-2016",
+    "match_name": "2015-11-24 - 22-45 Maccabi Tel Aviv 0 - 4 Chelsea",
+    "total_captions": 104,
+    "total_entities": 241,
+    "bursts_5s": 20,
+    "key_moments": 0,
+    "unique_contexts": 9,
+    "Criterion": "Trận B (Mật độ Dày & Dồn dập)"
+  },
+  {
+    "match_id": "europe_uefa-champions-league/2016-2017/2016-10-19 - 21-45 Barcelona 4 - 0 Manchester City",
+    "tournament": "europe_uefa-champions-league",
+    "season": "2016-2017",
+    "match_name": "2016-10-19 - 21-45 Barcelona 4 - 0 Manchester City",
+    "total_captions": 78,
+    "total_entities": 172,
+    "bursts_5s": 9,
+    "key_moments": 0,
+    "unique_contexts": 13,
+    "Criterion": "Trận C (Khoảnh khắc Then chốt & Biến cố)"
+  }
+]

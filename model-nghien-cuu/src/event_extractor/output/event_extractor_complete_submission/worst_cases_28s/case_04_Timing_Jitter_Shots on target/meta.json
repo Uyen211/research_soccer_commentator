@@ -1,0 +1,14 @@
+{
+  "type": "Timing Jitter",
+  "game": "england_epl/2016-2017/2017-05-13 - 14-30 Manchester City 2 - 1 Leicester",
+  "label": "Shots on target",
+  "half": "1",
+  "pred_time": 2125.6759765625,
+  "gt_time": 2124.287,
+  "delta_sec": 1.3889765625003747,
+  "confidence": 0.50390625,
+  "severity": 1.3889765625003747,
+  "window_start_sec": 2110.287,
+  "window_end_sec": 2138.287,
+  "center_sec": 2124.287
+}

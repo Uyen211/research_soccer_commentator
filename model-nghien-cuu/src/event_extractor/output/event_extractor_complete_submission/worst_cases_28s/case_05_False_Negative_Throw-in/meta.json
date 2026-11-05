@@ -1,0 +1,11 @@
+{
+  "type": "False Negative",
+  "game": "england_epl/2016-2017/2017-05-13 - 14-30 Manchester City 2 - 1 Leicester",
+  "label": "Throw-in",
+  "half": "1",
+  "gt_time": 24.799,
+  "severity": 1.0,
+  "window_start_sec": 10.799,
+  "window_end_sec": 38.799,
+  "center_sec": 24.799
+}

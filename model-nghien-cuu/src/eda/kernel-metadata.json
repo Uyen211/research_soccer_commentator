@@ -1,0 +1,14 @@
+{
+  "id": "elysia211/soccernet-v2-event-extraction-eda",
+  "title": "SoccerNet v2 Event Extraction EDA",
+  "code_file": "soccernet_v2_eda.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

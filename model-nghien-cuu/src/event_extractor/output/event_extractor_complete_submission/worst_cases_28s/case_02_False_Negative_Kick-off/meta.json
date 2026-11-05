@@ -1,0 +1,11 @@
+{
+  "type": "False Negative",
+  "game": "england_epl/2016-2017/2017-05-13 - 14-30 Manchester City 2 - 1 Leicester",
+  "label": "Kick-off",
+  "half": "1",
+  "gt_time": 0.0,
+  "severity": 1.0,
+  "window_start_sec": 0.0,
+  "window_end_sec": 28.0,
+  "center_sec": 0.0
+}

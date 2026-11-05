@@ -1,0 +1,70 @@
+# Environment & Secrets
+.env
+*.env
+.env.*
+access_token
+
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Python Cache & Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# Experiments, Logs & Tracking
+wandb/
+*.log
+.system_generated/
+src/debug_log/
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Datasets, Video & Large Binary Data
+soccernet_data/
+videos/
+*.mkv
+*.mp4
+*.avi
+*.npy
+*.npz
+*.zip
+*.tar
+*.gz
+
+# Heavy Machine Learning Model Checkpoints (>50MB/100MB)
+*.pth.tar
+**/models/*.pth.tar
+**/models/*.tar
+**/models/*.pth
+**/models/*.pt
+**/models/*.bin

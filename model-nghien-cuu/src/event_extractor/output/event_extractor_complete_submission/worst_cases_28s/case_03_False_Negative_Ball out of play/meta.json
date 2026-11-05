@@ -1,0 +1,11 @@
+{
+  "type": "False Negative",
+  "game": "england_epl/2016-2017/2017-05-13 - 14-30 Manchester City 2 - 1 Leicester",
+  "label": "Ball out of play",
+  "half": "1",
+  "gt_time": 22.776,
+  "severity": 1.0,
+  "window_start_sec": 8.776,
+  "window_end_sec": 36.775999999999996,
+  "center_sec": 22.776
+}

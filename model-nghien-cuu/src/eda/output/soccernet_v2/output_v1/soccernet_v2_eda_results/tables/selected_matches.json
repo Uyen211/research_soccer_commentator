@@ -1,0 +1,38 @@
+[
+  {
+    "match_id": "spain_laliga/2015-2016/2015-12-20 - 18-00 Real Madrid 1 - 0 Rayo Vallecano",
+    "tournament": "spain_laliga",
+    "season": "2015-2016",
+    "total_events": 264,
+    "unique_classes": 17,
+    "bursts_5s": 94,
+    "has_red_card": true,
+    "has_penalty": true,
+    "num_goals": 12,
+    "Criterion": "Trận A (Đa dạng nhãn)"
+  },
+  {
+    "match_id": "spain_laliga/2014-2015/2015-05-09 - 21-00 Real Madrid 2 - 2 Valencia",
+    "tournament": "spain_laliga",
+    "season": "2014-2015",
+    "total_events": 273,
+    "unique_classes": 15,
+    "bursts_5s": 116,
+    "has_red_card": false,
+    "has_penalty": true,
+    "num_goals": 4,
+    "Criterion": "Trận B (Mật độ dày dặc)"
+  },
+  {
+    "match_id": "europe_uefa-champions-league/2014-2015/2015-03-11 - 22-45 Bayern Munich 7 - 0 Shakhtar Donetsk",
+    "tournament": "europe_uefa-champions-league",
+    "season": "2014-2015",
+    "total_events": 221,
+    "unique_classes": 15,
+    "bursts_5s": 75,
+    "has_red_card": true,
+    "has_penalty": true,
+    "num_goals": 12,
+    "Criterion": "Trận C (Biến cố hiếm)"
+  }
+]
