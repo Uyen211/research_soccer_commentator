@@ -1,0 +1,999 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2016-09-20 - 21-45 AC Milan 2 - 0 Lazio",
+    "predictions": [
+        {
+            "gameTime": "1 - 00:18",
+            "label": "comments",
+            "position": "18000",
+            "half": "1",
+            "confidence": "0.9321"
+        },
+        {
+            "gameTime": "1 - 00:44",
+            "label": "comments",
+            "position": "44000",
+            "half": "1",
+            "confidence": "0.9364"
+        },
+        {
+            "gameTime": "1 - 01:18",
+            "label": "comments",
+            "position": "78000",
+            "half": "1",
+            "confidence": "0.9445"
+        },
+        {
+            "gameTime": "1 - 01:53",
+            "label": "comments",
+            "position": "113000",
+            "half": "1",
+            "confidence": "0.9864"
+        },
+        {
+            "gameTime": "1 - 02:27",
+            "label": "comments",
+            "position": "147000",
+            "half": "1",
+            "confidence": "0.9876"
+        },
+        {
+            "gameTime": "1 - 03:14",
+            "label": "comments",
+            "position": "194000",
+            "half": "1",
+            "confidence": "0.9414"
+        },
+        {
+            "gameTime": "1 - 03:54",
+            "label": "comments",
+            "position": "234000",
+            "half": "1",
+            "confidence": "0.9626"
+        },
+        {
+            "gameTime": "1 - 04:19",
+            "label": "comments",
+            "position": "259000",
+            "half": "1",
+            "confidence": "0.8984"
+        },
+        {
+            "gameTime": "1 - 04:45",
+            "label": "comments",
+            "position": "285000",
+            "half": "1",
+            "confidence": "0.9778"
+        },
+        {
+            "gameTime": "1 - 05:14",
+            "label": "comments",
+            "position": "314000",
+            "half": "1",
+            "confidence": "0.9186"
+        },
+        {
+            "gameTime": "1 - 05:50",
+            "label": "comments",
+            "position": "350000",
+            "half": "1",
+            "confidence": "0.9854"
+        },
+        {
+            "gameTime": "1 - 06:38",
+            "label": "comments",
+            "position": "398000",
+            "half": "1",
+            "confidence": "0.9789"
+        },
+        {
+            "gameTime": "1 - 07:13",
+            "label": "comments",
+            "position": "433000",
+            "half": "1",
+            "confidence": "0.9867"
+        },
+        {
+            "gameTime": "1 - 08:17",
+            "label": "comments",
+            "position": "497000",
+            "half": "1",
+            "confidence": "0.9873"
+        },
+        {
+            "gameTime": "1 - 09:04",
+            "label": "comments",
+            "position": "544000",
+            "half": "1",
+            "confidence": "0.9529"
+        },
+        {
+            "gameTime": "1 - 09:24",
+            "label": "comments",
+            "position": "564000",
+            "half": "1",
+            "confidence": "0.9652"
+        },
+        {
+            "gameTime": "1 - 09:49",
+            "label": "comments",
+            "position": "589000",
+            "half": "1",
+            "confidence": "0.9835"
+        },
+        {
+            "gameTime": "1 - 10:18",
+            "label": "comments",
+            "position": "618000",
+            "half": "1",
+            "confidence": "0.9828"
+        },
+        {
+            "gameTime": "1 - 10:58",
+            "label": "comments",
+            "position": "658000",
+            "half": "1",
+            "confidence": "0.9700"
+        },
+        {
+            "gameTime": "1 - 11:58",
+            "label": "comments",
+            "position": "718000",
+            "half": "1",
+            "confidence": "0.9744"
+        },
+        {
+            "gameTime": "1 - 12:48",
+            "label": "comments",
+            "position": "768000",
+            "half": "1",
+            "confidence": "0.9409"
+        },
+        {
+            "gameTime": "1 - 13:26",
+            "label": "comments",
+            "position": "806000",
+            "half": "1",
+            "confidence": "0.9874"
+        },
+        {
+            "gameTime": "1 - 14:03",
+            "label": "comments",
+            "position": "843000",
+            "half": "1",
+            "confidence": "0.9443"
+        },
+        {
+            "gameTime": "1 - 14:51",
+            "label": "comments",
+            "position": "891000",
+            "half": "1",
+            "confidence": "0.9868"
+        },
+        {
+            "gameTime": "1 - 15:45",
+            "label": "comments",
+            "position": "945000",
+            "half": "1",
+            "confidence": "0.8950"
+        },
+        {
+            "gameTime": "1 - 17:01",
+            "label": "comments",
+            "position": "1021000",
+            "half": "1",
+            "confidence": "0.8940"
+        },
+        {
+            "gameTime": "1 - 17:29",
+            "label": "comments",
+            "position": "1049000",
+            "half": "1",
+            "confidence": "0.9645"
+        },
+        {
+            "gameTime": "1 - 18:19",
+            "label": "comments",
+            "position": "1099000",
+            "half": "1",
+            "confidence": "0.9832"
+        },
+        {
+            "gameTime": "1 - 19:00",
+            "label": "comments",
+            "position": "1140000",
+            "half": "1",
+            "confidence": "0.9538"
+        },
+        {
+            "gameTime": "1 - 19:41",
+            "label": "comments",
+            "position": "1181000",
+            "half": "1",
+            "confidence": "0.9130"
+        },
+        {
+            "gameTime": "1 - 20:08",
+            "label": "comments",
+            "position": "1208000",
+            "half": "1",
+            "confidence": "0.9884"
+        },
+        {
+            "gameTime": "1 - 21:08",
+            "label": "comments",
+            "position": "1268000",
+            "half": "1",
+            "confidence": "0.9126"
+        },
+        {
+            "gameTime": "1 - 21:45",
+            "label": "comments",
+            "position": "1305000",
+            "half": "1",
+            "confidence": "0.9871"
+        },
+        {
+            "gameTime": "1 - 22:19",
+            "label": "comments",
+            "position": "1339000",
+            "half": "1",
+            "confidence": "0.9688"
+        },
+        {
+            "gameTime": "1 - 22:49",
+            "label": "comments",
+            "position": "1369000",
+            "half": "1",
+            "confidence": "0.9673"
+        },
+        {
+            "gameTime": "1 - 23:20",
+            "label": "comments",
+            "position": "1400000",
+            "half": "1",
+            "confidence": "0.9379"
+        },
+        {
+            "gameTime": "1 - 24:21",
+            "label": "comments",
+            "position": "1461000",
+            "half": "1",
+            "confidence": "0.9729"
+        },
+        {
+            "gameTime": "1 - 24:42",
+            "label": "comments",
+            "position": "1482000",
+            "half": "1",
+            "confidence": "0.8895"
+        },
+        {
+            "gameTime": "1 - 25:02",
+            "label": "comments",
+            "position": "1502000",
+            "half": "1",
+            "confidence": "0.9179"
+        },
+        {
+            "gameTime": "1 - 25:26",
+            "label": "comments",
+            "position": "1526000",
+            "half": "1",
+            "confidence": "0.8082"
+        },
+        {
+            "gameTime": "1 - 26:16",
+            "label": "comments",
+            "position": "1576000",
+            "half": "1",
+            "confidence": "0.9876"
+        },
+        {
+            "gameTime": "1 - 27:14",
+            "label": "comments",
+            "position": "1634000",
+            "half": "1",
+            "confidence": "0.9703"
+        },
+        {
+            "gameTime": "1 - 27:57",
+            "label": "comments",
+            "position": "1677000",
+            "half": "1",
+            "confidence": "0.9561"
+        },
+        {
+            "gameTime": "1 - 28:24",
+            "label": "comments",
+            "position": "1704000",
+            "half": "1",
+            "confidence": "0.9272"
+        },
+        {
+            "gameTime": "1 - 29:13",
+            "label": "comments",
+            "position": "1753000",
+            "half": "1",
+            "confidence": "0.9873"
+        },
+        {
+            "gameTime": "1 - 29:51",
+            "label": "comments",
+            "position": "1791000",
+            "half": "1",
+            "confidence": "0.9878"
+        },
+        {
+            "gameTime": "1 - 30:46",
+            "label": "comments",
+            "position": "1846000",
+            "half": "1",
+            "confidence": "0.9652"
+        },
+        {
+            "gameTime": "1 - 31:12",
+            "label": "comments",
+            "position": "1872000",
+            "half": "1",
+            "confidence": "0.9716"
+        },
+        {
+            "gameTime": "1 - 32:26",
+            "label": "comments",
+            "position": "1946000",
+            "half": "1",
+            "confidence": "0.9694"
+        },
+        {
+            "gameTime": "1 - 32:58",
+            "label": "comments",
+            "position": "1978000",
+            "half": "1",
+            "confidence": "0.9454"
+        },
+        {
+            "gameTime": "1 - 33:42",
+            "label": "comments",
+            "position": "2022000",
+            "half": "1",
+            "confidence": "0.9868"
+        },
+        {
+            "gameTime": "1 - 34:20",
+            "label": "comments",
+            "position": "2060000",
+            "half": "1",
+            "confidence": "0.9269"
+        },
+        {
+            "gameTime": "1 - 35:02",
+            "label": "comments",
+            "position": "2102000",
+            "half": "1",
+            "confidence": "0.9748"
+        },
+        {
+            "gameTime": "1 - 35:45",
+            "label": "comments",
+            "position": "2145000",
+            "half": "1",
+            "confidence": "0.8711"
+        },
+        {
+            "gameTime": "1 - 36:44",
+            "label": "comments",
+            "position": "2204000",
+            "half": "1",
+            "confidence": "0.9204"
+        },
+        {
+            "gameTime": "1 - 37:44",
+            "label": "comments",
+            "position": "2264000",
+            "half": "1",
+            "confidence": "0.9752"
+        },
+        {
+            "gameTime": "1 - 38:03",
+            "label": "comments",
+            "position": "2283000",
+            "half": "1",
+            "confidence": "0.9581"
+        },
+        {
+            "gameTime": "1 - 38:59",
+            "label": "comments",
+            "position": "2339000",
+            "half": "1",
+            "confidence": "0.9546"
+        },
+        {
+            "gameTime": "1 - 39:27",
+            "label": "comments",
+            "position": "2367000",
+            "half": "1",
+            "confidence": "0.9830"
+        },
+        {
+            "gameTime": "1 - 40:49",
+            "label": "comments",
+            "position": "2449000",
+            "half": "1",
+            "confidence": "0.9014"
+        },
+        {
+            "gameTime": "1 - 41:21",
+            "label": "comments",
+            "position": "2481000",
+            "half": "1",
+            "confidence": "0.8628"
+        },
+        {
+            "gameTime": "1 - 41:42",
+            "label": "comments",
+            "position": "2502000",
+            "half": "1",
+            "confidence": "0.9058"
+        },
+        {
+            "gameTime": "1 - 42:12",
+            "label": "comments",
+            "position": "2532000",
+            "half": "1",
+            "confidence": "0.9876"
+        },
+        {
+            "gameTime": "1 - 43:01",
+            "label": "comments",
+            "position": "2581000",
+            "half": "1",
+            "confidence": "0.9714"
+        },
+        {
+            "gameTime": "1 - 43:40",
+            "label": "comments",
+            "position": "2620000",
+            "half": "1",
+            "confidence": "0.8881"
+        },
+        {
+            "gameTime": "1 - 44:10",
+            "label": "comments",
+            "position": "2650000",
+            "half": "1",
+            "confidence": "0.9575"
+        },
+        {
+            "gameTime": "1 - 44:46",
+            "label": "comments",
+            "position": "2686000",
+            "half": "1",
+            "confidence": "0.8563"
+        },
+        {
+            "gameTime": "1 - 45:13",
+            "label": "comments",
+            "position": "2713000",
+            "half": "1",
+            "confidence": "0.9154"
+        },
+        {
+            "gameTime": "1 - 45:56",
+            "label": "comments",
+            "position": "2756000",
+            "half": "1",
+            "confidence": "0.9775"
+        },
+        {
+            "gameTime": "2 - 00:04",
+            "label": "comments",
+            "position": "4000",
+            "half": "2",
+            "confidence": "0.9250"
+        },
+        {
+            "gameTime": "2 - 00:39",
+            "label": "comments",
+            "position": "39000",
+            "half": "2",
+            "confidence": "0.9663"
+        },
+        {
+            "gameTime": "2 - 01:12",
+            "label": "comments",
+            "position": "72000",
+            "half": "2",
+            "confidence": "0.9877"
+        },
+        {
+            "gameTime": "2 - 01:50",
+            "label": "comments",
+            "position": "110000",
+            "half": "2",
+            "confidence": "0.9730"
+        },
+        {
+            "gameTime": "2 - 03:12",
+            "label": "comments",
+            "position": "192000",
+            "half": "2",
+            "confidence": "0.9770"
+        },
+        {
+            "gameTime": "2 - 04:13",
+            "label": "comments",
+            "position": "253000",
+            "half": "2",
+            "confidence": "0.9771"
+        },
+        {
+            "gameTime": "2 - 05:02",
+            "label": "comments",
+            "position": "302000",
+            "half": "2",
+            "confidence": "0.9410"
+        },
+        {
+            "gameTime": "2 - 05:23",
+            "label": "comments",
+            "position": "323000",
+            "half": "2",
+            "confidence": "0.9527"
+        },
+        {
+            "gameTime": "2 - 05:47",
+            "label": "comments",
+            "position": "347000",
+            "half": "2",
+            "confidence": "0.8953"
+        },
+        {
+            "gameTime": "2 - 06:12",
+            "label": "comments",
+            "position": "372000",
+            "half": "2",
+            "confidence": "0.9727"
+        },
+        {
+            "gameTime": "2 - 07:01",
+            "label": "comments",
+            "position": "421000",
+            "half": "2",
+            "confidence": "0.9733"
+        },
+        {
+            "gameTime": "2 - 08:00",
+            "label": "comments",
+            "position": "480000",
+            "half": "2",
+            "confidence": "0.9535"
+        },
+        {
+            "gameTime": "2 - 08:30",
+            "label": "comments",
+            "position": "510000",
+            "half": "2",
+            "confidence": "0.8891"
+        },
+        {
+            "gameTime": "2 - 09:33",
+            "label": "comments",
+            "position": "573000",
+            "half": "2",
+            "confidence": "0.9913"
+        },
+        {
+            "gameTime": "2 - 10:09",
+            "label": "comments",
+            "position": "609000",
+            "half": "2",
+            "confidence": "0.9334"
+        },
+        {
+            "gameTime": "2 - 10:34",
+            "label": "comments",
+            "position": "634000",
+            "half": "2",
+            "confidence": "0.9901"
+        },
+        {
+            "gameTime": "2 - 11:03",
+            "label": "comments",
+            "position": "663000",
+            "half": "2",
+            "confidence": "0.9893"
+        },
+        {
+            "gameTime": "2 - 12:11",
+            "label": "comments",
+            "position": "731000",
+            "half": "2",
+            "confidence": "0.8882"
+        },
+        {
+            "gameTime": "2 - 12:39",
+            "label": "comments",
+            "position": "759000",
+            "half": "2",
+            "confidence": "0.9294"
+        },
+        {
+            "gameTime": "2 - 13:22",
+            "label": "comments",
+            "position": "802000",
+            "half": "2",
+            "confidence": "0.9006"
+        },
+        {
+            "gameTime": "2 - 13:41",
+            "label": "comments",
+            "position": "821000",
+            "half": "2",
+            "confidence": "0.9089"
+        },
+        {
+            "gameTime": "2 - 14:09",
+            "label": "comments",
+            "position": "849000",
+            "half": "2",
+            "confidence": "0.8809"
+        },
+        {
+            "gameTime": "2 - 14:46",
+            "label": "comments",
+            "position": "886000",
+            "half": "2",
+            "confidence": "0.9849"
+        },
+        {
+            "gameTime": "2 - 15:29",
+            "label": "comments",
+            "position": "929000",
+            "half": "2",
+            "confidence": "0.8435"
+        },
+        {
+            "gameTime": "2 - 15:50",
+            "label": "comments",
+            "position": "950000",
+            "half": "2",
+            "confidence": "0.8651"
+        },
+        {
+            "gameTime": "2 - 16:10",
+            "label": "comments",
+            "position": "970000",
+            "half": "2",
+            "confidence": "0.8922"
+        },
+        {
+            "gameTime": "2 - 16:44",
+            "label": "comments",
+            "position": "1004000",
+            "half": "2",
+            "confidence": "0.9170"
+        },
+        {
+            "gameTime": "2 - 17:08",
+            "label": "comments",
+            "position": "1028000",
+            "half": "2",
+            "confidence": "0.8826"
+        },
+        {
+            "gameTime": "2 - 17:24",
+            "label": "comments",
+            "position": "1044000",
+            "half": "2",
+            "confidence": "0.9002"
+        },
+        {
+            "gameTime": "2 - 18:03",
+            "label": "comments",
+            "position": "1083000",
+            "half": "2",
+            "confidence": "0.9267"
+        },
+        {
+            "gameTime": "2 - 18:54",
+            "label": "comments",
+            "position": "1134000",
+            "half": "2",
+            "confidence": "0.9331"
+        },
+        {
+            "gameTime": "2 - 19:18",
+            "label": "comments",
+            "position": "1158000",
+            "half": "2",
+            "confidence": "0.9076"
+        },
+        {
+            "gameTime": "2 - 19:43",
+            "label": "comments",
+            "position": "1183000",
+            "half": "2",
+            "confidence": "0.9441"
+        },
+        {
+            "gameTime": "2 - 20:02",
+            "label": "comments",
+            "position": "1202000",
+            "half": "2",
+            "confidence": "0.7808"
+        },
+        {
+            "gameTime": "2 - 21:11",
+            "label": "comments",
+            "position": "1271000",
+            "half": "2",
+            "confidence": "0.9725"
+        },
+        {
+            "gameTime": "2 - 21:53",
+            "label": "comments",
+            "position": "1313000",
+            "half": "2",
+            "confidence": "0.8705"
+        },
+        {
+            "gameTime": "2 - 22:49",
+            "label": "comments",
+            "position": "1369000",
+            "half": "2",
+            "confidence": "0.9599"
+        },
+        {
+            "gameTime": "2 - 23:17",
+            "label": "comments",
+            "position": "1397000",
+            "half": "2",
+            "confidence": "0.9307"
+        },
+        {
+            "gameTime": "2 - 24:05",
+            "label": "comments",
+            "position": "1445000",
+            "half": "2",
+            "confidence": "0.9741"
+        },
+        {
+            "gameTime": "2 - 24:42",
+            "label": "comments",
+            "position": "1482000",
+            "half": "2",
+            "confidence": "0.9729"
+        },
+        {
+            "gameTime": "2 - 25:09",
+            "label": "comments",
+            "position": "1509000",
+            "half": "2",
+            "confidence": "0.7623"
+        },
+        {
+            "gameTime": "2 - 25:31",
+            "label": "comments",
+            "position": "1531000",
+            "half": "2",
+            "confidence": "0.7794"
+        },
+        {
+            "gameTime": "2 - 26:08",
+            "label": "comments",
+            "position": "1568000",
+            "half": "2",
+            "confidence": "0.9832"
+        },
+        {
+            "gameTime": "2 - 26:36",
+            "label": "comments",
+            "position": "1596000",
+            "half": "2",
+            "confidence": "0.9899"
+        },
+        {
+            "gameTime": "2 - 27:15",
+            "label": "comments",
+            "position": "1635000",
+            "half": "2",
+            "confidence": "0.8318"
+        },
+        {
+            "gameTime": "2 - 28:38",
+            "label": "comments",
+            "position": "1718000",
+            "half": "2",
+            "confidence": "0.9174"
+        },
+        {
+            "gameTime": "2 - 29:18",
+            "label": "comments",
+            "position": "1758000",
+            "half": "2",
+            "confidence": "0.9612"
+        },
+        {
+            "gameTime": "2 - 29:46",
+            "label": "comments",
+            "position": "1786000",
+            "half": "2",
+            "confidence": "0.9733"
+        },
+        {
+            "gameTime": "2 - 30:21",
+            "label": "comments",
+            "position": "1821000",
+            "half": "2",
+            "confidence": "0.8675"
+        },
+        {
+            "gameTime": "2 - 30:52",
+            "label": "comments",
+            "position": "1852000",
+            "half": "2",
+            "confidence": "0.8407"
+        },
+        {
+            "gameTime": "2 - 31:30",
+            "label": "comments",
+            "position": "1890000",
+            "half": "2",
+            "confidence": "0.9377"
+        },
+        {
+            "gameTime": "2 - 32:01",
+            "label": "comments",
+            "position": "1921000",
+            "half": "2",
+            "confidence": "0.9495"
+        },
+        {
+            "gameTime": "2 - 32:19",
+            "label": "comments",
+            "position": "1939000",
+            "half": "2",
+            "confidence": "0.9719"
+        },
+        {
+            "gameTime": "2 - 32:39",
+            "label": "comments",
+            "position": "1959000",
+            "half": "2",
+            "confidence": "0.8505"
+        },
+        {
+            "gameTime": "2 - 33:09",
+            "label": "comments",
+            "position": "1989000",
+            "half": "2",
+            "confidence": "0.9241"
+        },
+        {
+            "gameTime": "2 - 33:32",
+            "label": "comments",
+            "position": "2012000",
+            "half": "2",
+            "confidence": "0.9828"
+        },
+        {
+            "gameTime": "2 - 34:11",
+            "label": "comments",
+            "position": "2051000",
+            "half": "2",
+            "confidence": "0.9083"
+        },
+        {
+            "gameTime": "2 - 34:47",
+            "label": "comments",
+            "position": "2087000",
+            "half": "2",
+            "confidence": "0.9699"
+        },
+        {
+            "gameTime": "2 - 35:30",
+            "label": "comments",
+            "position": "2130000",
+            "half": "2",
+            "confidence": "0.9708"
+        },
+        {
+            "gameTime": "2 - 36:16",
+            "label": "comments",
+            "position": "2176000",
+            "half": "2",
+            "confidence": "0.9739"
+        },
+        {
+            "gameTime": "2 - 36:48",
+            "label": "comments",
+            "position": "2208000",
+            "half": "2",
+            "confidence": "0.9336"
+        },
+        {
+            "gameTime": "2 - 37:13",
+            "label": "comments",
+            "position": "2233000",
+            "half": "2",
+            "confidence": "0.9840"
+        },
+        {
+            "gameTime": "2 - 37:41",
+            "label": "comments",
+            "position": "2261000",
+            "half": "2",
+            "confidence": "0.8706"
+        },
+        {
+            "gameTime": "2 - 37:59",
+            "label": "comments",
+            "position": "2279000",
+            "half": "2",
+            "confidence": "0.8582"
+        },
+        {
+            "gameTime": "2 - 38:22",
+            "label": "comments",
+            "position": "2302000",
+            "half": "2",
+            "confidence": "0.8921"
+        },
+        {
+            "gameTime": "2 - 39:41",
+            "label": "comments",
+            "position": "2381000",
+            "half": "2",
+            "confidence": "0.9882"
+        },
+        {
+            "gameTime": "2 - 40:42",
+            "label": "comments",
+            "position": "2442000",
+            "half": "2",
+            "confidence": "0.9793"
+        },
+        {
+            "gameTime": "2 - 41:19",
+            "label": "comments",
+            "position": "2479000",
+            "half": "2",
+            "confidence": "0.9457"
+        },
+        {
+            "gameTime": "2 - 41:35",
+            "label": "comments",
+            "position": "2495000",
+            "half": "2",
+            "confidence": "0.9419"
+        },
+        {
+            "gameTime": "2 - 41:57",
+            "label": "comments",
+            "position": "2517000",
+            "half": "2",
+            "confidence": "0.9667"
+        },
+        {
+            "gameTime": "2 - 43:07",
+            "label": "comments",
+            "position": "2587000",
+            "half": "2",
+            "confidence": "0.9630"
+        },
+        {
+            "gameTime": "2 - 43:37",
+            "label": "comments",
+            "position": "2617000",
+            "half": "2",
+            "confidence": "0.9826"
+        },
+        {
+            "gameTime": "2 - 44:37",
+            "label": "comments",
+            "position": "2677000",
+            "half": "2",
+            "confidence": "0.9766"
+        }
+    ]
+}

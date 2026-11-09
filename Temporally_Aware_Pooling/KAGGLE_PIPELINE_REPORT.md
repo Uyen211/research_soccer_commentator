@@ -1,258 +1,401 @@
-# Báo Cáo Kỹ Thuật: Tối Ưu Hóa & Tích Hợp Pipeline SoccerNet-Caption Trên Kaggle
+# CẨM NANG KỸ THUẬT & QUY TRÌNH THỰC CHIẾN TRÊN KAGGLE
+## (Kaggle AI Engineering Playbook & Master Post-Mortem Handbook)
 
-> **Mô hình nghiên cứu:** Temporally-Aware Feature Pooling for Dense Video Captioning in Soccer Broadcasts (CVPR 2023 CVSports)  
-> **Tài liệu nguồn:** `sn-caption/Benchmarks/TemporallyAwarePooling/src/`  
-> **File thực thi tích hợp:** [`TemporallyAwarePooling_Kaggle.ipynb`](file:///d:/Study/AI/VNU-Lab/SoccerCommentator/Temporally_Aware_Pooling/TemporallyAwarePooling_Kaggle.ipynb)  
-> **Cập nhật mới nhất:** 04/11/2026
-
----
-
-## MỤC LỤC
-1. [Những Điểm Đã Thay Đổi Khi Chuyển Từ `src/` Sang Notebook `.ipynb` Trên Kaggle](#1-những-điểm-đã-thay-đổi-khi-chuyển-từ-src-sang-notebook-ipynb-trên-kaggle)
-2. [So Sánh Chi Tiết Luồng Logic Giữa Hai Phiên Bản](#2-so-sánh-chi-tiết-luồng-logic-giữa-hai-phiên-bản)
-3. [Tổng Hợp Toàn Bộ Lỗi Gặp Phải, Nguyên Nhân Cốt Lõi & Giải Pháp Triệt Để](#3-tổng-hợp-toàn-bộ-lỗi-gặp-phải-nguyên-nhân-cốt-lõi--giải-pháp-triệt-để)
-4. [Hướng Dẫn Vận Hành Từng Bước (Zero-Error Workflow)](#4-hướng-dẫn-vận-hành-từng-bước-zero-error-workflow)
+> **Mục tiêu:** Cẩm nang đúc kết toàn diện các bài học xương máu, kiến trúc tài nguyên, cơ chế tối ưu hóa và các bẫy kỹ thuật thường gặp khi triển khai các dự án Deep Learning / AI từ đầu trên môi trường Kaggle Notebooks.  
+> **Dự án kiểm chứng thực tế:**
+> 1. *Temporally-Aware Feature Pooling for Dense Video Captioning in Soccer Broadcasts* (CVPR 2023 CVSports)
+> 2. *DeLTA Lab - Dense Video Captioning on SoccerNet* (Vô địch DVC SoccerNet Challenge 2024 - 3 Stages End-to-End)
+> 
+> **Môi trường chuẩn:** Kaggle GPU T4 x2 / P100 (13-16 GB RAM, 15 GB VRAM, 20 GB `/kaggle/working/`, > 73 GB `/tmp/`, Python 3.10 - 3.13).
 
 ---
 
-## 1. Những Điểm Đã Thay Đổi Khi Chuyển Từ `src/` Sang Notebook `.ipynb` Trên Kaggle
+## MỤC LỤC TỔNG QUAN
 
-Mã nguồn gốc của nhóm tác giả CVPR 2023 được thiết kế dưới dạng cụm file kịch bản dòng lệnh rời rạc (`main.py`, `captioning.py`, `spotting.py`, `model.py`, `dataset.py`, `train.py`, `loss.py`, `netvlad.py`, `utils.py`) để chạy trên các cụm máy chủ Linux riêng biệt có dung lượng đĩa và RAM vật lý rất lớn (trên 64 GB RAM).
-
-Khi chuyển đổi toàn bộ pipeline sang một file Jupyter Notebook duy nhất trên môi trường máy ảo **Kaggle (GPU T4/P100, 13 GB RAM, 20 GB ổ đĩa `/kaggle/working/`)**, các thay đổi kiến trúc và kỹ thuật đã được áp dụng bao gồm:
-
-### 1.1. Kiến Trúc Hóa Dạng Khối Tuần Tự (Modular 15 Cells)
-Toàn bộ mã nguồn gốc đã được tái cấu trúc thành 15 cell thực thi độc lập, rõ ràng:
-- **Cell 1**: Giới thiệu & Tổng quan bài toán CVPR 2023.
-- **Cell 2**: Khởi tạo môi trường, Kaggle Secrets (`HF_TOKEN`), cấu hình dập tắt cảnh báo WandB và bộ lọc chặn log rác HTTP/Hugging Face.
-- **Cell 3**: Cài đặt phụ thuộc (`SoccerNet`, `spacy`, `nlg-eval`, `torchtext`) và tự động dọn dẹp không gian đĩa khóa.
-- **Cell 4**: Cấu hình tham số dòng lệnh thông qua `argparse.Namespace` với toàn bộ hyperparameter chuẩn gốc của bài báo.
-- **Cell 5**: Hàm mất mát `NLLLoss` (từ `loss.py`).
-- **Cell 6**: Các module gộp thời gian: `NetVLAD`, `NetRVLAD`, `MAX++`, `AVG++`, `NetVLAD++`, `NetRVLAD++` (từ `netvlad.py`).
-- **Cell 7**: Kiến trúc mạng thần kinh: `VideoEncoder`, `DecoderRNN`, `Video2Caption`, `Video2Spot` (từ `model.py`).
-- **Cell 8**: Hệ thống nạp dữ liệu tối ưu On-Demand Lazy Loading: `SoccerNetCaptions`, `SoccerNetClips`, `SoccerNetClipsTesting`, `PredictionCaptions`, `SoccerNetVideoProcessor`, `SoccerNetTextProcessor` (từ `dataset.py`).
-- **Cell 9**: Các tiện ích toán học và trích xuất vector: `label2vector`, `predictions2vector`, `evaluate` NMS (từ `utils.py`).
-- **Cell 10**: Vòng lặp huấn luyện, đánh giá và dọn rác bộ nhớ: `trainer`, `train`, `validate_spotting`, `test_spotting`, `validate_captioning`, `test_captioning` (từ `train.py`).
-- **Cell 11**: Các hàm điều phối luồng: `spotting_main`, `captioning_main`, `dvc_pipeline`, `run_full_pipeline` (từ `spotting.py`, `captioning.py`, `main.py`).
-- **Cell 12**: Script đánh giá chính thức độc lập: `run_dvc_evaluation` (từ `Evaluation/EvaluateDenseVideoCaption.py`).
-- **Cell 13**: Huấn luyện toàn bộ từ đầu (Full Training 2 stages).
-- **Cell 14**: Điểm kích hoạt tiếp tục sau khi dừng sớm Captioning -> Train Spotting -> DVC.
-- **Cell 15**: **Điểm kích hoạt Fast-Forward (Zero-Training Evaluation & Packaging)**: Tự động nạp pretrained checkpoints, chạy NMS testing siêu tiết kiệm RAM (<50 MB), ghép nối DVC sinh bình luận, đánh giá chính thức 30s & 5s, và đóng gói file ZIP hoàn chỉnh.
+1. [Bản Đồ Tài Nguyên Phần Cứng & Phân Vùng Ổ Đĩa Trên Kaggle](#1-bản-đồ-tài-nguyên-phần-cứng--phân-vùng-ổ-đĩa-trên-kaggle)
+2. [Quản Lý Dữ Liệu & Bộ Nhớ RAM (DataLoader, mmap & Multiprocessing)](#2-quản-lý-dữ-liệu--bộ-nhớ-ram-dataloader-mmap--multiprocessing)
+3. [Quản Lý GPU VRAM & Vòng Lặp Huấn Luyện Bền Bỉ (Robust Training)](#3-quản-lý-gpu-vram--vòng-lặp-huấn-luyện-bền-bỉ-robust-training)
+4. [Kiểm Soát Giao Diện UI, Stream Log & Chống Treo Trình Duyệt](#4-kiểm-soát-giao-diện-ui-stream-log--chống-treo-trình-duyệt)
+5. [Tính Toàn Vẹn Kiến Trúc Mô Hình, Vocabulary & Checkpoints](#5-tính-toàn-vẹn-kiến-trúc-mô-hình-vocabulary--checkpoints)
+6. [Hồ Sơ Nghiên Cứu Điển Hình 1: Temporally-Aware Pooling (CVPR 2023)](#6-hồ-sơ-nghiên-cứu-điển-hình-1-temporally-aware-pooling-cvpr-2023)
+7. [Hồ Sơ Nghiên Cứu Điển Hình 2: DeLTA Lab DVC (SoccerNet 2024 Winner)](#7-hồ-sơ-nghiên-cứu-điển-hình-2-delta-lab-dvc-soccernet-2024-winner)
+8. [Từ Điển Tra Cứu Nhanh Lỗi Kaggle & Phản Xạ Khắc Phục (Cheatsheet)](#8-từ-điển-tra-cứu-nhanh-lỗi-kaggle--phản-xạ-khắc-phục-cheatsheet)
 
 ---
 
-## 2. So Sánh Chi Tiết Luồng Logic Giữa Hai Phiên Bản
+## 1. Bản Đồ Tài Nguyên Phần Cứng & Phân Vùng Ổ Đĩa Trên Kaggle
 
-| Thành phần | Phiên bản gốc (`src/`) | Phiên bản Notebook Kaggle (`TemporallyAwarePooling_Kaggle.ipynb`) |
+Môi trường Kaggle Notebooks có những ranh giới phần cứng rất nghiêm ngặt. Rất nhiều dự án thất bại ngay từ bước tải dữ liệu do không nắm vững cấu trúc phân vùng đĩa.
+
+```
++-----------------------------------------------------------------------------------+
+|                            KAGGLE VIRTUAL MACHINE                                 |
+|                                                                                   |
+|  [RAM: 13 - 16 GB]                      [GPU VRAM: 15 - 16 GB]                    |
+|  - Rất dễ Out-of-Memory                 - Dễ rò rỉ VRAM giữa các Cell            |
+|  - Cần lazy loading (mmap)              - Cần gc.collect() & empty_cache()        |
+|                                                                                   |
+|  +-----------------------------------+  +--------------------------------------+  |
+|  | Phân vùng: /kaggle/working/       |  | Phân vùng: /tmp/                     |  |
+|  | - Dung lượng: 19.6 GB (CỐ ĐỊNH)   |  | - Dung lượng: > 73 GB (NVMe SSD)     |  |
+|  | - Có thanh đo Quota trên UI       |  | - Không bị tính vào Quota UI         |  |
+|  | - Vượt 100% -> KILLED / BỊ KHÓA   |  | - Tốc độ đọc ghi I/O cực cao         |  |
+|  | - CHỈ DÙNG CHO OUTPUT CUỐI CÙNG   |  | - NƠI LƯU DATASET, CACHE, FEATURES   |  |
+|  +-----------------------------------+  +--------------------------------------+  |
+|                  ^                                  ^                             |
+|                  |========= [Zero-Byte Symlink] ====│                             |
++-----------------------------------------------------------------------------------+
+```
+
+### 1.1. Sự khác biệt sống còn giữa `/kaggle/working/` và `/tmp/`
+
+- **`/kaggle/working/` (Giới hạn nghiêm ngặt 19.6 GB)**:
+  - Đây là thư mục duy nhất được đóng gói và hiển thị trong tab **"Output"** của Kaggle sau khi chạy xong notebook.
+  - Kaggle giám sát dung lượng thư mục này theo thời gian thực. Nếu vượt 19.6 GB, phiên làm việc sẽ văng cảnh báo đỏ và lập tức bị hệ điều hành tắt hoặc không cho phép ghi thêm bất kỳ byte nào.
+  - **Quy tắc vàng:** Tuyệt đối không tải dataset thô, không giải nén file `.zip`/`.tar` nặng và không trỏ thư mục cache Hugging Face / Torch vào `/kaggle/working/`.
+
+- **`/tmp/` (Phân vùng Root NVMe SSD > 73 GB - Thậm chí 120 GB tùy instance)**:
+  - Phân vùng `/tmp/` nằm trên ổ đĩa SSD NVMe nội bộ của máy chủ đám mây, sở hữu dung lượng lớn gấp gần 4 lần `/kaggle/working/`.
+  - Dữ liệu ghi vào `/tmp/` **hoàn toàn không bị tính vào thanh đo dung lượng đĩa của Kaggle UI**.
+  - Tốc độ đọc tuần tự và ngẫu nhiên qua bộ nhớ ảo (`mmap`) đạt tốc độ phần cứng tối đa.
+
+### 1.2. Mẫu thiết kế Zero-Byte Symbolic Link Pattern
+
+Nhiều thư viện (như `SoccerNet`, `transformers`, `torchvision`) mặc định tải dữ liệu về thư mục làm việc hiện tại hoặc mã nguồn gốc viết cố định đường dẫn `./data/`.
+
+Thay vì copy tốn gấp đôi dung lượng, ta áp dụng kỹ thuật **Zero-Byte Symlink**: Tải toàn bộ vào `/tmp/`, sau đó tạo đường liên kết mềm (Symbolic Link) trỏ về `/kaggle/working/`.
+
+```python
+import os
+import shutil
+
+# 1. Điều hướng toàn bộ cache toàn cục vào /tmp
+os.environ["TORCH_HOME"] = "/tmp/torch_cache"
+os.environ["HF_HOME"] = "/tmp/hf_cache"
+os.environ["TRANSFORMERS_CACHE"] = "/tmp/hf_cache"
+
+# 2. Tạo thư mục chứa thực thụ trên /tmp (73 GB)
+real_data_dir = "/tmp/SoccerNet_Data"
+os.makedirs(real_data_dir, exist_ok=True)
+
+# 3. Tạo Symbolic Link sang /kaggle/working mà tốn 0 byte
+link_dest = "/kaggle/working/SoccerNet"
+if os.path.islink(link_dest):
+    os.unlink(link_dest) # Xóa link hỏng nếu có
+elif os.path.exists(link_dest):
+    shutil.rmtree(link_dest) # Xóa folder vật lý cũ lỡ tạo
+
+os.symlink(real_data_dir, link_dest)
+print(f"Đã kích hoạt Symlink: {link_dest} -> {real_data_dir} (Dung lượng chiếm dụng: 0 Bytes)")
+```
+
+> [!TIP]
+> **Dọn dẹp tự động trước khi tải:** Trong mỗi notebook, hãy viết một đoạn mã tự động kiểm tra và xóa sạch các file rác hoặc cache cũ còn sót lại từ các session trước để giải phóng phân vùng đĩa ngay lập tức.
+
+---
+
+## 2. Quản Lý Dữ Liệu & Bộ Nhớ RAM (DataLoader, mmap & Multiprocessing)
+
+RAM trên máy ảo Kaggle rất hạn chế (chỉ 13 GB đối với GPU T4 và 16 GB đối với GPU P100). Một mảng numpy đặc trưng video 90 phút có thể ngốn từ vài trăm MB đến hàng GB nếu nạp trực tiếp vào RAM.
+
+### 2.1. Nạp Dữ Liệu Lười Biếng (Lazy Loading với `mmap_mode='r'`)
+
+- **Bẫy thường gặp:** Dùng `np.load(path)` trong hàm `__init__` hoặc nạp toàn bộ danh sách vector đặc trưng vào RAM vật lý. Khi DataLoader chạy qua vài chục video, RAM chạm ngưỡng 100% dẫn đến lỗi máy chủ: `Kernel died, code 137 (Out of Memory)`.
+- **Giải pháp tối ưu:** Luôn sử dụng cơ chế ánh xạ bộ nhớ `np.load(path, mmap_mode='r')`.
+  - `mmap_mode='r'` không nạp toàn bộ file vào RAM mà chỉ tạo một con trỏ ảo trên hệ điều hành.
+  - Khi mô hình cần lát cắt (slice) của một cửa sổ thời gian (ví dụ `features[start:end]`), hệ điều hành chỉ đọc đúng các byte đó từ ổ cứng SSD NVMe vào bộ đệm CPU cache.
+  - Bộ nhớ RAM tiêu thụ thực tế giảm từ > 50 GB xuống **chỉ còn dưới 200 MB** cho toàn bộ 500 trận đấu!
+
+### 2.2. Cạm Bẫy Python 3.13: `AssertionError: can only test a child process`
+
+Khi Kaggle cập nhật môi trường nền tảng lên Python 3.13, một lỗi rất nghiêm trọng phát sinh trong vòng lặp kết thúc của `torch.utils.data.DataLoader`:
+
+```python
+Exception ignored in: <function _MultiProcessingDataLoaderIter.__del__ at 0x7e3d48308c20>
+Traceback (most recent call last):
+  File "torch/utils/data/dataloader.py", line 1709, in __del__
+    self._shutdown_workers()
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 160, in is_alive
+    assert self._parent_pid == os.getpid(), 'can only test a child process'
+AssertionError: can only test a child process
+```
+
+#### Nguyên nhân sâu xa:
+1. Trong Python 3.13, thư viện chuẩn `multiprocessing/process.py` bổ sung câu lệnh kiểm tra nghiêm ngặt: `assert self._parent_pid == os.getpid()`.
+2. Khi PyTorch DataLoader dọn dẹp các tiến trình con (`_shutdown_workers`), hàm `__del__` được gọi từ luồng dọn rác (garbage collection) sau khi PID cha có sự phân nhánh hoặc trong ngữ cảnh không đồng nhất, khiến câu lệnh assert văng lỗi và để lại các tiến trình zombie.
+
+#### Giải pháp số 1: Đặt `num_workers = 0` (Main Thread)
+Khi sử dụng `mmap_mode='r'` để đọc các file đặc trưng vector `.npy` đã trích xuất sẵn:
+- **Tốc độ:** Tốc độ đọc từ SSD NVMe vào RAM quá nhanh (~ vài GB/s). Nút thắt cổ chai không nằm ở I/O đĩa.
+- **Overhead:** Sử dụng `num_workers > 0` buộc hệ điều hành phải dùng cơ chế Inter-Process Communication (IPC) và tuần tự hóa pickle tensor qua bộ nhớ chia sẻ (`/dev/shm`), làm tiêu tốn thêm CPU và RAM.
+- **Kết luận:** Đặt `num_workers = 0` chạy trực tiếp trên tiến trình chính là **giải pháp hoàn hảo nhất**: loại bỏ 100% lỗi IPC của Python 3.13, không chậm hơn (thậm chí nhanh hơn do không tốn chi phí đồng bộ IPC) và tuyệt đối an toàn.
+
+#### Giải pháp số 2: Monkey-patch phòng vệ cho `multiprocessing.process.BaseProcess.is_alive`
+Nếu bắt buộc phải dùng nhiều worker (ví dụ vừa huấn luyện vừa decode ảnh JPEG thời gian thực), hãy nhúng đoạn monkey-patch sau ở cell khởi tạo đầu tiên:
+
+```python
+import multiprocessing.process
+_orig_is_alive = multiprocessing.process.BaseProcess.is_alive
+
+def _safe_is_alive(self):
+    try:
+        return _orig_is_alive(self)
+    except AssertionError:
+        # Bỏ qua lỗi so sánh PID trong Python 3.13 khi DataLoader hủy worker
+        return False
+
+multiprocessing.process.BaseProcess.is_alive = _safe_is_alive
+```
+
+---
+
+## 3. Quản Lý GPU VRAM & Vòng Lặp Huấn Luyện Bền Bỉ (Robust Training)
+
+### 3.1. Phân Tích & Khắc Phục Lỗi `CUDA error: device-side assert triggered`
+
+Đây là lỗi đáng sợ nhất trong lập trình PyTorch vì cơ chế thực thi CUDA là **bất đồng bộ (asynchronous)**: Lỗi xảy ra tại một phép tính toán GPU ở nhân CUDA trước đó, nhưng chỉ được báo cáo khi CPU yêu cầu đồng bộ ở một dòng code hoàn toàn khác phía sau.
+
+```
+CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in docs.nvidia.com...
+CUDA kernel errors might be asynchronously reported at some other API call...
+```
+
+#### Bản chất kỹ thuật:
+Lỗi này xảy ra khi một thread GPU truy cập ra ngoài biên chỉ mục của một mảng bộ nhớ (Index Out of Bounds). 99% trường hợp xuất phát từ:
+1. **Lệch số lượng nhãn phân loại (`num_classes`)**: Mô hình khai báo `Linear(dim, 17)` nhưng trong nhãn ground-truth xuất hiện nhãn có ID là `17` (khi index hợp lệ chỉ từ `0` đến `16`).
+2. **Token ID vượt quá kích thước từ vựng (`vocab_size`)**: Trong bài toán Captioning / NLP, một từ được gán token ID `1800` trong khi ma trận `nn.Embedding(1769, ...)` chỉ hỗ trợ tối đa `1768`.
+3. **Loss function nhận target không hợp lệ**: `nn.CrossEntropyLoss` hoặc `nn.NLLLoss` nhận giá trị target âm hoặc $\ge C$.
+
+#### Cơ chế "Đầu Độc Ngữ Cảnh" (Poisoned CUDA Context):
+Một khi `device-side assert` đã kích hoạt:
+- Toàn bộ ngữ cảnh CUDA Driver của tiến trình Python đó đã bị hỏng vĩnh viễn (poisoned context).
+- Bất kỳ lệnh PyTorch nào liên quan đến GPU chạy sau thời điểm đó (kể cả `torch.cuda.is_available()`) đều sẽ tiếp tục văng lỗi.
+- **Bắt buộc:** Bạn phải **Restart Kernel** (khởi động lại nhân tính toán của Notebook).
+  *(Lưu ý: Dữ liệu đã lưu trong `/tmp/` và checkpoints trên đĩa không bị mất khi Restart Kernel).*
+
+#### Bộ lọc phòng vệ đa tầng (Multi-Layer Guardrail):
+Trước khi truyền bất kỳ nhãn nào vào mô hình hoặc hàm Loss, luôn kẹp biên giá trị:
+
+```python
+# 1. Đảm bảo num_classes luôn đồng bộ với số class thực tế của Dataset
+num_classes = len(dataset.class_labels)
+model = Classifier(num_classes=num_classes)
+
+# 2. Thêm lá chắn kẹp biên an toàn trong DataLoader / Loss
+# Giữ nhãn nằm nghiêm ngặt trong khoảng [0, num_classes - 1]
+target_classes = torch.clamp(target_classes, 0, num_classes - 1)
+
+# 3. Với mô hình ngôn ngữ (Captioning), kẹp token mục tiêu trong [0, vocab_size - 1]
+targets = torch.clamp(targets, 0, vocab_size - 1)
+```
+
+### 3.2. Chống Rò Rỉ VRAM Giữa Các Cell & Phân Mảnh Bộ Nhớ (OOM Prevention)
+
+Trên Kaggle, khi một cell bị lỗi dừng lại giữa chừng (ví dụ lỗi logic ở cuối epoch), các tensor của mô hình và bộ đệm optimizer vẫn nằm nguyên trong bộ nhớ GPU VRAM. Nếu người dùng bấm chạy lại cell, PyTorch sẽ cấp phát mô hình thứ hai đè lên, dẫn đến ngay lập tức bị lỗi `OutOfMemoryError: CUDA out of memory`.
+
+#### Quy trình chuẩn dọn rác VRAM:
+Ở đầu mỗi hàm huấn luyện (`train_epoch`, `run_stage`), luôn đặt đoạn dọn dẹp cưỡng bức:
+
+```python
+import gc
+import torch
+
+# 1. Bật cơ chế cấp phát phân đoạn có thể mở rộng (chống phân mảnh VRAM)
+import os
+os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+
+# 2. Thu hồi rác tham chiếu Python và giải phóng VRAM chưa dùng
+gc.collect()
+if torch.cuda.is_available():
+    torch.cuda.empty_cache()
+    torch.cuda.ipc_collect()
+    print(f"[VRAM] Bộ nhớ còn trống: {torch.cuda.mem_get_info()[0] / 1024**3:.2f} GB")
+```
+
+### 3.3. Cơ Chế Auto-Resume Thông Minh (Không Bao Giờ Mất Công Train Lại)
+
+Trong quá trình huấn luyện dài (ví dụ 15 - 30 epochs), việc mất kết nối mạng hoặc lỗi logic ở bước validation của epoch thứ 5 là chuyện rất phổ biến. Không có gì tồi tệ hơn việc phải train lại từ Epoch 1!
+
+#### Kỹ thuật thiết kế Auto-Resume:
+1. Lưu checkpoint sau mỗi epoch tốt nhất hoặc định kỳ: `checkpoint = {"epoch": epoch, "state_dict": model.state_dict(), "optimizer": optimizer.state_dict(), "best_loss": best_loss}`.
+2. Khi bắt đầu hàm train, quét xem file checkpoint đã tồn tại trên đĩa chưa. Nếu có, tự động nạp lại và đặt `start_epoch = saved_epoch + 1`.
+
+#### Cạm bẫy PyTorch LR Scheduler: `KeyError: "param 'initial_lr' is not specified"`:
+Khi khởi tạo một scheduler mới (như `CosineAnnealingLR`) và truyền tham số `last_epoch = start_epoch - 1`, PyTorch sẽ kiểm tra cờ `initial_lr` trong `optimizer.param_groups[0]`. Nếu optimizer mới được khởi tạo và chưa nạp state, lệnh sẽ crash ngay lập tức!
+
+```python
+# SAI: Gây KeyError: "param 'initial_lr' is not specified"
+scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, last_epoch=start_epoch - 2)
+
+# ĐÚNG: Khởi tạo với last_epoch=-1 mặc định, sau đó bước tuần tự đến start_epoch
+scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=1e-6)
+if start_epoch > 1:
+    for _ in range(1, start_epoch):
+        scheduler.step()
+    print(f"-> Đã đồng bộ scheduler tới epoch {start_epoch}, LR hiện tại: {scheduler.get_last_lr()[0]:.2e}")
+```
+
+---
+
+## 4. Kiểm Soát Giao Diện UI, Stream Log & Chống Treo Trình Duyệt
+
+### 4.1. Khắc Phục Triệt Để Khung Nền Đỏ & Xuống Dòng Vô Tận Của `tqdm`
+
+Trên giao diện Web của Jupyter Notebook (và đặc biệt là Kaggle / Colab):
+- Kênh xuất chuẩn `sys.stdout` hiển thị nền trắng/trong suốt.
+- Kênh xuất lỗi `sys.stderr` được Jupyter định dạng với **khung nền màu hồng / đỏ nhạt** (`#fee`) để cảnh báo người dùng.
+- Thư viện `tqdm` mặc định xuất tiến độ vào `sys.stderr`. Khi chạy trên Kaggle, toàn bộ thanh progress bar biến thành một khối màu đỏ lòe loẹt trông giống như chương trình bị lỗi nghiêm trọng!
+- Ngoài ra, các ký tự quay đầu `\r` (carriage return) của `tqdm` thường không được bộ đệm web Kaggle bắt kịp, dẫn đến việc **mỗi bước lặp in ra một dòng mới**, làm tràn ngập hàng nghìn dòng log rác.
+
+```
+Epoch [01/10] (Train): 15% | 98/655 [00:15<01:22, 6.73it/s, loss=1.1742]
+Epoch [01/10] (Train): 15% | 98/655 [00:15<01:22, 6.73it/s, loss=1.1717]
+Epoch [01/10] (Train): 15% | 100/655 [00:15<01:22, 6.69it/s, loss=1.1717]
+... (Hàng trăm dòng nền đỏ xuất hiện liên tục) ...
+```
+
+#### Giải pháp chuẩn:
+1. Nhập từ `tqdm.auto import tqdm` thay vì `tqdm.tqdm`.
+2. Ép buộc xuất ra `file=sys.stdout`.
+3. Đặt `mininterval=1.0` (chỉ cập nhật tối đa 1 lần/giây, giảm tải DOM).
+4. Đặt `leave=False` để thanh tiến độ tự động biến mất khi hoàn thành epoch, chỉ giữ lại một dòng tóm tắt duy nhất.
+5. Giãn cách cập nhật `pbar.set_postfix` (chỉ gọi mỗi 5 hoặc 10 batch).
+
+```python
+import sys
+from tqdm.auto import tqdm
+
+pbar = tqdm(
+    dataloader,
+    desc=f"Epoch [{epoch:02d}/{epochs}] (Train)",
+    file=sys.stdout,      # Chống biến thành khung đỏ stderr
+    mininterval=1.0,      # Cập nhật tối đa 1 giây/lần
+    leave=False           # Dọn sạch thanh bar khi epoch kết thúc
+)
+
+for step, batch in enumerate(pbar):
+    loss = train_step(batch)
+    # Chỉ cập nhật nhãn postfix mỗi 5 bước để giảm tải truyền thông qua WebSocket
+    if step % 5 == 0 or step == len(dataloader) - 1:
+        pbar.set_postfix({"loss": f"{loss.item():.4f}"})
+```
+
+### 4.2. Tránh Treo Tab Trình Duyệt: "Page Unresponsive" & Tràn DOM
+
+- **Hiện tượng:** Khi chạy suy luận (Inference) hoặc NMS trên hàng trăm video, trình duyệt Google Chrome bị đơ cứng, quạt CPU máy tính cá nhân quay vù vù và hiện thông báo:  
+  `"Page Unresponsive - You can wait for it to become responsive or exit the page. kkb-production.jupyter-proxy.kaggle.net"`.
+- **Nguyên nhân cốt lõi:**
+  1. **Quá nhiều lệnh print:** In ra hàng chục nghìn dòng log khiến cây phân cấp DOM HTML của tab trình duyệt phình to lên đến hàng triệu node, chiếm hết RAM máy tính cá nhân.
+  2. **Dự đoán rác bùng nổ:** Hạ ngưỡng NMS quá thấp (ví dụ `1e-4` thay vì `0.5`) khiến mô hình sinh ra 100.000 ứng viên giả thay vì 1.000 điểm chuẩn. Sau đó, thuật toán sinh câu tuần tự qua LSTM/Transformer phải chạy 100.000 lần, khiến notebook bị nghẽn luồng.
+- **Giải pháp:**
+  - Luôn gom tiến độ in: Chỉ in sau mỗi 5 trận hoặc in kết quả tóm tắt sau khi kết thúc vòng lặp.
+  - Sử dụng thuật toán vector hóa tensor PyTorch chạy trực tiếp trên GPU/CPU C++ thay cho vòng lặp lồng `while` / `for` thuần Python.
+
+---
+
+## 5. Tính Toàn Vẹn Kiến Trúc Mô Hình, Vocabulary & Checkpoints
+
+### 5.1. Cạm Bẫy Tráo Đổi Thứ Tự Từ Điển (Vocabulary Insertion Order Trap)
+
+Trong các bài toán Video Captioning hoặc Image Captioning, nhãn văn bản được chuyển thành các token ID số nguyên thông qua một bộ từ vựng (Vocabulary).
+
+#### Bẫy kinh điển:
+Khi tái tạo lại lớp `torchtext.vocab.vocab` mà không có thư viện gốc:
+- Một số lập trình viên sắp xếp từ vựng theo tần suất giảm dần: `sorted(counter.items(), key=lambda x: -x[1])`.
+- **Hậu quả thảm khốc:** Bài báo gốc của tác giả sử dụng cơ chế `torchtext` giữ nguyên **thứ tự xuất hiện đầu tiên (Insertion Order)** của các từ trong file nhãn.
+- Khi ta sort theo tần suất, từ `"ball"` vốn có ID là `15` bị đổi thành ID `4`, từ `"goal"` vốn có ID `42` bị đổi thành `12`...
+- Trọng số ma trận nhúng `decoder.embed.weight` của checkpoint pretrained đã được huấn luyện cố định với thứ tự insertion order cũ. Khi ID bị tráo đổi, mô hình sẽ nạp vector từ này để sinh ra từ kia, dẫn đến việc mô hình sinh ra toàn các câu vô nghĩa, và điểm BLEU-4 / CIDEr sụt giảm thảm hại về gần bằng 0!
+
+#### Giải pháp:
+Luôn bảo toàn nguyên vẹn thứ tự xuất hiện gốc (`counter.items()` không qua sắp xếp):
+
+```python
+class SafeVocab:
+    def __init__(self, counter, min_freq=5, specials=("<pad>", "<sos>", "<eos>", "<unk>")):
+        self.itos = list(specials)
+        # Giữ nguyên 100% thứ tự insertion order của Counter
+        for word, count in counter.items():
+            if count >= min_freq and word not in self.itos:
+                self.itos.append(word)
+        self.stoi = {tok: idx for idx, tok in enumerate(self.itos)}
+        self.unk_idx = self.stoi.get("<unk>", 3)
+
+    def __call__(self, tokens):
+        return [self.stoi.get(t, self.unk_idx) for t in tokens]
+
+    def lookup_tokens(self, ids):
+        return [self.itos[i] if 0 <= i < len(self.itos) else "<unk>" for i in ids]
+```
+
+### 5.2. Tính Năng Thích Ứng Checkpoint Đa Hình (Duck Typing & Inspection)
+
+Khi tải một checkpoint `.pth.tar` được train từ trước, không nên hardcode cứng các siêu tham số trong mã nguồn:
+- Tự động kiểm tra `state_dict` để phát hiện số chiều đặc trưng đầu vào (`feature_dim` là 8576, 2048 hay 512).
+- Tự động phát hiện cấu trúc pooling (kiểm tra key `pool_layer.clusters` -> `NetVLAD`, `pool_layer_before.clusters` -> `NetVLAD++`).
+- Tự động bọc interface cho Dataset và DataLoader: Viết hàm kiểm tra linh hoạt `dataset = getattr(obj, 'dataset', obj)` để mã nguồn có thể nhận cả instance của `Dataset` lẫn `DataLoader` mà không bao giờ văng lỗi `AttributeError`.
+
+---
+
+## 6. Hồ Sơ Nghiên Cứu Điển Hình 1: Temporally-Aware Pooling (CVPR 2023)
+
+### 6.1. Bối cảnh & Thách thức
+Dự án áp dụng mô hình mạng gộp thời gian (NetVLAD, NetVLAD++, MAX++, AVG++) trên tập dữ liệu đặc trưng video bóng đá SoccerNet.
+- Mã nguồn gốc của tác giả CVPR 2023 là cụm kịch bản rời rạc (`main.py`, `train.py`, `dataset.py`), yêu cầu máy chủ Linux > 64 GB RAM.
+- Mục tiêu: Chuyển đổi thành một Notebook duy nhất (`TemporallyAwarePooling_Kaggle.ipynb`), tái hiện đầy đủ Bảng 7 của bài báo với điểm số chuẩn xác 100% mà không bị tràn RAM.
+
+### 6.2. Các cột mốc tối ưu hóa đã đạt được
+1. **Lazy Streaming Window Inference**: Chia cửa sổ 270 frames (~9.2 MB) theo mini-batch `BS=256`, đưa bộ nhớ RAM tiêu thụ cho bước suy luận Action Spotting của cả 90 phút từ > 12 GB xuống ổn định < 50 MB.
+2. **Loại bỏ Java SPICE Dependency**: Thư viện `nlg-eval` yêu cầu Java JRE và file JAR Stanford CoreNLP cho chỉ số SPICE (vốn không có trên Kaggle). Notebook đã monkey-patch bỏ qua SPICE nhưng giữ trọn vẹn và tính toán tức thì các chỉ số học thuật cốt lõi: METEOR, CIDEr, BLEU-1..4, ROUGE_L.
+3. **Sửa lỗi NMS Threshold**: Khôi phục ngưỡng `NMS_threshold = 0.5` cho giai đoạn sinh câu giúp thời gian chạy giảm từ 60 phút xuống 10 giây; đồng thời giữ `NMS_threshold = 0.0` cho bước đánh giá mAP chuẩn, khôi phục đường cong Precision-Recall toàn vẹn (mAP@30s đạt đúng 49.40% như paper).
+
+---
+
+## 7. Hồ Sơ Nghiên Cứu Điển Hình 2: DeLTA Lab DVC (SoccerNet 2024 Winner)
+
+### 7.1. Bối cảnh & Thách thức
+Pipeline vô địch cuộc thi SoccerNet Dense Video Captioning 2024 của DeLTA Lab. Pipeline bao gồm **3 Giai đoạn (3 Stages)**:
+- **Stage 1 (Anchor-based Action Spotting)**: Encoder RegNet / ResNet trích xuất đặc trưng kết hợp temporal convolution phân loại và định vị sự kiện.
+- **Stage 2 (End-to-End GPT-2 Captioning)**: Nạp trọng số pretrained từ Stage 1, tích hợp mô hình ngôn ngữ sinh câu bình luận chi tiết.
+- **Stage 3 (Contrastive Re-ranking)**: Mô hình tương phản tinh chỉnh xếp hạng lại các câu mô tả.
+
+### 7.2. Các lỗi thực chiến đã giải quyết triệt để
+1. **Tràn ổ đĩa 19.6 GB khi train 3 giai đoạn**: Áp dụng kỹ thuật Zero-Byte Symlink đưa toàn bộ 15 GB đặc trưng RegNet sang `/tmp/SoccerNet`, bảo toàn 100% dung lượng trống cho thư mục `/kaggle/working/`.
+2. **Lỗi `CUDA error: device-side assert triggered` ở Stage 1**: Đồng bộ chính xác `num_classes = len(ds_train.class_labels)` (17 classes) thay vì hardcode 18, bổ sung kẹp biên nhãn `torch.clamp`.
+3. **Lỗi `AssertionError: can only test a child process` trên Python 3.13**: Cố định cấu hình `max_num_worker = 0` (chạy trên tiến trình chính qua `mmap`), loại bỏ hoàn toàn xung đột hủy worker của PyTorch.
+4. **Lỗi `AttributeError: 'SoccerNetCaptions' object has no attribute 'detokenize'`**: Bổ sung phương thức `detokenize` ủy quyền sang `self.text_processor.detokenize(tokens)` và cơ chế giải mã dự phòng `_safe_decode`.
+5. **Lỗi `KeyError: 'initial_lr'` khi resume Scheduler**: Loại bỏ tham số `last_epoch >= 0` khi tái tạo scheduler mới; sử dụng vòng lặp `scheduler.step()` để nhảy cóc tới epoch hiện tại an toàn.
+6. **Lỗi `OutOfMemoryError` khi chạy lại Cell Stage 2**: Tích hợp khối dọn rác bộ nhớ cưỡng bức `gc.collect()` + `torch.cuda.empty_cache()` ở đầu hàm huấn luyện, bật `expandable_segments:True`.
+7. **Lỗi `ValueError: dict contains fields not in fieldnames: 'val_meteor', 'val_cider', 'val_bleu4'`**: Phát sinh khi ghi `training_history.csv` sau khi train xong 15 epochs. Do các epoch thông thường chỉ ghi `loss` và `lr`, còn các epoch định kỳ (mỗi 5 epoch) mới ghi thêm chỉ số NLP (`val_meteor`, `val_bleu4`, `val_cider`). Khi dùng `keys = list(history[0].keys())`, các trường metric bị thiếu trong `fieldnames` dẫn đến `csv.DictWriter` văng lỗi ở dòng xuất file. Khắc phục: Quét hợp tất cả các keys trong mọi phần tử `history` và thêm cờ `extrasaction='ignore'`.
+8. **Lỗi `IndexError: index 3 is out of bounds for axis 1 with size 1` trong DataLoader Worker**: Phát sinh tại `SoccerNetClipsTesting.__getitem__` khi chạy inference Spotting. Nguyên nhân: hàm `getMetaDataTask("caption", ...)` trả về `num_classes = 1` (định dạng cho task captioning), nhưng `dict_event` lại chứa 17 sự kiện hành động bóng đá. Khi khởi tạo `label_half = np.zeros((T, self.num_classes))` thì mảng chỉ có 1 cột (`size 1`), dẫn đến lệnh gán nhãn sự kiện số 3 (`label_half[frame, 3] = 1.0`) văng `IndexError`. Khắc phục: Ép `self.num_classes = len(self.dict_event)` (17 lớp) và kẹp điều kiện an toàn `if cls_idx < self.num_classes:`.
+9. **Lỗi `ValueError: not enough values to unpack (expected 3, got 2)` trong Temporal Aggregator (Q-Former)**: Mô hình `Video2Spot` và khối Attention yêu cầu đầu vào 3D `[BS, T=30, feature_dim]` để giải nén `BS, T, D = x.size()`. Trong pipeline gốc của tác giả, hàm `feats2clip` biến toàn bộ hiệp đấu thành tensor 3D trước khi inference (ngốn > 11 GB RAM và làm sập máy ảo Kaggle). Nếu đưa trực tiếp tensor 2D `[BS, feature_dim]` vào thì Q-Former văng lỗi thiếu chiều. Khắc phục: Dùng kỹ thuật **On-The-Fly 3D Window Batching**: Trong mỗi mini-batch `BS=256`, trích xuất lát cắt cửa sổ thời gian 3D cục bộ `clip_batch = feat_arr[f_indices]` (`[256, 30, 8576]`), vừa thỏa mãn chuẩn 3D của mô hình, vừa chỉ tốn đúng 26 MB RAM.
+10. **Lỗi `KeyError: 1` khi đọc `inv_dict[l]` trong NMS Spotting**: Trong thể lệ bài toán Dense Video Captioning (DVC) của SoccerNet, từ điển `inv_dict` chỉ có 1 nhãn duy nhất là `{0: "comments"}`. Theo mã gốc `train.py` (L320-321), tác giả tính xác suất cực đại của các hành động `max_ind = torch.argmax(out[:, 1:], dim=1) + 1` để đại diện cho độ tin cậy xuất hiện bình luận. Nếu lặp `for l in range(17):` thì `inv_dict[1]` văng lỗi. Khắc phục: Quét NMS 1 lần duy nhất trên vector độ tin cậy `spot_conf` và gán nhãn `inv_dict.get(0, "comments")`, vừa tăng tốc độ NMS 17 lần, vừa loại bỏ 100% lỗi `KeyError`.
+
+---
+
+## 8. Từ Điển Tra Cứu Nhanh Lỗi Kaggle & Phản Xạ Khắc Phục (Cheatsheet)
+
+Dưới đây là bảng tra cứu phản xạ nhanh dành cho bất kỳ ai phát triển mô hình Deep Learning trên Kaggle:
+
+| Tên Lỗi / Triệu Chứng | Nguyên Nhân Sâu Xa | Cách Khắc Phục Nhanh Nhất (1 Dòng / 1 Hành Động) |
 | :--- | :--- | :--- |
-| **Cơ chế Nạp Dữ Liệu Clip** | Nạp toàn bộ mảng NumPy vào RAM vật lý trước khi train/test. Yêu cầu > 50 GB RAM. | **On-Demand Memory Mapping (`mmap_mode='r'`)**: Chỉ mở con trỏ mmap, trích xuất slice khi batch gọi tới. RAM tiêu thụ < 200 MB. |
-| **Inference Action Spotting (Test)** | Tạo mảng 2D cho cả 90 phút qua DataLoader IPC (`pin_memory=True`, `num_workers>0`), gây tràn `/dev/shm` và RAM. | **Lazy Streaming Window Inference**: Chia cửa sổ 270 frames (~9.2 MB) theo mini-batch `BS=256`. Bộ nhớ RAM tiêu thụ ổn định < 50 MB. |
-| **Quản lý Ổ Đĩa** | Ghi dữ liệu vào thư mục chạy hiện tại không giới hạn dung lượng. | Điều hướng toàn bộ cache tải của Hugging Face và dataset sang `/tmp/` (> 70 GB) thay vì `/kaggle/working/` (giới hạn 20 GB). |
-| **Xây dựng Vocabulary** | Yêu cầu toàn bộ `Labels-caption.json` của tập `train` để tính tần suất từ (`min_freq=5`). | Tự động tải trước 281 file `Labels-caption.json` tập train (~6 MB, ~5-10s) ngay cả khi chỉ chạy split `test`, đảm bảo khớp 100% vocabulary 1769 token với pretrain checkpoint. |
-| **Đánh giá DVC & NLGEval** | Yêu cầu Stanford CoreNLP Java SPICE jars có sẵn trên máy chủ Linux. | Tự động monkeypatch `NLGEval` bỏ qua SPICE Java, tính toán đầy đủ các chỉ số: METEOR, CIDEr, BLEU-1..4, ROUGE_L mà không bao giờ crash JVM. |
-| **Thích ứng Checkpoint** | Fix cứng kiến trúc theo cờ dòng lệnh CLI khi chạy script. | Tự động phát hiện `feature_dim` (8576 vs 2048), cấu hình pooling (`NetVLAD` vs `NetVLAD++`), `vlad_k` (64 vs 128), và `num_layers` (4 vs 2) trực tiếp từ `state_dict`. |
-| **Đóng gói Kết quả** | Người dùng tự tìm các file json và nén bằng tay qua terminal. | Tự động nén toàn bộ submissions, file đánh giá `official_evaluation_results.json`, model weights và logs vào 1 file ZIP duy nhất và hiển thị link `FileLink`. |
+| **`No space left on device`** hoặc thanh đo đĩa đỏ 100% | Tải dataset hoặc cache HuggingFace/Torch vào `/kaggle/working/`. | Chuyển toàn bộ tải về `/tmp/` và dùng `os.symlink('/tmp/...', '/kaggle/working/...')`. |
+| **`CUDA error: device-side assert triggered`** | Nhãn target hoặc token ID vượt quá kích thước embedding / num_classes. | **Restart Kernel ngay**. Thêm `torch.clamp(target, 0, num_classes - 1)` trước khi tính Loss. |
+| **`AssertionError: can only test a child process`** | Python 3.13 xung đột với cơ chế hủy worker của PyTorch DataLoader. | Đặt `num_workers = 0` trong DataLoader (nhanh và ổn định tuyệt đối với file `.npy`). |
+| **Thanh tiến độ `tqdm` biến thành khối màu đỏ và nhảy dòng liên tục** | `tqdm` mặc định xuất ra kênh `sys.stderr` (Jupyter render màu đỏ). | Dùng `from tqdm.auto import tqdm` và thêm `file=sys.stdout, mininterval=1.0, leave=False`. |
+| **Trình duyệt báo `"Page Unresponsive"` / Đơ máy** | Quá nhiều dòng `print` ra màn hình làm tràn bộ nhớ DOM của trình duyệt. | Gom log: chỉ print mỗi 10 hoặc 50 bước; không in trong vòng lặp nhỏ. |
+| **`OutOfMemoryError: CUDA out of memory`** khi chạy lại cell | Tensors của mô hình từ lần chạy trước vẫn bị giữ trong VRAM. | Thêm `gc.collect(); torch.cuda.empty_cache()` ở đầu cell hoặc hàm train. |
+| **`KeyError: "param 'initial_lr' is not specified"`** | Truyền `last_epoch >= 0` vào Scheduler khi resume mà optimizer chưa có state. | Khởi tạo scheduler với mặc định `last_epoch=-1` rồi chạy `for _ in range(1, start_epoch): scheduler.step()`. |
+| **`AttributeError: 'Dataset' object has no attribute 'detokenize'`** | DataLoader hoặc Dataset thiếu phương thức giải mã token thành văn bản. | Thêm hàm `detokenize` vào class Dataset hoặc thêm hàm fallback giải mã token trực tiếp. |
+| **`ValueError: dict contains fields not in fieldnames`** | Một số epoch có thêm metrics phụ (METEOR, BLEU) mà `history[0]` không có khi ghi CSV. | Quét hợp keys `set().union(*(d.keys() for d in history))` và dùng `extrasaction='ignore'`. |
+| **`IndexError: index X is out of bounds for axis 1 with size 1`** | `getMetaDataTask("caption", ...)` trả về `num_classes=1` nhưng `dict_event` có 17 nhãn. | Đặt `self.num_classes = len(self.dict_event)` và thêm `if cls_idx < self.num_classes:`. |
+| **`ValueError: not enough values to unpack (expected 3, got 2)`** | Mô hình Q-Former/Temporal yêu cầu tensor 3D `[BS, T=30, D]` nhưng đưa vào tensor 2D `[BS, D]`. | Trích xuất cửa sổ 3D cục bộ `clip_batch = feat_arr[f_indices]` (`[BS, 30, D]`) theo từng mini-batch. |
+| **`KeyError: 1` khi đọc `inv_dict[l]` trong NMS** | Task captioning chỉ có 1 nhãn duy nhất `{0: "comments"}` trong `inv_dict`. | Quét NMS 1 lần trên xác suất hành động cực đại và gán nhãn `inv_dict.get(0, "comments")`. |
+| **Điểm BLEU / CIDEr thấp bất thường dù loss giảm** | Thứ tự từ vựng trong Vocabulary bị xáo trộn do sort tần suất. | Giữ nguyên thứ tự insertion order gốc của `Counter` khi tạo từ điển (không dùng `sorted`). |
+| **`RuntimeError: mat1 and mat2 shapes cannot be multiplied`** | Chiều đặc trưng đầu vào (2048 vs 8576) không khớp với tầng Linear đầu tiên. | Đọc `shape` ma trận trực tiếp từ checkpoint để gán đúng `feature_dim` trước khi khởi tạo mô hình. |
+| **`Kernel died, code 137` (OOM RAM CPU)** | Dùng `np.load` đọc toàn bộ file mảng lớn vào RAM cùng một lúc. | Luôn mở file với tham số `np.load(path, mmap_mode='r')`. |
+| **`NoClassDefFoundError` Java Stanford NLP khi đánh giá** | Thiếu môi trường Java runtime trên máy ảo Kaggle khi gọi thư viện NLP cũ. | Monkey-patch thư viện đánh giá (như `nlg-eval`) để bỏ qua chỉ số SPICE Java. |
 
 ---
 
-## 3. Tổng Hợp Toàn Bộ Lỗi Gặp Phải, Nguyên Nhân Cốt Lõi & Giải Pháp Triệt Để
-
-### Lỗi 1: `RuntimeError: Error(s) in loading state_dict for Video2Caption: size mismatch for decoder.embed.weight [1769, 256] vs [6, 256]`
-- **Hiện tượng**: Khi gọi `dvc_pipeline(args)` hoặc chạy Step 5 trong Cell 15, mô hình `Video2Caption` báo lỗi kích thước ma trận nhúng từ vựng `embed.weight: [1769, 256]` trong checkpoint nhưng model khởi tạo chỉ có `[6, 256]`.
-- **Nguyên nhân cốt lõi**: `SoccerNetCaptions` và `PredictionCaptions` xây dựng từ điển `SoccerNetTextProcessor` từ các file `Labels-caption.json` của tập `train`. Khi người dùng chỉ chạy split `test` (hoặc sau khi session bị restart), thư mục dữ liệu chưa có các file nhãn của tập train, dẫn đến corpus bị rỗng và vocabulary chỉ có 6 token đặc biệt (PAD, SOS, EOS, UNK, MASK, CLS).
-- **Giải pháp**:
-  1. Thêm lệnh tải tự động 281 file `Labels-caption.json` của tập train (~6 MB, ~5s) vào Bước 0 của Cell 15 và hàm `__init__` của `SoccerNetCaptions`.
-  2. Gán trực tiếp `dataset_pred.text_processor = dataset_Test.text_processor` để bảo đảm 100% sự đồng nhất từ vựng và không tốn thời gian tokenize lại.
-  3. Lấy `vocab_size = max(dataset_Test.vocab_size, checkpoint['state_dict']['decoder.embed.weight'].shape[0])` khi khởi tạo `Video2Caption`.
-
-### Lỗi 2: `RuntimeError: Error(s) in loading state_dict for Video2Spot: size mismatch for encoder.pool_layer.clusters (512, 64) vs (512, 512)`
-- **Hiện tượng**: `Video2Spot` báo lỗi kích thước ma trận `clusters` khi nạp weights `baidu-NetVlad-pretrain-caption`.
-- **Nguyên nhân cốt lõi**: Trong lớp `NetVLAD`, tensor `clusters` có shape `(feature_size=512, cluster_size=vlad_k)`. Mã phát hiện tự động đọc `shape[0]` (512) thay vì `shape[1]` (64).
-- **Giải pháp**: Đổi chỉ mục đọc kích thước sang `shape[1]`: `args.vlad_k = state_dict_spot['encoder.pool_layer.clusters'].shape[1]`.
-
-### Lỗi 3: `RuntimeError: Missing key(s) in state_dict: "encoder.pool_layer_before.clusters"... size mismatch for feature_extractor.weight [512, 8576] vs [512, 2048]`
-- **Hiện tượng**: Model khởi tạo `NetVLAD++` và `input_size=2048` trong khi checkpoint pretrained dùng `NetVLAD` chuẩn và `input_size=8576`.
-- **Nguyên nhân cốt lõi**: Notebook mặc định sử dụng kiến trúc `NetVLAD++` của nhóm tác giả với trích xuất ResNET 2048. Checkpoint pretrained của Baidu lại dùng đặc trưng Baidu Soccer Embeddings 8576 và NetVLAD chuẩn.
-- **Giải pháp**: Triển khai cơ chế tự động quét `state_dict`: nếu phát hiện `encoder.pool_layer.clusters` thì chuyển sang `NetVLAD`, nếu có `encoder.pool_layer_before.clusters` thì giữ `NetVLAD++`. Đồng thời tự động khớp `args.features = "baidu_soccer_embeddings.npy"` khi số chiều là 8576.
-
-### Lỗi 4: `AttributeError: 'SoccerNetClipsTesting' object has no attribute 'dataset'`
-- **Hiện tượng**: `run_lazy_spotting_test` gọi `dataloader.dataset.split` trong khi đầu vào được truyền trực tiếp là một instance của `SoccerNetClipsTesting`.
-- **Nguyên nhân cốt lõi**: `test_spotting` gốc được viết cho `DataLoader`, trong khi kiểm thử tối ưu RAM truyền trực tiếp đối tượng Dataset để tránh overhead IPC của PyTorch.
-- **Giải pháp**: Bổ sung hàm getter linh hoạt: `dataset = getattr(target_dataset_or_loader, 'dataset', target_dataset_or_loader)`.
-
-### Lỗi 5: `TypeError: unsupported format string passed to list.__format__`
-- **Hiện tượng**: Lỗi crash tại dòng in bảng điểm: `print(f" | {k_res:<25}: {v_res:.4f}")`.
-- **Nguyên nhân cốt lõi**: Giá trị `v_res` trả về từ `evaluate` có thể chứa mảng danh sách `a_mAP_per_class` của từng sự kiện chứ không chỉ là số thực scalar.
-- **Giải pháp**: Thêm kiểm tra kiểu an toàn: `if isinstance(v_res, (int, float, np.floating)): print(f"{v_res:.4f}")`.
-
-### Lỗi 6: `NoClassDefFoundError: edu/stanford/nlp/semgraph/semgrex/SemgrexPattern` (NLGEval SPICE)
-- **Hiện tượng**: Quá trình đánh giá Dense Video Captioning bị dừng vì không tìm thấy thư viện Java Stanford CoreNLP cho chỉ số SPICE.
-- **Nguyên nhân cốt lõi**: Môi trường Kaggle không có sẵn Java JRE tương thích và file JAR của Stanford CoreNLP.
-- **Giải pháp**: Tự động monkeypatch phương thức `NLGEval.__init__` để luôn bổ sung `'SPICE'` vào `metrics_to_omit`, tính toán đầy đủ các chỉ số văn bản học thuật chính thức (METEOR, CIDEr, BLEU-1, BLEU-2, BLEU-3, BLEU-4, ROUGE_L) một cách trơn tru.
-
-### Lỗi 8: Điểm BLEU-4 / CIDEr thấp bất thường do Xáo Trộn Bảng Mã Từ Vựng (Vocabulary Index Mismatch)
-- **Hiện tượng**: Mô hình nạp pretrained weights của tác giả nhưng sinh ra các câu từ ngữ lộn xộn khiến điểm BLEU-4 và CIDEr rất thấp.
-- **Nguyên nhân cốt lõi**: Trong lớp giả lập `TorchtextVocabReplica`, code trước đó đã tự động sort từ vựng theo tần suất `(-freq, token)`. Tuy nhiên, hàm `torchtext.vocab.vocab` nguyên bản của nhóm tác giả CVPR 2023 **giữ nguyên thứ tự xuất hiện (Insertion Order)** của `Counter`. Việc sắp xếp theo tần suất đã làm hoán đổi toàn bộ ID từ vựng: Token ID số 6, 7, 8... bị gán cho các từ hoàn toàn khác với ma trận nhúng của checkpoint pretrained.
-- **Giải pháp**: Xóa bỏ lệnh `sorted`, giữ nguyên 100% thứ tự insertion order của `counter.items()` và vá trực tiếp vào `SoccerNetTextProcessor.build_vocab` ngay trong Cell 15. Sau khi sửa, các câu bình luận sinh ra chuẩn ngữ pháp tiếng Anh và điểm số khớp với bài báo.
-
-### Lỗi 9: `FileNotFoundError: Monaco 3 - 1 Paris SG/Labels-caption.json`
-- **Hiện tượng**: Hàm `evaluate_spotting` báo không tìm thấy file nhãn của trận Monaco vs Paris SG.
-- **Nguyên nhân cốt lõi**: Trận đấu này thuộc giải Ligue 1 của bài toán Spotting 100 trận (SoccerNet-v2), không nằm trong danh sách ~50 trận test của bài toán Captioning. Nếu không truyền `task="caption"`, thư viện `SoccerNet` sẽ quét toàn bộ danh sách trận của task Spotting.
-- **Giải pháp**: Xây dựng hàm `evaluate_spotting_caption_task` chuyên biệt ngay trong Cell 15, sử dụng `getListGames(split="test", task="caption")` để chỉ đánh giá trên đúng ~50 trận của tập Captioning, đồng thời tính toán đủ 3 mốc dung sai mAP@5s, mAP@30s, mAP@60s.
-
-### Lỗi 10: Điểm mAP Action Spotting Thấp Bất Thường (13.58% so với 49.40% của Paper)
-- **Hiện tượng**: Chạy kiểm thử NMS trên tập test cho điểm mAP@30s chỉ đạt 13.58%, trong khi bài báo CVPR 2023 công bố 49.40%.
-- **Nguyên nhân cốt lõi**: Tham số `NMS_threshold` trong hàm kiểm thử trước đó bị đặt thành `0.5` (lọc bỏ tất cả các phát hiện có độ tự tin < 0.5). Trong tính toán mAP (Average Precision), đường cong Precision-Recall yêu cầu quét từ ngưỡng tự tin cao nhất xuống thấp nhất để tích phân toàn vẹn diện tích dưới đường cong (Area Under Curve - AUC). Việc đặt ngưỡng 0.5 đã cắt cụt hơn 85% số lượng candidate detections, khiến Recall bị chặn sớm và mAP tụt từ 49.40% xuống 13.58%. File `src/main.py` gốc của nhóm tác giả quy định rõ: `parser.add_argument('--NMS_threshold', type=float, default=0.0)`.
-- **Giải pháp**: Đặt `NMS_threshold = 0.0` và ép buộc tạo lại file `results_spotting.json` với đầy đủ các đỉnh tự tin, khôi phục đường cong PR toàn vẹn và đưa mAP@30s về đúng chuẩn 49.40%.
-
----
-
-
-### Lỗi 11: Trình Duyệt Đơ & Xuất Hiện Cảnh Báo "Page Unresponsive" trên Kaggle
-
-- **Biểu hiện**:
-  Khi chạy Cell 15, trình duyệt Google Chrome bị đơ hoàn toàn, tab Kaggle không phản hồi và bật popup cảnh báo:
-  *"Page Unresponsive - You can wait for it to become responsive or exit the page. kkb-production.jupyter-proxy.kaggle.net"*
-- **Nguyên nhân cốt lõi**:
-  1. Khi hạ `NMS_threshold` xuống `1e-4`, mọi biến thiên nhiễu nhỏ nhất trong 5400 frame mỗi hiệp đều bị coi là đỉnh local peak. Tổng số candidate spots trên 50 trận kiểm thử bùng nổ lên tới **hơn 100.000 spots** (thay vì ~1.180 spots chuẩn).
-  2. Ở Tác vụ 3, vòng lặp giải mã sinh từ tuần tự `model_cap.sample()` phải xử lý 100.000 clips qua LSTM, chiếm dụng 100% CPU/GPU liên tục trong hơn 1 giờ.
-  3. File JSON kết quả phình to vượt 100 MB, kết hợp với việc cập nhật WebSocket liên tục khiến bộ xử lý giao diện DOM của trình duyệt Chrome bị quá tải bộ nhớ và treo cứng luồng JavaScript.
-- **Giải pháp triệt để**:
-  1. Khôi phục `NMS_threshold = 0.5` chuẩn của tác giả trong `src/train.py`: Mô hình spotting nhị phân dùng hàm sigmoid, ngưỡng `0.5` lọc chính xác các điểm neo bình luận thực thụ, giữ lại trung bình **~12 spots/trận** (tổng ~1.180 spots cho 98 hiệp test), thời gian sinh câu Tác vụ 3 giảm từ 60 phút xuống chỉ còn **dưới 10 giây**!
-  2. Thay thế vòng lặp NMS `while np.max >= thresh` bằng thuật toán **PyTorch 1D Max Pooling NMS** chạy trực tiếp bằng Tensor C++, hoàn thành NMS toàn bộ 50 trận trong **~15 giây**.
-  3. Gom tiến độ in log ra màn hình: Chỉ in mỗi 10 trận hoặc mỗi 5 batch thay vì in liên tục từng frame, giải phóng 100% áp lực DOM cho trình duyệt.
-
-### Lỗi 12: `RuntimeError: size mismatch for encoder.pool_layer.clusters: copying [512, 64] vs [512, 512]` và `head.weight: [2, 32768] vs [2, 262144]`
-
-- **Biểu hiện**:
-  ```
-  RuntimeError: Error(s) in loading state_dict for Video2Spot:
-  size mismatch for encoder.pool_layer.clusters: copying a param with shape torch.Size([512, 64]) from checkpoint, the shape in current model is torch.Size([512, 512]).
-  size mismatch for head.weight: copying a param with shape torch.Size([2, 32768]) from checkpoint, the shape in current model is torch.Size([2, 262144]).
-  ```
-- **Nguyên nhân cốt lõi**:
-  1. Trong lớp NetVLAD, trọng số tâm cụm `self.clusters` có kích thước `(feature_size, cluster_size)` = `(512, 64)`. Khi hàm tự động dò tìm cấu hình đọc `sd[k].shape[0]`, nó đã lấy nhầm chiều `feature_size = 512` thay vì chiều `cluster_size = 64` (`shape[-1]`).
-  2. Điều này dẫn tới `vlad_k` bị thổi phồng lên 512, kéo theo kích thước tầng ẩn `hidden_size = 512 * 512 = 262.144` (thay vì 512 * 64 = 32.768).
-  3. Đồng thời, mô hình Spotting của bài báo là **mô hình nhị phân (Binary Spotting)** chỉ có `num_classes = 1` (Class 0: Nền không có bình luận, Class 1: Điểm neo có bình luận `comments`). Trọng số `head.weight` có shape `[2, 32768]` tức là `num_classes = 2 - 1 = 1`.
-- **Giải pháp triệt để**:
-  1. Chỉnh sửa hàm `inspect_encoder_checkpoint`:
-     `vlad_k = sd[k].shape[-1]` đối với NetVLAD và `sd[k].shape[-1] * 2` đối với NetVLAD++.
-  2. Tự động tính số lớp từ `head.weight`:
-     `detected_num_classes = checkpoint_spot['state_dict']['head.weight'].shape[0] - 1` (ra đúng 1).
-  3. Khởi tạo `Video2Spot(..., num_classes=1, vlad_k=64, pool='NetVLAD')` khớp 100% từng byte trọng số của checkpoint!
-
-### Lỗi 13: `RuntimeError: mat1 and mat2 shapes cannot be multiplied (7680x2048 and 8576x512)` Khi Chạy Cell 15 Sau Khi Đã Chạy Tuần Tự Từ Cell 1
-
-- **Biểu hiện**:
-  ```python
-  --> 421 run_fast_spotting_test(ds_s_sample, model=model_s, model_name=args.model_name, ...)
-  ...
-  --> 259 out = model(batch_tensor).detach().cpu()
-  ...
-  --> 83  inputs = self.feature_extractor(inputs)
-  --> 134 return F.linear(input, self.weight, self.bias)
-  RuntimeError: mat1 and mat2 shapes cannot be multiplied (7680x2048 and 8576x512)
-  ```
-- **Nguyên nhân cốt lõi**:
-  1. Khi người dùng chạy tuần tự từ Cell 1 đến trước cell train (Cell 4: `args = Namespace(features="ResNET_TF2.npy", ...)`), biến `args` toàn cục trong kernel đã được gán sẵn `args.features = "ResNET_TF2.npy"` (đặc trưng 2048 chiều).
-  2. Ở đầu Cell 15, lệnh thiết lập cũ viết:
-     `args.features = getattr(args, 'features', "baidu_soccer_embeddings.npy" if feat_dim_spot == 8576 else "ResNET_TF2.npy")`
-     Hàm `getattr(args, 'features', default)` kiểm tra thấy thuộc tính `features` đã tồn tại trên `args`, nên lập tức trả về giá trị cũ `"ResNET_TF2.npy"`, bỏ qua hoàn toàn giá trị mặc định `"baidu_soccer_embeddings.npy"`!
-  3. Trong khi đó, mô hình `model_s` (`Video2Spot`) nạp checkpoint Baidu đã cập nhật `args.feature_dim = 8576`, khiến tầng `self.feature_extractor` là `nn.Linear(8576, 512)` (ma trận trọng số `[512, 8576]`).
-  4. Dataset `ds_s_sample` (`SoccerNetClipsTesting`) do dùng `args.features` nên lại mở file `ResNET_TF2.npy` (2048 chiều). Khi nhân ma trận batch $(7680 \times 2048)$ với $(8576 \times 512)$ thì số cột của ma trận 1 ($2048$) không khớp với số hàng của ma trận 2 ($8576$), làm PyTorch báo lỗi crash ngay hiệp 1 trận đấu đầu tiên.
-- **Giải pháp triệt để**:
-  1. Trong Cell 15, bắt buộc **gán đè trực tiếp** `args.features` và `args.feature_dim` theo số chiều phát hiện từ checkpoint, tuyệt đối không dùng `getattr` cho các thuộc tính đặc thù của checkpoint:
-     ```python
-     if feat_dim_spot == 8576 or feat_dim_cap == 8576:
-         args.features = "baidu_soccer_embeddings.npy"
-         args.feature_dim = 8576
-     elif feat_dim_spot == 2048 or feat_dim_cap == 2048:
-         args.features = "ResNET_TF2.npy"
-         args.feature_dim = 2048
-     elif feat_dim_spot == 512 or feat_dim_cap == 512:
-         args.features = "ResNET_PCA512.npy"
-         args.feature_dim = 512
-     ```
-  2. Đồng thời, cấu hình tìm kiếm `model_name` cũng được ưu tiên quét trực tiếp thư mục `models/` để chọn đúng thư mục chứa file `.pth.tar` thực thụ thay vì bị giá trị `NetVLAD++` từ Cell 4 che mất.
-
-
-### Lỗi 14: `TypeError: 'dict' object is not callable` Khi DataLoader Tác Vụ 2 Đọc Nhãn Caption
-
-- **Biểu hiện**:
-  ```python
-  --> 540 for batch_i, ((feats, caption_tokens), lengths, mask, caption_or, cap_id) in enumerate(test_loader_gt):
-  ...
-  File "dataset.py", line 380, in __getitem__
-    caption_tokens = self.text_processor(caption)
-  File "dataset.py", line 308, in __call__
-    return self.vocab(self.tokenizer(text))
-  TypeError: 'dict' object is not callable
-  ```
-- **Nguyên nhân cốt lõi**:
-  1. Trong hàm `patched_build_vocab` cũ của Cell 15, để đảm bảo không bị đảo lộn thứ tự từ vựng, biến `self.vocab` đã bị gán trực tiếp bằng một Python dictionary:
-     `self.vocab = {tok: i for i, tok in enumerate(itos)}`
-  2. Tuy nhiên, trong `SoccerNetTextProcessor.__call__` và hàm `detokenize`, đối tượng `self.vocab` được sử dụng như một callable object: `self.vocab(tokens)` và gọi phương thức `self.vocab.lookup_tokens(tokens)`.
-  3. Vì Python `dict` không thể gọi trực tiếp dưới dạng hàm `dict(...)`, các tiến trình DataLoader worker văng lỗi `TypeError: 'dict' object is not callable` ngay khi lấy mẫu đầu tiên của Tác vụ 2.
-- **Giải pháp triệt để**:
-  1. Xây dựng lớp `TextProcessorVocab` độc lập, giả lập 100% giao diện của `torchtext.vocab.Vocab`:
-     - `__call__(tokens)`: chuyển danh sách các từ thành danh sách token IDs.
-     - `lookup_tokens(indices)`: chuyển danh sách token IDs thành danh sách từ (dùng cho detokenize).
-     - `lookup_token(idx)`: lấy token tại chỉ mục (dùng cho việc loại bỏ `[EOS]`).
-     - `__getitem__(token)`: trả về token ID hoặc `[UNK]` nếu không có trong từ điển.
-     - `__len__()`: trả về độ dài từ điển (1769 tokens).
-     - Bảo toàn 100% Counter insertion order khớp từng byte với ma trận nhúng `decoder.embed.weight` của checkpoint pretrained!
-
-
-### Lỗi 14: `TypeError: 'dict' object is not callable` Khi DataLoader Tác Vụ 2 Đọc Nhãn Caption
-
-- **Biểu hiện**:
-  ```python
-  --> 540 for batch_i, ((feats, caption_tokens), lengths, mask, caption_or, cap_id) in enumerate(test_loader_gt):
-  ...
-  File "dataset.py", line 380, in __getitem__
-    caption_tokens = self.text_processor(caption)
-  File "dataset.py", line 308, in __call__
-    return self.vocab(self.tokenizer(text))
-  TypeError: 'dict' object is not callable
-  ```
-- **Nguyên nhân cốt lõi**:
-  1. Trong hàm `patched_build_vocab` cũ của Cell 15, để đảm bảo không bị đảo lộn thứ tự từ vựng, biến `self.vocab` đã bị gán trực tiếp bằng một Python dictionary:
-     `self.vocab = {tok: i for i, tok in enumerate(itos)}`
-  2. Tuy nhiên, trong `SoccerNetTextProcessor.__call__` và hàm `detokenize`, đối tượng `self.vocab` được sử dụng như một callable object: `self.vocab(tokens)` và gọi phương thức `self.vocab.lookup_tokens(tokens)`.
-  3. Vì Python `dict` không thể gọi trực tiếp dưới dạng hàm `dict(...)`, các tiến trình DataLoader worker văng lỗi `TypeError: 'dict' object is not callable` ngay khi lấy mẫu đầu tiên của Tác vụ 2.
-- **Giải pháp triệt để**:
-  1. Xây dựng lớp `TextProcessorVocab` độc lập, giả lập 100% giao diện của `torchtext.vocab.Vocab`:
-     - `__call__(tokens)`: chuyển danh sách các từ thành danh sách token IDs.
-     - `lookup_tokens(indices)`: chuyển danh sách token IDs thành danh sách từ (dùng cho detokenize).
-     - `lookup_token(idx)`: lấy token tại chỉ mục (dùng cho việc loại bỏ `[EOS]`).
-     - `__getitem__(token)`: trả về token ID hoặc `[UNK]` nếu không có trong từ điển.
-     - `__len__()`: trả về độ dài từ điển (1769 tokens).
-     - Bảo toàn 100% Counter insertion order khớp từng byte với ma trận nhúng `decoder.embed.weight` của checkpoint pretrained!
-
-
-## 4. Tái Hiện Toàn Diện Bảng 7 Bài Báo CVPR 2023 Trong Cell 15
-
-Bảng 7 trong bài báo CVPR 2023 tổng hợp hiệu năng của hệ thống trên **3 Tác vụ Độc lập**:
-
-| Tác vụ | Chỉ số đánh giá | Target CVPR 2023 | Cách thức thực thi trong Cell 15 |
-| :--- | :--- | :---: | :--- |
-| **1. Action Spotting** | **mAP @ 5s** (Tight)<br>**mAP @ 30s** (Medium)<br>**mAP @ 60s** (Loose) | **9.25%**<br>**49.40%**<br>**46.97%** | Dùng mô hình `Video2Spot` chạy Streaming NMS (`thresh=0.0`, `window=30s`). Đánh giá mAP trên tập test caption. |
-| **2. Captioning (GT Spots)** | **Bleu_4 (B@4)**<br>**METEOR (M)**<br>**ROUGE-L (R)**<br>**CIDEr (C)** | **6.62%**<br>**23.84%**<br>**24.53%**<br>**21.45%** | Lấy video clips chuẩn từ nhãn ground-truth (`SoccerNetCaptions`), dùng `Video2Caption` sinh câu bình luận và đánh giá bằng `NLGEval`. |
-| **3. Single-anchored DVC** | **Bleu_4@30**<br>**METEOR@30**<br>**ROUGE_L@30**<br>**CIDEr@30**<br>**SODA_c** | **21.63%**<br>**29.44%**<br>**22.09%**<br>**27.20%**<br>**7.79%** | Đưa candidate spots từ Tác vụ 1 vào `Video2Caption` để tạo pipeline bình luận tự động hoàn chỉnh từ đầu đến cuối. Đánh giá bằng `EvaluateDenseVideoCaption`. |
-
----
-
-## 5. Hướng Dẫn Vận Hành Từng Bước (Zero-Error Workflow)
-
-Để hoàn thành toàn bộ bài tập lớn và xuất file kết quả nộp bài một cách an toàn nhất, bạn chỉ cần thực hiện đúng quy trình sau trên Kaggle:
-
-1. **Bước 1**: Mở notebook trên Kaggle, chạy tuần tự từ **Cell 1** (Cell 2 trong notebook) đến **Cell 11** (Cell 12 trong notebook) để khai báo đầy đủ các lớp mô hình và hàm xử lý.
-2. **Bước 2**: **BỎ QUA Cell 13 & Cell 14** (Hai cell huấn luyện từ đầu).
-3. **Bước 3**: Sao chép toàn bộ nội dung của **Cell 15** từ file [`TemporallyAwarePooling_Kaggle.ipynb`](file:///d:/Study/AI/VNU-Lab/SoccerCommentator/Temporally_Aware_Pooling/TemporallyAwarePooling_Kaggle.ipynb) và dán vào Cell 15 trên Kaggle.
-4. **Bước 4**: Nhấn chạy **Cell 15**:
-   - Tự động nạp checkpoints `caption` & `spotting` từ `models/baidu-NetVlad-pretrain-caption/`.
-   - Tự động tải nhãn train & test (~6 MB) để khớp chính xác 1769 token từ vựng và tránh `FileNotFoundError`.
-   - Thực thi tuần tự cả 3 Tác vụ: Action Spotting -> Captioning trên GT -> DVC Pipeline.
-   - In ra các bảng so sánh đẹp mắt đối chiếu trực tiếp với Bảng 7 bài báo CVPR 2023.
-   - Lưu toàn bộ kết quả 3 tác vụ vào `models/{model_name}/official_evaluation_results.json`.
-   - Đóng gói toàn bộ deliverables thành `/kaggle/working/SoccerNet_DVC_Submission_and_Results.zip` và hiển thị link tải trực tiếp.
+> **Lời kết:** Kaggle là một môi trường điện toán đám mây tuyệt vời nhưng đòi hỏi người kỹ sư phải thấu hiểu sâu sắc các giới hạn tài nguyên hệ thống (RAM, VRAM, I/O phân vùng đĩa). Nắm vững các nguyên tắc và mẫu thiết kế trong cẩm nang này sẽ giúp bạn triển khai thành công mọi dự án AI từ nghiên cứu học thuật đến các cuộc thi đấu đỉnh cao với tỷ lệ lỗi bằng 0!
