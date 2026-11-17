@@ -1,0 +1,125 @@
+{
+    "UrlLocal": "germany_bundesliga/2016-2017/2016-11-05 - 17-30 Hamburger SV 2 - 5 Dortmund",
+    "predictions": [
+        {
+            "gameTime": "1 - 09:50",
+            "label": "",
+            "position": "590000",
+            "half": "1",
+            "confidence": "0.7616",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 10:36",
+            "label": "",
+            "position": "636000",
+            "half": "1",
+            "confidence": "0.7274",
+            "comment": "[PLAYER] ([TEAM]) attempts to send over a cross in order to find one of his teammates, but an opposition defender averts the danger by intercepting the effort. The ball is out of play. [TEAM] win a corner kick."
+        },
+        {
+            "gameTime": "1 - 16:26",
+            "label": "",
+            "position": "986000",
+            "half": "1",
+            "confidence": "0.7652",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 30:37",
+            "label": "substitution",
+            "position": "1837000",
+            "half": "1",
+            "confidence": "0.8439",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "1 - 32:06",
+            "label": "",
+            "position": "1926000",
+            "half": "1",
+            "confidence": "0.7554",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 40:43",
+            "label": "",
+            "position": "2443000",
+            "half": "1",
+            "confidence": "0.7635",
+            "comment": "[PLAYER] ([TEAM]) is unlucky with a low drive from the edge of the box. A decent save by [PLAYER] stops the ball from hitting the middle of the net."
+        },
+        {
+            "gameTime": "1 - 44:45",
+            "label": "",
+            "position": "2685000",
+            "half": "1",
+            "confidence": "0.7240",
+            "comment": "[PLAYER] ([TEAM]) is offside and the linesman raises his flag."
+        },
+        {
+            "gameTime": "2 - 06:46",
+            "label": "substitution",
+            "position": "406000",
+            "half": "2",
+            "confidence": "0.8279",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 12:08",
+            "label": "",
+            "position": "728000",
+            "half": "2",
+            "confidence": "0.7568",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared. The referee points to the corner flag and [TEAM] will take a corner."
+        },
+        {
+            "gameTime": "2 - 18:59",
+            "label": "",
+            "position": "1139000",
+            "half": "2",
+            "confidence": "0.7619",
+            "comment": "[PLAYER] ([TEAM]) receives a pass and decides to smash the ball from long range. His poor effort sails well wide of the right post."
+        },
+        {
+            "gameTime": "2 - 22:28",
+            "label": "y-card",
+            "position": "1348000",
+            "half": "2",
+            "confidence": "0.7420",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 24:08",
+            "label": "substitution",
+            "position": "1448000",
+            "half": "2",
+            "confidence": "0.8255",
+            "comment": "[PLAYER] is substituted due to injury. [COACH] gives a chance to [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 35:25",
+            "label": "substitution",
+            "position": "2125000",
+            "half": "2",
+            "confidence": "0.7604",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 39:03",
+            "label": "",
+            "position": "2343000",
+            "half": "2",
+            "confidence": "0.7619",
+            "comment": "[PLAYER] ([TEAM]) attempts to send over a cross in order to find one of his teammates, but an opposition defender averts the danger by intercepting the effort. The ball is out of play. [TEAM] win a corner kick."
+        },
+        {
+            "gameTime": "2 - 39:43",
+            "label": "y-card",
+            "position": "2383000",
+            "half": "2",
+            "confidence": "0.7512",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        }
+    ]
+}

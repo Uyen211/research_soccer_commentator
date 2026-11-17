@@ -1,0 +1,189 @@
+{
+    "UrlLocal": "germany_bundesliga/2016-2017/2017-03-04 - 17-30 Dortmund 6 - 2 Bayer Leverkusen",
+    "predictions": [
+        {
+            "gameTime": "1 - 00:00",
+            "label": "comments",
+            "position": "0",
+            "half": "1",
+            "confidence": "0.5140538215637207",
+            "comment": "The game restarts for the second half ."
+        },
+        {
+            "gameTime": "1 - 02:56",
+            "label": "comments",
+            "position": "176000",
+            "half": "1",
+            "confidence": "0.5155206918716431",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick but it is cleared by the first defender ."
+        },
+        {
+            "gameTime": "1 - 09:28",
+            "label": "comments",
+            "position": "568000",
+            "half": "1",
+            "confidence": "0.5013160705566406",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but [PLAYER] comes off his line to gather the ball ."
+        },
+        {
+            "gameTime": "1 - 13:46",
+            "label": "comments",
+            "position": "826000",
+            "half": "1",
+            "confidence": "0.5747693181037903",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 14:20",
+            "label": "comments",
+            "position": "860000",
+            "half": "1",
+            "confidence": "0.6040772199630737",
+            "comment": "[PLAYER] ([TEAM]) will deliver the ball into the penalty box from a corner kick ."
+        },
+        {
+            "gameTime": "1 - 18:09",
+            "label": "comments",
+            "position": "1089000",
+            "half": "1",
+            "confidence": "0.6221471428871155",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 25:17",
+            "label": "comments",
+            "position": "1517000",
+            "half": "1",
+            "confidence": "0.5258418321609497",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 29:13",
+            "label": "comments",
+            "position": "1753000",
+            "half": "1",
+            "confidence": "0.6686829328536987",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 33:05",
+            "label": "comments",
+            "position": "1985000",
+            "half": "1",
+            "confidence": "0.5806717872619629",
+            "comment": "[PLAYER] ([TEAM]) receives a sweet pass inside the box , but his effort on goal is blocked by the defender . [TEAM] have been awarded a corner kick . The referee and one of his assistants both point at the corner flag ."
+        },
+        {
+            "gameTime": "1 - 33:28",
+            "label": "comments",
+            "position": "2008000",
+            "half": "1",
+            "confidence": "0.5437474846839905",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 35:40",
+            "label": "comments",
+            "position": "2140000",
+            "half": "1",
+            "confidence": "0.5251604318618774",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick and immediately restarts play with a short pass ."
+        },
+        {
+            "gameTime": "1 - 38:03",
+            "label": "comments",
+            "position": "2283000",
+            "half": "1",
+            "confidence": "0.599437952041626",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "1 - 43:44",
+            "label": "comments",
+            "position": "2624000",
+            "half": "1",
+            "confidence": "0.5353120565414429",
+            "comment": "[COACH] has decided to make a change . [PLAYER] ([TEAM]) replaces [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 08:01",
+            "label": "comments",
+            "position": "481000",
+            "half": "2",
+            "confidence": "0.5058599710464478",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "2 - 12:32",
+            "label": "comments",
+            "position": "752000",
+            "half": "2",
+            "confidence": "0.5829692482948303",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "2 - 16:48",
+            "label": "comments",
+            "position": "1008000",
+            "half": "2",
+            "confidence": "0.5165996551513672",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "2 - 18:52",
+            "label": "comments",
+            "position": "1132000",
+            "half": "2",
+            "confidence": "0.5408810973167419",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 20:40",
+            "label": "comments",
+            "position": "1240000",
+            "half": "2",
+            "confidence": "0.5165863633155823",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box , but the opposition 's defence is quick to react and thwarts the attack ."
+        },
+        {
+            "gameTime": "2 - 21:09",
+            "label": "comments",
+            "position": "1269000",
+            "half": "2",
+            "confidence": "0.6567654013633728",
+            "comment": "[PLAYER] ([TEAM]) takes the corner kick and sends the ball among a huddle of players inside the penalty area , but one of the defenders clears it to safety ."
+        },
+        {
+            "gameTime": "2 - 27:38",
+            "label": "comments",
+            "position": "1658000",
+            "half": "2",
+            "confidence": "0.6541470885276794",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 34:18",
+            "label": "comments",
+            "position": "2058000",
+            "half": "2",
+            "confidence": "0.5849607586860657",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 35:31",
+            "label": "comments",
+            "position": "2131000",
+            "half": "2",
+            "confidence": "0.6116458773612976",
+            "comment": "[PLAYER] ([TEAM]) is cautioned by the referee for a foul that he committed a little earlier ."
+        },
+        {
+            "gameTime": "2 - 40:28",
+            "label": "comments",
+            "position": "2428000",
+            "half": "2",
+            "confidence": "0.6206600069999695",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        }
+    ]
+}

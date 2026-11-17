@@ -1,0 +1,117 @@
+{
+    "UrlLocal": "germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund",
+    "predictions": [
+        {
+            "gameTime": "1 - 18:50",
+            "label": "",
+            "position": "1130000",
+            "half": "1",
+            "confidence": "0.7543",
+            "comment": "[PLAYER] ([TEAM]) receives a pass and decides to smash the ball from long range. His poor effort sails well wide of the right post."
+        },
+        {
+            "gameTime": "1 - 26:25",
+            "label": "",
+            "position": "1585000",
+            "half": "1",
+            "confidence": "0.7662",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "1 - 29:32",
+            "label": "y-card",
+            "position": "1772000",
+            "half": "1",
+            "confidence": "0.7167",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "1 - 38:45",
+            "label": "y-card",
+            "position": "2325000",
+            "half": "1",
+            "confidence": "0.7467",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "1 - 40:27",
+            "label": "y-card",
+            "position": "2427000",
+            "half": "1",
+            "confidence": "0.7357",
+            "comment": "[PLAYER] ([TEAM]) is shown a yellow card by the referee for a bad sliding tackle on an opponent."
+        },
+        {
+            "gameTime": "2 - 10:22",
+            "label": "",
+            "position": "622000",
+            "half": "2",
+            "confidence": "0.7312",
+            "comment": "[PLAYER] ([TEAM]) is first to the rebound but his shot is blocked. Wow, what an escape there for the opposition. The ball goes behind for a corner. [TEAM] will have an opportunity to threaten the opposition's goal."
+        },
+        {
+            "gameTime": "2 - 12:18",
+            "label": "y-card",
+            "position": "738000",
+            "half": "2",
+            "confidence": "0.7040",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 12:45",
+            "label": "substitution",
+            "position": "765000",
+            "half": "2",
+            "confidence": "0.8517",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 15:17",
+            "label": "substitution",
+            "position": "917000",
+            "half": "2",
+            "confidence": "0.8373",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 23:45",
+            "label": "substitution",
+            "position": "1425000",
+            "half": "2",
+            "confidence": "0.8040",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 25:01",
+            "label": "",
+            "position": "1501000",
+            "half": "2",
+            "confidence": "0.7179",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 30:55",
+            "label": "",
+            "position": "1855000",
+            "half": "2",
+            "confidence": "0.7272",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "2 - 37:12",
+            "label": "substitution",
+            "position": "2232000",
+            "half": "2",
+            "confidence": "0.8640",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 46:48",
+            "label": "substitution",
+            "position": "2808000",
+            "half": "2",
+            "confidence": "0.8593",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        }
+    ]
+}

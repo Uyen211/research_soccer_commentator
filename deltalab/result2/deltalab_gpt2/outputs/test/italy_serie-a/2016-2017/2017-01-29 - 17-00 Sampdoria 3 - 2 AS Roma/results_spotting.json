@@ -1,0 +1,75 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2017-01-29 - 17-00 Sampdoria 3 - 2 AS Roma",
+    "predictions": [
+        {
+            "gameTime": "1 - 13:15",
+            "label": "",
+            "position": "795000",
+            "half": "1",
+            "confidence": "0.7005"
+        },
+        {
+            "gameTime": "1 - 28:59",
+            "label": "y-card",
+            "position": "1739000",
+            "half": "1",
+            "confidence": "0.7260"
+        },
+        {
+            "gameTime": "1 - 38:25",
+            "label": "",
+            "position": "2305000",
+            "half": "1",
+            "confidence": "0.7382"
+        },
+        {
+            "gameTime": "2 - 03:04",
+            "label": "",
+            "position": "184000",
+            "half": "2",
+            "confidence": "0.7183"
+        },
+        {
+            "gameTime": "2 - 12:46",
+            "label": "",
+            "position": "766000",
+            "half": "2",
+            "confidence": "0.7684"
+        },
+        {
+            "gameTime": "2 - 16:40",
+            "label": "substitution",
+            "position": "1000000",
+            "half": "2",
+            "confidence": "0.7964"
+        },
+        {
+            "gameTime": "2 - 23:50",
+            "label": "substitution",
+            "position": "1430000",
+            "half": "2",
+            "confidence": "0.8066"
+        },
+        {
+            "gameTime": "2 - 26:21",
+            "label": "",
+            "position": "1581000",
+            "half": "2",
+            "confidence": "0.7501"
+        },
+        {
+            "gameTime": "2 - 32:15",
+            "label": "substitution",
+            "position": "1935000",
+            "half": "2",
+            "confidence": "0.8006"
+        },
+        {
+            "gameTime": "2 - 38:29",
+            "label": "substitution",
+            "position": "2309000",
+            "half": "2",
+            "confidence": "0.8421"
+        }
+    ]
+}

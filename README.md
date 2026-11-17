@@ -17,34 +17,53 @@ SoccerCommentator/
 ├── 📄 .gitignore                          # Cấu hình lọc bỏ môi trường ảo, cache và checkpoint nặng
 ├── 📄 README.md                           # Tài liệu tổng quan toàn bộ dự án
 │
-├── 📁 model-nghien-cuu/                   # Phân hệ Nghiên cứu Lý thuyết & Khảo cứu Khoa học
-│   ├── 📁 literature_review/              # Khảo cứu các nhóm bài báo (Groups 1 - 5), tổng hợp phương pháp
+├── 📁 model-nghien-cuu/                   # PHÂN HỆ 1: NGHIÊN CỨU LÝ THUYẾT & KHẢO CỨU KHOA HỌC
+│   ├── 📄 README.md                       # Tài liệu phát biểu bài toán, giả định đệm 5 phút & mục tiêu
+│   ├── 📁 literature_review/              # Khảo cứu 5 nhóm bài báo học thuật chuyên sâu (Groups 1 - 5)
 │   │   ├── 📁 architectural_diagram/      # Sơ đồ tư duy kiến trúc mô hình (Mermaid, Draw.io)
-│   │   └── 📁 raw-paper/                  # Tài liệu và tóm tắt paper học thuật
-│   ├── 📁 overview/                       # Phân tích bài toán, mục tiêu, và EDA dữ liệu SoccerNet-v2
-│   ├── 📁 guide/                          # Hướng dẫn tư duy giải quyết vấn đề và tài liệu triển khai
-│   └── 📁 src/                            # Mã nguồn thực nghiệm Event Extractor ban đầu
+│   │   └── 📁 raw-paper/                  # 85 bài báo học thuật gốc (PDF & Markdown)
+│   ├── 📁 overview/                       # Phân tích bài toán, dữ liệu, pipeline và chẩn đoán thất bại
+│   ├── 📁 guide/                          # Cẩm nang tư duy giải quyết vấn đề và bài học thiết kế
+│   └── 📁 src/                            # Thực nghiệm EDA dữ liệu và phân tích điểm lỗi sự kiện
 │
-├── 📁 Temporally_Aware_Pooling/           # Phân hệ Baseline (CVPR 2023 CVSports)
+├── 📁 Temporally_Aware_Pooling/           # PHÂN HỆ 2: BASELINE MODEL (CVPR 2023 CVSports)
+│   ├── 📄 README.md                       # Hướng dẫn chi tiết phân hệ Baseline
+│   ├── 📓 done-baseline.ipynb             # Notebook hoàn chỉnh thực thi pipeline 2 giai đoạn trên Kaggle
+│   ├── 📄 2304.md                         # Báo cáo phân tích chuyên sâu bài báo CVPR 2023
 │   ├── 📄 KAGGLE_PIPELINE_REPORT.md       # Báo cáo kỹ thuật chi tiết tối ưu pipeline chạy trên Kaggle
-│   ├── 📄 notebook41657efc28.ipynb        # Kaggle Notebook thực thi toàn bộ pipeline 2 giai đoạn
-│   ├── 📄 2304.md                         # Báo cáo phân tích chuyên sâu bài báo gốc
 │   ├── 📁 sn-caption/                     # Mã nguồn chuẩn từ SoccerNet (NetVLAD, NetRVLAD, LSTM)
-│   └── 📁 SoccerNet_DVC_Submission_and_Results1/ # Kết quả submissions và benchmark chính thức
+│   └── 📁 result/                         # Kết quả submissions và benchmark 98 trận test chính thức
 │
-└── 📁 deltalab/                           # Phân hệ Giải pháp DeLTA Lab (SoccerNet Challenge 2024)
-    └── 📁 soccernet-caption-deltalab/     # Pipeline Q-Former + NanoGPT (GPT-2) End-to-End
-        ├── 📄 main.py                     # Entry point điều phối 4 giai đoạn
-        ├── 📄 classifying.py              # Pretrain visual encoder phân loại sự kiện
-        ├── 📄 captioning.py               # Huấn luyện mô hình sinh bình luận & DVC inference
-        ├── 📄 spotting.py                 # Action Spotting với Multi-class Softmax & NMS
-        ├── 📄 model_gpt.py & gpt.py       # Tích hợp NanoGPT với VideoEncoder
-        └── 📄 dataset.py                  # Bộ nạp dữ liệu SoccerNet 2024 (Baidu Embeddings 8576d)
+├── 📁 deltalab/                           # PHÂN HỆ 3: ĐỘT PHÁ DELTA LAB (SoccerNet 2024 Winner)
+│   ├── 📄 README.md                       # Hướng dẫn chi tiết phân hệ DeLTA Lab
+│   ├── 📓 DeLTA_Lab_SoccerNet_Caption_Kaggle.ipynb # Notebook sản phẩm hoàn chỉnh chạy trên Kaggle GPU Free
+│   ├── 🐍 build_deltalab_kaggle_notebook.py # Script tự động biên dịch, kiểm tra AST và tạo notebook
+│   ├── 📁 soccernet-caption-deltalab/     # Mã nguồn gốc Q-Former + NanoGPT (GPT-2) End-to-End
+│   └── 📁 result2/                        # Kết quả submissions, đánh giá chính thức và checkpoints
+│
+├── 📁 benchmark_comparison/               # PHÂN HỆ 4: ĐỐI CHIẾU & ĐÁNH GIÁ THỰC NGHIỆM CHÉO
+│   ├── 📄 README.md                       # Hướng dẫn chi tiết phân hệ đối chiếu benchmark
+│   ├── 🐍 create_benchmark_comparison.py  # Script ghép nối thời gian (Greedy Matching) và trích xuất chỉ số
+│   ├── 📊 baseline_comparison.json        # Dữ liệu đối chiếu chi tiết 98 trận test (Baseline vs Ground Truth)
+│   ├── 📊 deltalab_comparison.json        # Dữ liệu đối chiếu chi tiết 98 trận test (DeLTA Lab vs Ground Truth)
+│   ├── 📑 thong_ke_baseline.md            # Báo cáo thống kê hiệu năng chi tiết của Baseline
+│   ├── 📑 thong_ke_deltalab.md            # Báo cáo thống kê hiệu năng chi tiết của DeLTA Lab
+│   └── 📑 danh_gia_chuyen_sau_deltalab_vs_baseline.md # Phân tích chuyên sâu đối chiếu độ lệch, ảo giác & lỗi
+│
+└── 📁 e2e-spot/                           # PHÂN HỆ 5: TRÍCH XUẤT ĐẶC TRƯNG E2E-SPOT & BENCHMARK THỰC THỜI
+    ├── 📄 README.md                       # Hướng dẫn chi tiết phân hệ E2E-Spot
+    ├── 📄 E2E_SPOT_FEATURE_EXTRACTION_PLAN.md # Chiến lược trích xuất đặc trưng & Instant Sync Hugging Face
+    ├── 📓 E2E_Spot_Feature_Extractor_Kaggle.ipynb # Notebook trích xuất feature từ video 224p (Zero-Disk)
+    ├── 📓 01_Feature_Similarity_Analysis_Baidu_vs_E2ESpot.ipynb # Phân tích tương quan Cosine/CKA Baidu vs E2E-Spot
+    ├── 📓 02_DeLTA_Lab_E2ESpot_Latency_and_Benchmark.ipynb # Đánh giá độ trễ, FPS và tài nguyên suy luận
+    ├── 📓 03_DeLTA_Lab_E2ESpot_FullGrid_LoRA_Benchmark.ipynb # Thử nghiệm Grid Search LoRA visual adaptation
+    ├── 📁 spot/                           # Module kiến trúc mạng E2E-Spot (RegNet-Y + GSM + Bi-GRU)
+    └── 📁 result_comparison/              # Kết quả đối chiếu phân tích tương quan đặc trưng & độ trễ
 ```
 
 ---
 
-## 🧠 Tổng Quan 2 Giải Pháp Nổi Bật Trong Repo
+## 🧠 Các Phân Hệ & Giải Pháp Chủ Đạo Trong Repo
 
 ### 1. Temporally-Aware Feature Pooling (CVPR 2023)
 * **Tác giả:** Hassan Mkhallati et al. (University of Surrey & Vrije Universiteit Brussel).
@@ -54,13 +73,21 @@ SoccerCommentator/
 * **Cơ chế:** Tách biệt 2 giai đoạn độc lập: Action Spotting (phát hiện mốc sự kiện) $\rightarrow$ Captioning (sinh bình luận dựa trên mốc đã phát hiện).
 
 ### 2. DeLTA Lab Solution (SoccerNet 2024 Challenge)
-* **Tác giả:** Nhóm nghiên cứu DeLTA Lab.
+* **Tác giả:** Nhóm nghiên cứu DeLTA Lab (Quán quân DVC SoccerNet 2024).
 * **Kiến trúc:**
   * **Visual Encoder / Pooling:** BLIP-2 style `QFormerVideoPooling` (4-layer Transformer Decoder với 8 trainable query tokens).
   * **Language Model:** NanoGPT (`gpt2` 124M hoặc `gpt2-medium` 355M) được huấn luyện **End-to-End** cùng Q-Former (không freeze LLM).
   * **Feature đầu vào:** Baidu Soccer Embeddings (8576 chiều, 1 fps, cửa sổ 30s).
   * **Action Spotting:** Chuyển đổi bài toán phát hiện sự kiện sang phân loại đa lớp (Multi-class Softmax kèm Background) kết hợp Non-Maximum Suppression (NMS threshold = 0.7, window = 30s).
 * **Kết quả Benchmark:** Đạt điểm **METEOR ~26**, Bleu-4 ~0.25, CIDEr ~0.495 trên tập Test chính thức.
+
+### 3. Phân Hệ Đối Chiếu Thực Nghiệm (Cross-Benchmark Comparison)
+* **Quy mô:** Thực hiện Greedy Temporal Matching đối chiếu chéo kết quả dự đoán của Baseline và DeLTA Lab trên toàn bộ 98 trận đấu Test Set so với nhãn Ground Truth thực tế.
+* **Đánh giá:** Xuất bản các báo cáo phân tích định lượng (Precision, Recall, F1 ở dung sai 30s & 5s), phân rã theo từng giải đấu châu Âu và từng loại hành động cụ thể.
+
+### 4. Hướng Nghiên Cứu Đặc Trưng Thực Thời (E2E-Spot & LoRA Adaptation)
+* **Mục tiêu:** Vượt qua sự phụ thuộc vào đặc trưng đóng trích xuất sẵn (Baidu Features) bằng cách sử dụng trực tiếp mô hình Action Spotting đầu-cuối **E2E-Spot** (RegNet-Y + GSM + Bi-GRU 736 chiều).
+* **Thực nghiệm:** Phân tích tương quan không gian biểu diễn (Cosine/CKA), đo lường độ trễ từng chặng (End-to-End Latency) và huấn luyện LoRA visual adapter để tối ưu khả năng sinh bình luận trực tiếp từ luồng video.
 
 ---
 

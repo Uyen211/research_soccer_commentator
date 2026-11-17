@@ -1,0 +1,133 @@
+{
+    "UrlLocal": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+    "predictions": [
+        {
+            "gameTime": "1 - 07:21",
+            "label": "comments",
+            "position": "441000",
+            "half": "1",
+            "confidence": "0.5746328234672546",
+            "comment": "[PLAYER] ([TEAM]) is flagged for offside ."
+        },
+        {
+            "gameTime": "1 - 13:19",
+            "label": "comments",
+            "position": "799000",
+            "half": "1",
+            "confidence": "0.5126991271972656",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates . The ball is easily cleared out of danger ."
+        },
+        {
+            "gameTime": "1 - 14:02",
+            "label": "comments",
+            "position": "842000",
+            "half": "1",
+            "confidence": "0.6159642934799194",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but it 's intercepted by the defender ."
+        },
+        {
+            "gameTime": "1 - 35:12",
+            "label": "comments",
+            "position": "2112000",
+            "half": "1",
+            "confidence": "0.5589089393615723",
+            "comment": "[PLAYER] ([TEAM]) is caught offside !"
+        },
+        {
+            "gameTime": "1 - 35:59",
+            "label": "comments",
+            "position": "2159000",
+            "half": "1",
+            "confidence": "0.5155826807022095",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "1 - 38:54",
+            "label": "comments",
+            "position": "2334000",
+            "half": "1",
+            "confidence": "0.6100631952285767",
+            "comment": "[PLAYER] ([TEAM]) is adjudged to have been offside when making his run ."
+        },
+        {
+            "gameTime": "1 - 41:40",
+            "label": "comments",
+            "position": "2500000",
+            "half": "1",
+            "confidence": "0.506277322769165",
+            "comment": "[PLAYER] ([TEAM]) is flagged for offside ."
+        },
+        {
+            "gameTime": "2 - 07:02",
+            "label": "comments",
+            "position": "422000",
+            "half": "2",
+            "confidence": "0.5398803949356079",
+            "comment": "[PLAYER] ([TEAM]) takes the ball and sets it for the free kick ."
+        },
+        {
+            "gameTime": "2 - 19:16",
+            "label": "comments",
+            "position": "1156000",
+            "half": "2",
+            "confidence": "0.5061966776847839",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it 's cleared ."
+        },
+        {
+            "gameTime": "2 - 29:37",
+            "label": "comments",
+            "position": "1777000",
+            "half": "2",
+            "confidence": "0.5303098559379578",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 30:55",
+            "label": "comments",
+            "position": "1855000",
+            "half": "2",
+            "confidence": "0.6005768179893494",
+            "comment": "[PLAYER] ([TEAM]) is cautioned by the referee for a foul that he committed a little earlier ."
+        },
+        {
+            "gameTime": "2 - 32:31",
+            "label": "comments",
+            "position": "1951000",
+            "half": "2",
+            "confidence": "0.5735757350921631",
+            "comment": "[PLAYER] ([TEAM]) is flagged for offside ."
+        },
+        {
+            "gameTime": "2 - 34:35",
+            "label": "comments",
+            "position": "2075000",
+            "half": "2",
+            "confidence": "0.5481602549552917",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 36:36",
+            "label": "comments",
+            "position": "2196000",
+            "half": "2",
+            "confidence": "0.5659006834030151",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick and immediately restarts play with a short pass ."
+        },
+        {
+            "gameTime": "2 - 37:14",
+            "label": "comments",
+            "position": "2234000",
+            "half": "2",
+            "confidence": "0.5756422877311707",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates . The ball is easily cleared out of danger ."
+        },
+        {
+            "gameTime": "2 - 44:40",
+            "label": "comments",
+            "position": "2680000",
+            "half": "2",
+            "confidence": "0.5156589150428772",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        }
+    ]
+}

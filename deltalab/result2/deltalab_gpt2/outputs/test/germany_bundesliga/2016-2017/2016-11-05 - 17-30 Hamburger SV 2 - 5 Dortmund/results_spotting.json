@@ -1,0 +1,110 @@
+{
+    "UrlLocal": "germany_bundesliga/2016-2017/2016-11-05 - 17-30 Hamburger SV 2 - 5 Dortmund",
+    "predictions": [
+        {
+            "gameTime": "1 - 09:50",
+            "label": "",
+            "position": "590000",
+            "half": "1",
+            "confidence": "0.7616"
+        },
+        {
+            "gameTime": "1 - 10:36",
+            "label": "",
+            "position": "636000",
+            "half": "1",
+            "confidence": "0.7274"
+        },
+        {
+            "gameTime": "1 - 16:26",
+            "label": "",
+            "position": "986000",
+            "half": "1",
+            "confidence": "0.7652"
+        },
+        {
+            "gameTime": "1 - 30:37",
+            "label": "substitution",
+            "position": "1837000",
+            "half": "1",
+            "confidence": "0.8439"
+        },
+        {
+            "gameTime": "1 - 32:06",
+            "label": "",
+            "position": "1926000",
+            "half": "1",
+            "confidence": "0.7554"
+        },
+        {
+            "gameTime": "1 - 40:43",
+            "label": "",
+            "position": "2443000",
+            "half": "1",
+            "confidence": "0.7635"
+        },
+        {
+            "gameTime": "1 - 44:45",
+            "label": "",
+            "position": "2685000",
+            "half": "1",
+            "confidence": "0.7240"
+        },
+        {
+            "gameTime": "2 - 06:46",
+            "label": "substitution",
+            "position": "406000",
+            "half": "2",
+            "confidence": "0.8279"
+        },
+        {
+            "gameTime": "2 - 12:08",
+            "label": "",
+            "position": "728000",
+            "half": "2",
+            "confidence": "0.7568"
+        },
+        {
+            "gameTime": "2 - 18:59",
+            "label": "",
+            "position": "1139000",
+            "half": "2",
+            "confidence": "0.7619"
+        },
+        {
+            "gameTime": "2 - 22:28",
+            "label": "y-card",
+            "position": "1348000",
+            "half": "2",
+            "confidence": "0.7420"
+        },
+        {
+            "gameTime": "2 - 24:08",
+            "label": "substitution",
+            "position": "1448000",
+            "half": "2",
+            "confidence": "0.8255"
+        },
+        {
+            "gameTime": "2 - 35:25",
+            "label": "substitution",
+            "position": "2125000",
+            "half": "2",
+            "confidence": "0.7604"
+        },
+        {
+            "gameTime": "2 - 39:03",
+            "label": "",
+            "position": "2343000",
+            "half": "2",
+            "confidence": "0.7619"
+        },
+        {
+            "gameTime": "2 - 39:43",
+            "label": "y-card",
+            "position": "2383000",
+            "half": "2",
+            "confidence": "0.7512"
+        }
+    ]
+}

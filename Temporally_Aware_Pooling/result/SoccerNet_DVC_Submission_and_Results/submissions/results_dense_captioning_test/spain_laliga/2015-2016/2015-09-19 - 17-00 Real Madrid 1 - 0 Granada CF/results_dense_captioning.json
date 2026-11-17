@@ -1,0 +1,117 @@
+{
+    "UrlLocal": "spain_laliga/2015-2016/2015-09-19 - 17-00 Real Madrid 1 - 0 Granada CF",
+    "predictions": [
+        {
+            "gameTime": "1 - 10:59",
+            "label": "comments",
+            "position": "659000",
+            "half": "1",
+            "confidence": "0.5709954500198364",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 13:02",
+            "label": "comments",
+            "position": "782000",
+            "half": "1",
+            "confidence": "0.5400399565696716",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 19:44",
+            "label": "comments",
+            "position": "1184000",
+            "half": "1",
+            "confidence": "0.5012181401252747",
+            "comment": "[PLAYER] ([TEAM]) is caught offside !"
+        },
+        {
+            "gameTime": "1 - 22:49",
+            "label": "comments",
+            "position": "1369000",
+            "half": "1",
+            "confidence": "0.5716480612754822",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 30:28",
+            "label": "comments",
+            "position": "1828000",
+            "half": "1",
+            "confidence": "0.5240116119384766",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "1 - 40:59",
+            "label": "comments",
+            "position": "2459000",
+            "half": "1",
+            "confidence": "0.563843309879303",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "1 - 42:38",
+            "label": "comments",
+            "position": "2558000",
+            "half": "1",
+            "confidence": "0.6440399885177612",
+            "comment": "[PLAYER] ([TEAM]) is awarded a yellow card for his tackle . He does n't seem to agree with the decision , but [REFEREE] ignores the protests ."
+        },
+        {
+            "gameTime": "1 - 44:10",
+            "label": "comments",
+            "position": "2650000",
+            "half": "1",
+            "confidence": "0.5432263612747192",
+            "comment": "[PLAYER] ([TEAM]) makes a yard for himself on the edge of the box after picking up a pass , but produces a poor effort that sails high over the bar ."
+        },
+        {
+            "gameTime": "2 - 13:02",
+            "label": "comments",
+            "position": "782000",
+            "half": "2",
+            "confidence": "0.5438186526298523",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but it 's intercepted by the defender ."
+        },
+        {
+            "gameTime": "2 - 14:23",
+            "label": "comments",
+            "position": "863000",
+            "half": "2",
+            "confidence": "0.5195252895355225",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball in , but [PLAYER] comfortably gathers the ball ."
+        },
+        {
+            "gameTime": "2 - 19:29",
+            "label": "comments",
+            "position": "1169000",
+            "half": "2",
+            "confidence": "0.5470924377441406",
+            "comment": "[PLAYER] ([TEAM]) is heading toward the corner flag to take the set piece ."
+        },
+        {
+            "gameTime": "2 - 19:56",
+            "label": "comments",
+            "position": "1196000",
+            "half": "2",
+            "confidence": "0.5381457805633545",
+            "comment": "[PLAYER] ([TEAM]) makes a yard for himself inside the box after an accurate pass and takes a shot that goes just wide of the left post ."
+        },
+        {
+            "gameTime": "2 - 23:48",
+            "label": "comments",
+            "position": "1428000",
+            "half": "2",
+            "confidence": "0.6064411997795105",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "2 - 28:25",
+            "label": "comments",
+            "position": "1705000",
+            "half": "2",
+            "confidence": "0.5403050780296326",
+            "comment": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area , but the opposition 's defence is ready and knocks the ball to safety ."
+        }
+    ]
+}

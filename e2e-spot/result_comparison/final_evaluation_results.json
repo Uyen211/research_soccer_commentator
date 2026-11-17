@@ -1,0 +1,57 @@
+{
+    "Spotting_mAP_tight": {
+        "Baseline": 0.0446,
+        "DeLTA_Baidu": 0.0909,
+        "DeLTA_E2ESpot": 0.06964120935786788
+    },
+    "Spotting_mAP_loose": {
+        "Baseline": 0.424,
+        "DeLTA_Baidu": 0.1591,
+        "DeLTA_E2ESpot": 0.5921945394344027
+    },
+    "Spotting_mAP_medium": {
+        "Baseline": 0.2343,
+        "DeLTA_Baidu": 0.125,
+        "DeLTA_E2ESpot": 0.33572165228247297
+    },
+    "Spotting_Precision": {
+        "Baseline": 0.4984,
+        "DeLTA_Baidu": 0.4511,
+        "DeLTA_E2ESpot": 0.33572165228247297
+    },
+    "Spotting_Recall": {
+        "Baseline": 0.752,
+        "DeLTA_Baidu": 0.7847,
+        "DeLTA_E2ESpot": 0.7903143368259647
+    },
+    "Spotting_F1_30s": {
+        "Baseline": 0.5995,
+        "DeLTA_Baidu": 0.5729,
+        "DeLTA_E2ESpot": 0.4712560478494419
+    },
+    "DVC_Bleu1_30s": {
+        "Baseline": 0.385,
+        "DeLTA_Baidu": 0.3964,
+        "DeLTA_E2ESpot": 0.1615367831114443
+    },
+    "DVC_Bleu4_30s": {
+        "Baseline": 0.2575,
+        "DeLTA_Baidu": 0.2506,
+        "DeLTA_E2ESpot": 0.024721214921958938
+    },
+    "DVC_METEOR_30s": {
+        "Baseline": 0.2369,
+        "DeLTA_Baidu": 0.2566,
+        "DeLTA_E2ESpot": 0.1543035323482702
+    },
+    "DVC_ROUGE_L_30s": {
+        "Baseline": 0.3728,
+        "DeLTA_Baidu": 0.3802,
+        "DeLTA_E2ESpot": 0.19332661610336485
+    },
+    "DVC_CIDEr_30s": {
+        "Baseline": 0.3728,
+        "DeLTA_Baidu": 0.3775,
+        "DeLTA_E2ESpot": 0.19602089275917609
+    }
+}

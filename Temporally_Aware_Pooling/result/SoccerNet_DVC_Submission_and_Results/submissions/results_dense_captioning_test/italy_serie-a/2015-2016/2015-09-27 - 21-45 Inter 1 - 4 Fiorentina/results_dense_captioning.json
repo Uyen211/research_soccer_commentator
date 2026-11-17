@@ -1,0 +1,77 @@
+{
+    "UrlLocal": "italy_serie-a/2015-2016/2015-09-27 - 21-45 Inter 1 - 4 Fiorentina",
+    "predictions": [
+        {
+            "gameTime": "1 - 03:19",
+            "label": "comments",
+            "position": "199000",
+            "half": "1",
+            "confidence": "0.503132700920105",
+            "comment": "[PLAYER] ([TEAM]) is going to take the penalty !"
+        },
+        {
+            "gameTime": "1 - 16:12",
+            "label": "comments",
+            "position": "972000",
+            "half": "1",
+            "confidence": "0.6088013648986816",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 20:34",
+            "label": "comments",
+            "position": "1234000",
+            "half": "1",
+            "confidence": "0.5285701155662537",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 35:48",
+            "label": "comments",
+            "position": "2148000",
+            "half": "1",
+            "confidence": "0.5905001163482666",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it 's cleared ."
+        },
+        {
+            "gameTime": "2 - 00:01",
+            "label": "comments",
+            "position": "1000",
+            "half": "2",
+            "confidence": "0.608665406703949",
+            "comment": "The game restarts for the second half ."
+        },
+        {
+            "gameTime": "2 - 36:06",
+            "label": "comments",
+            "position": "2166000",
+            "half": "2",
+            "confidence": "0.5022512078285217",
+            "comment": "[COACH] has decided to make a change . [PLAYER] ([TEAM]) replaces [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 38:30",
+            "label": "comments",
+            "position": "2310000",
+            "half": "2",
+            "confidence": "0.6109930872917175",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "2 - 38:52",
+            "label": "comments",
+            "position": "2332000",
+            "half": "2",
+            "confidence": "0.5398021936416626",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "2 - 42:30",
+            "label": "comments",
+            "position": "2550000",
+            "half": "2",
+            "confidence": "0.5285339951515198",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        }
+    ]
+}

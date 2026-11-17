@@ -1,0 +1,125 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2016-10-02 - 21-45 AS Roma 2 - 1 Inter",
+    "predictions": [
+        {
+            "gameTime": "1 - 02:08",
+            "label": "comments",
+            "position": "128000",
+            "half": "1",
+            "confidence": "0.5793724656105042",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it 's cleared . The referee points to the corner flag and [TEAM] will take a corner ."
+        },
+        {
+            "gameTime": "1 - 11:36",
+            "label": "comments",
+            "position": "696000",
+            "half": "1",
+            "confidence": "0.5002893805503845",
+            "comment": "[PLAYER] ([TEAM]) takes the resulting free kick from the edge of the box , but it 's blocked by the players standing in the wall , saving the goalkeeper a lot of effort . The referee points to the corner flag and [TEAM] will take a corner ."
+        },
+        {
+            "gameTime": "1 - 21:35",
+            "label": "comments",
+            "position": "1295000",
+            "half": "1",
+            "confidence": "0.5509529113769531",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates . The ball is easily cleared out of danger ."
+        },
+        {
+            "gameTime": "1 - 30:00",
+            "label": "comments",
+            "position": "1800000",
+            "half": "1",
+            "confidence": "0.557586669921875",
+            "comment": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area , but the opposition 's defence is ready and knocks the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 31:30",
+            "label": "comments",
+            "position": "1890000",
+            "half": "1",
+            "confidence": "0.5946862101554871",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 31:53",
+            "label": "comments",
+            "position": "1913000",
+            "half": "1",
+            "confidence": "0.563793957233429",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 38:32",
+            "label": "comments",
+            "position": "2312000",
+            "half": "1",
+            "confidence": "0.552629828453064",
+            "comment": "[PLAYER] ([TEAM]) makes a yard for himself on the edge of the box after picking up a pass , but produces a poor effort that sails high over the bar ."
+        },
+        {
+            "gameTime": "1 - 41:37",
+            "label": "comments",
+            "position": "2497000",
+            "half": "1",
+            "confidence": "0.6221545338630676",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 41:59",
+            "label": "comments",
+            "position": "2519000",
+            "half": "1",
+            "confidence": "0.5267650485038757",
+            "comment": "[PLAYER] ([TEAM]) will take the corner ."
+        },
+        {
+            "gameTime": "1 - 42:45",
+            "label": "comments",
+            "position": "2565000",
+            "half": "1",
+            "confidence": "0.5083065032958984",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "2 - 07:29",
+            "label": "comments",
+            "position": "449000",
+            "half": "2",
+            "confidence": "0.6084193587303162",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "2 - 07:54",
+            "label": "comments",
+            "position": "474000",
+            "half": "2",
+            "confidence": "0.5201566815376282",
+            "comment": "[PLAYER] ([TEAM]) will take the corner ."
+        },
+        {
+            "gameTime": "2 - 14:54",
+            "label": "comments",
+            "position": "894000",
+            "half": "2",
+            "confidence": "0.5474768877029419",
+            "comment": "[PLAYER] ([TEAM]) makes a yard for himself on the edge of the box after picking up a pass , but produces a poor effort that sails high over the bar . The ball goes out of play and [TEAM] will have a goal kick ."
+        },
+        {
+            "gameTime": "2 - 15:34",
+            "label": "comments",
+            "position": "934000",
+            "half": "2",
+            "confidence": "0.5440836548805237",
+            "comment": "[PLAYER] ([TEAM]) will take the corner ."
+        },
+        {
+            "gameTime": "2 - 16:39",
+            "label": "comments",
+            "position": "999000",
+            "half": "2",
+            "confidence": "0.5375244617462158",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        }
+    ]
+}

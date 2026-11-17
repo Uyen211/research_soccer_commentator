@@ -1,0 +1,109 @@
+{
+    "UrlLocal": "italy_serie-a/2015-2016/2015-08-29 - 21-45 AC Milan 2 - 1 Empoli",
+    "predictions": [
+        {
+            "gameTime": "1 - 08:06",
+            "label": "comments",
+            "position": "486000",
+            "half": "1",
+            "confidence": "0.5498900413513184",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save . The referee and one of his assistants signal for a corner kick to [TEAM] ."
+        },
+        {
+            "gameTime": "1 - 12:49",
+            "label": "comments",
+            "position": "769000",
+            "half": "1",
+            "confidence": "0.5883209109306335",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box , but the opposition 's defence is quick to react and thwarts the attack . The ball is out of play and the linesman points at the corner flag . Corner to [TEAM] ."
+        },
+        {
+            "gameTime": "1 - 13:28",
+            "label": "comments",
+            "position": "808000",
+            "half": "1",
+            "confidence": "0.5694278478622437",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it 's cleared ."
+        },
+        {
+            "gameTime": "1 - 21:44",
+            "label": "comments",
+            "position": "1304000",
+            "half": "1",
+            "confidence": "0.5537012815475464",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "1 - 37:24",
+            "label": "comments",
+            "position": "2244000",
+            "half": "1",
+            "confidence": "0.5050449967384338",
+            "comment": "[PLAYER] ([TEAM]) makes a yard for himself on the edge of the box after picking up a pass , but produces a poor effort that sails high over the bar ."
+        },
+        {
+            "gameTime": "1 - 42:49",
+            "label": "comments",
+            "position": "2569000",
+            "half": "1",
+            "confidence": "0.5197934508323669",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "2 - 08:41",
+            "label": "comments",
+            "position": "521000",
+            "half": "2",
+            "confidence": "0.5372929573059082",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 12:59",
+            "label": "comments",
+            "position": "779000",
+            "half": "2",
+            "confidence": "0.5473362803459167",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 13:56",
+            "label": "comments",
+            "position": "836000",
+            "half": "2",
+            "confidence": "0.5770373344421387",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety . The ball goes out for a corner . [TEAM] can continue in their attacking effort ."
+        },
+        {
+            "gameTime": "2 - 19:49",
+            "label": "comments",
+            "position": "1189000",
+            "half": "2",
+            "confidence": "0.5030469298362732",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "2 - 20:12",
+            "label": "comments",
+            "position": "1212000",
+            "half": "2",
+            "confidence": "0.57893967628479",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 25:13",
+            "label": "comments",
+            "position": "1513000",
+            "half": "2",
+            "confidence": "0.5665478706359863",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the bottom right corner . [PLAYER] guesses his intention and denies him with a fine save . The referee and one of his assistants signal for a corner kick to [TEAM] ."
+        },
+        {
+            "gameTime": "2 - 25:38",
+            "label": "comments",
+            "position": "1538000",
+            "half": "2",
+            "confidence": "0.6144840717315674",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it 's cleared ."
+        }
+    ]
+}

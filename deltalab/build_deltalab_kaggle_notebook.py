@@ -265,18 +265,21 @@ args = argparse.Namespace(
     vlad_k=64,
     num_layers=4,
     NMS_window=30,
-    NMS_threshold=0.7,          # Ngưỡng lọc độ tự tin cao của DeLTA Lab
+    NMS_threshold=0.7,          # Ngưỡng lọc độ tự tin cao chuẩn DeLTA Lab
+    full_video_slicing=True,    # Cắt toàn bộ video 100% chuẩn tác giả DeLTA Lab (stride=30, clip_length=30)
     min_freq=5,
     teacher_forcing_ratio=1.0,
     top_k=1,
     model_name="deltalab_gpt2",
     model_type="gpt",
-    gpt_type="gpt2",            # gpt2 (124M) hoặc gpt2-medium (350M)
+    gpt_type="gpt2",            # gpt2 (124M) - Tối ưu 100% tài nguyên Kaggle Free
     gpt_path="gpt2",
     batch_size=32,
     LR=5e-5,
-    max_epochs=15,
-    evaluation_frequency=15,
+    max_epochs_classifying=10,  # 10 epochs Pre-train Classifying
+    max_epochs_caption=15,      # 10 epochs Fine-tune Captioning (Chống Overfitting)
+    max_epochs_spotting=15,     # 10 epochs Train Spotting đa lớp có Background
+    evaluation_frequency=10,
     max_num_worker=0,
     seed=0,
     split_train=["train"],
@@ -641,8 +644,8 @@ class Video2Classifcation(nn.Module):
         return self.fc(features)
 
 class Video2Spot(nn.Module):
-    \"\"\"Mô hình Action Spotting đa lớp (18 classes) kết hợp LayerNorm.\"\"\"
-    def __init__(self, num_classes=17, input_size=8576, vlad_k=64, window_size=30, framerate=1, pool="QFormer", proj_size=768):
+    \"\"\"Mô hình Action Spotting đa lớp (18 classes: 0=BG, 1..17=Actions) kết hợp LayerNorm chuẩn DeLTA Lab.\"\"\"
+    def __init__(self, num_classes=17, input_size=8576, vlad_k=64, window_size=30, framerate=1, pool="QFormer", proj_size=768, weights_encoder=None, freeze_encoder=False):
         super(Video2Spot, self).__init__()
         self.encoder = VideoEncoder(input_size=input_size, vlad_k=vlad_k, window_size=window_size, framerate=framerate, pool=pool, proj_size=proj_size)
         self.norm = nn.LayerNorm(self.encoder.hidden_size)
@@ -651,6 +654,18 @@ class Video2Spot(nn.Module):
             nn.ReLU(),
             nn.Linear(32, num_classes + 1) # 17 classes + 1 background = 18 classes
         )
+        self.load_encoder(weights_encoder=weights_encoder, freeze_encoder=freeze_encoder)
+
+    def load_encoder(self, weights_encoder=None, freeze_encoder=False):
+        if weights_encoder is not None and os.path.exists(weights_encoder):
+            ckpt = torch.load(weights_encoder, map_location=torch.device('cpu'))
+            enc_sd = {k.replace('encoder.', ''): v for k, v in ckpt['state_dict'].items() if 'encoder.' in k}
+            if enc_sd:
+                self.encoder.load_state_dict(enc_sd, strict=False)
+                print(f" [Load] Đã kế thừa thành công weights Encoder từ: {weights_encoder}")
+            if freeze_encoder:
+                for param in self.encoder.parameters():
+                    param.requires_grad = False
 
     def forward(self, inputs):
         inputs_pooled = self.encoder(inputs) # [BS, 8, 768]
@@ -661,12 +676,24 @@ class Video2Spot(nn.Module):
 
 class Video2CaptionGPT(nn.Module):
     \"\"\"Mô hình Dense Video Captioning kết hợp Q-Former và GPT-2 huấn luyện End-to-End.\"\"\"
-    def __init__(self, input_size=8576, vlad_k=64, window_size=30, framerate=1, pool="QFormer", top_k=1, gpt_path="gpt2", gpt_type="gpt2"):
+    def __init__(self, input_size=8576, vlad_k=64, window_size=30, framerate=1, pool="QFormer", top_k=1, gpt_path="gpt2", gpt_type="gpt2", weights_encoder=None, freeze_encoder=False):
         super(Video2CaptionGPT, self).__init__()
         self.decoder = GPT.from_pretrained(gpt_type, path=gpt_path)
         self.encoder = VideoEncoder(input_size=input_size, vlad_k=vlad_k, window_size=window_size, framerate=framerate, pool=pool, proj_size=self.decoder.config.n_embd)
         self.proj = nn.Linear(self.decoder.config.n_embd, self.decoder.config.n_embd)
         self.top_k = top_k
+        self.load_encoder(weights_encoder=weights_encoder, freeze_encoder=freeze_encoder)
+
+    def load_encoder(self, weights_encoder=None, freeze_encoder=False):
+        if weights_encoder is not None and os.path.exists(weights_encoder):
+            ckpt = torch.load(weights_encoder, map_location=torch.device('cpu'))
+            enc_sd = {k.replace('encoder.', ''): v for k, v in ckpt['state_dict'].items() if 'encoder.' in k}
+            if enc_sd:
+                self.encoder.load_state_dict(enc_sd, strict=False)
+                print(f" [Load] Đã nạp thành công weights Encoder từ: {weights_encoder}")
+            if freeze_encoder:
+                for param in self.encoder.parameters():
+                    param.requires_grad = False
 
     def forward(self, features, captions, lengths):
         # 1. Trích xuất đặc trưng video qua Q-Former: [BS, 8, 768]
@@ -826,6 +853,40 @@ class LazyVideoFeatureManager:
             
         return slice_data
 
+    def get_clip_range(self, game, half, start_frame, clip_length):
+        # Trích xuất lát cắt [start_frame : start_frame + clip_length] chuẩn xác cho Full Video Grid Slicing.
+        filename = f"{half + 1}_{self.features_filename}"
+        active_path = self._stage_file_if_needed(game, filename)
+        if active_path is None or not os.path.exists(active_path):
+            return np.zeros((clip_length, self.feature_dim), dtype=np.float32)
+
+        if active_path not in self._cache:
+            try:
+                self._cache[active_path] = np.load(active_path, mmap_mode='r')
+            except Exception:
+                return np.zeros((clip_length, self.feature_dim), dtype=np.float32)
+
+        raw = self._cache[active_path]
+        n_frames = raw.shape[0]
+
+        if start_frame >= n_frames:
+            return np.zeros((clip_length, self.feature_dim), dtype=np.float32)
+
+        end_frame = start_frame + clip_length
+        valid_end = min(end_frame, n_frames)
+        feat_chunk = np.array(raw[start_frame:valid_end], dtype=np.float32)
+
+        # Pad nếu đoạn cuối video không đủ clip_length (replicate last frame chuẩn tác giả)
+        if feat_chunk.shape[0] < clip_length:
+            pad_len = clip_length - feat_chunk.shape[0]
+            if feat_chunk.shape[0] > 0:
+                last_frame = np.tile(feat_chunk[-1:], (pad_len, 1))
+                feat_chunk = np.concatenate([feat_chunk, last_frame], axis=0)
+            else:
+                feat_chunk = np.zeros((clip_length, self.feature_dim), dtype=np.float32)
+
+        return feat_chunk
+
     def cleanup(self):
         \"\"\"Dọn dẹp sạch toàn bộ file đệm trong /kaggle/working/active_features/ sau khi huấn luyện xong.\"\"\"
         self._cache.clear()
@@ -925,7 +986,15 @@ class SoccerNetCaptions(Dataset):
         return self.text_processor.detokenize(tokens)
 
 class SoccerNetClips(Dataset):
-    \"\"\"Dataset huấn luyện Action Spotting tối ưu RAM bằng Lazy Windows.\"\"\"
+    \"\"\"
+    Dataset huấn luyện Action Spotting cắt TOÀN BỘ VIDEO (Full Video Grid Slicing) chuẩn 100% tác giả DeLTA Lab:
+    - Cắt toàn bộ trận đấu (cả 2 hiệp) thành các lát cắt 30 giây liên tục từ đầu đến cuối (stride=30, clip_length=30).
+    - Khởi tạo toàn bộ các lát cắt là Lớp 0 (Background / No action).
+    - Quét qua toàn bộ annotations: Lát cắt nào chứa sự kiện thì cập nhật nhãn thành Lớp 1..17.
+    - Tối ưu hóa bộ nhớ Kaggle Free (< 13 GB RAM):
+      Chỉ lưu danh sách metadata (game, half, start_frame, cls_idx) tốn chưa đầy 2 MB RAM.
+      Dữ liệu đặc trưng 30s được nạp on-demand trong __getitem__ bằng mmap và giải phóng ngay sau mỗi batch.
+    \"\"\"
     def __init__(self, path, features="baidu_soccer_embeddings.npy", split=["train"], version=2, framerate=1, window_size=30):
         self.path = path
         split = [s for s in split if s != "challenge"]
@@ -942,29 +1011,50 @@ class SoccerNetClips(Dataset):
             if not os.path.exists(label_file):
                 continue
             with open(label_file, 'r', encoding='utf-8') as f:
-                labels = json.load(f)
-            for annotation in labels.get("annotations", []):
-                time_str = annotation["gameTime"]
-                event = annotation["label"]
-                half = int(time_str[0])
-                if event not in self.dict_event or half > 2:
+                labels_dict = json.load(f)
+
+            for half_idx, half_num in enumerate([1, 2]):
+                feat_path = os.path.join(self.path, game, f"{half_num}_{self.features}")
+                if not os.path.exists(feat_path):
                     continue
-                # BẢO VỆ DỮ LIỆU: Chỉ nạp mẫu nếu file đặc trưng thực sự tồn tại trên đĩa
-                if not os.path.exists(os.path.join(self.path, game, f"{half}_{self.features}")):
+                try:
+                    # Mmap đọc chỉ header kích thước frame (tốn 0 MB RAM)
+                    n_frames = np.load(feat_path, mmap_mode='r').shape[0]
+                except Exception:
                     continue
-                min_sec = time_str.split(' ')[-1].split(':')
-                frame = framerate * (int(min_sec[1]) + 60 * int(min_sec[0]))
-                cls_idx = list(self.dict_event.keys()).index(event) + 1 # 1-17 classes
-                self.data.append((game, half - 1, frame, cls_idx))
+
+                num_clips = max(1, n_frames // self.window_size_frame)
+                clip_labels = [0] * num_clips  # Mặc định toàn bộ là Lớp 0 (Background)
+
+                # Cập nhật nhãn sự kiện cho các lát cắt tương ứng
+                for annotation in labels_dict.get("annotations", []):
+                    time_str = annotation.get("gameTime", "")
+                    event = annotation.get("label", "")
+                    if not time_str or event not in self.dict_event:
+                        continue
+                    if int(time_str[0]) != half_num:
+                        continue
+
+                    min_sec = time_str.split(' ')[-1].split(':')
+                    frame = framerate * (int(min_sec[1]) + 60 * int(min_sec[0]))
+                    clip_idx = frame // self.window_size_frame
+                    if 0 <= clip_idx < num_clips:
+                        cls_idx = list(self.dict_event.keys()).index(event) + 1
+                        clip_labels[clip_idx] = cls_idx
+
+                # Lưu metadata toàn bộ lát cắt của hiệp đấu
+                for c_i in range(num_clips):
+                    start_frame = c_i * self.window_size_frame
+                    self.data.append((game, half_idx, start_frame, clip_labels[c_i]))
 
     def __len__(self):
         return len(self.data)
 
     def __getitem__(self, idx):
-        game, half, frame, cls_idx = self.data[idx]
-        vfeats = self.feat_mgr.get_slice(game, half, frame, self.window_size_frame)
+        game, half, start_frame, cls_idx = self.data[idx]
+        vfeats = self.feat_mgr.get_clip_range(game, half, start_frame, self.window_size_frame)
         labels = torch.zeros(2, dtype=torch.long)
-        labels[1] = cls_idx
+        labels[1] = cls_idx  # 0: Background, 1..17: Action classes
         return torch.from_numpy(vfeats), labels
 
 class SoccerNetClipsTesting(Dataset):
@@ -1209,11 +1299,21 @@ def evaluate_spotting(SoccerNet_path, Predictions_path, prediction_file="results
                     closest[start:stop, c] = l_half[idxs[i], c]
             closests_numpy.append(closest)
 
-    if metric == "loose":
+    if isinstance(metric, (list, np.ndarray)):
+        deltas = np.array(metric)
+    elif str(metric) == "5":
+        deltas = np.array([5])
+    elif str(metric) == "30":
+        deltas = np.array([30])
+    elif str(metric) == "60":
+        deltas = np.array([60])
+    elif metric == "loose":
         deltas = np.arange(12) * 5 + 5
     elif metric == "tight":
         deltas = np.arange(5) * 1 + 1
     elif metric == "medium":
+        deltas = np.array([30])
+    else:
         deltas = np.array([30])
 
     if not targets_numpy or not detections_numpy:
@@ -1464,7 +1564,8 @@ def test_spotting(dataloader, model, model_name, NMS_window=30, NMS_threshold=0.
     model.eval()
     split_str = '_'.join(dataloader.dataset.split)
     out_dir = os.path.join("models", model_name, f"outputs/{split_str}")
-    _, _, _, inv_dict = getMetaDataTask("caption", "SoccerNet", dataloader.dataset.version)
+    _, _, dict_event, inv_dict = getMetaDataTask("caption", "SoccerNet", dataloader.dataset.version)
+    event_names = list(dict_event.keys())
     
     print(f"\\n>> Bắt đầu Action Spotting Testing trên split: {split_str} (NMS_thresh={NMS_threshold}, NMS_window={NMS_window}s)...")
     total_spots = 0
@@ -1475,11 +1576,11 @@ def test_spotting(dataloader, model, model_name, NMS_window=30, NMS_threshold=0.
             
             def infer_half(feat_arr):
                 if len(feat_arr) == 0:
-                    return np.zeros(0, dtype=np.float32)
+                    return np.zeros(0, dtype=np.float32), np.zeros(0, dtype=np.int64)
                 num_frames = len(feat_arr)
                 window_size_frame = getattr(dataloader.dataset, 'window_size_frame', 30)
                 off = window_size_frame // 2
-                res = []
+                res_conf, res_cls = [], []
                 BS = 256
                 for b in range(int(np.ceil(num_frames / BS))):
                     start_f = b * BS
@@ -1489,21 +1590,21 @@ def test_spotting(dataloader, model, model_name, NMS_window=30, NMS_threshold=0.
                     f_indices = np.clip(f_indices, 0, num_frames - 1)
                     clip_batch = feat_arr[f_indices]
                     chunk_t = torch.from_numpy(np.ascontiguousarray(clip_batch, dtype=np.float32)).to(device)
-                    out = F.softmax(model(chunk_t), dim=1) # [BS, 18]
-                    # Theo chuẩn tác giả DeLTA Lab (train.py L320-321): Lấy max xác suất các hành động làm điểm tin cậy cho nhãn "comments"
-                    max_ind = torch.argmax(out[:, 1:], dim=1) + 1 # [BS]
-                    spot_conf = out[torch.arange(out.size(0)), max_ind] # [BS]
-                    res.append(spot_conf.cpu().numpy())
-                return np.concatenate(res, axis=0) if res else np.zeros(0, dtype=np.float32)
+                    out = F.softmax(model(chunk_t), dim=1) # [BS, 18] (0: BG, 1..17: Action)
+                    # Lấy xác suất cao nhất của các lớp hành động (loại trừ Background class 0)
+                    act_probs = out[:, 1:] # [BS, 17]
+                    max_conf, max_idx = torch.max(act_probs, dim=1) # max_idx in [0, 16]
+                    res_conf.append(max_conf.cpu().numpy())
+                    res_cls.append(max_idx.cpu().numpy())
+                return (np.concatenate(res_conf, axis=0), np.concatenate(res_cls, axis=0)) if res_conf else (np.zeros(0, dtype=np.float32), np.zeros(0, dtype=np.int64))
             
-            conf_h1 = infer_half(feat_h1)
-            conf_h2 = infer_half(feat_h2)
+            conf_h1, cls_h1 = infer_half(feat_h1)
+            conf_h2, cls_h2 = infer_half(feat_h2)
             
             json_data = {"UrlLocal": game_id, "predictions": []}
             framerate = dataloader.dataset.framerate
             
-            # Quét NMS cho nhãn "comments" chuẩn SoccerNet Dense Video Captioning
-            for half_idx, timestamp in enumerate([conf_h1, conf_h2]):
+            for half_idx, (timestamp, classes) in enumerate([(conf_h1, cls_h1), (conf_h2, cls_h2)]):
                 if len(timestamp) == 0:
                     continue
                 spots = get_spot_from_NMS_vectorized(timestamp, window=NMS_window * framerate, thresh=NMS_threshold)
@@ -1511,9 +1612,11 @@ def test_spotting(dataloader, model, model_name, NMS_window=30, NMS_threshold=0.
                     f_idx, c_val = int(spot[0]), float(spot[1])
                     sec = int((f_idx // framerate) % 60)
                     minute = int((f_idx // framerate) // 60)
+                    pred_cls_idx = int(classes[f_idx]) if f_idx < len(classes) else 0
+                    pred_label = event_names[pred_cls_idx] if pred_cls_idx < len(event_names) else inv_dict.get(0, "comments")
                     json_data["predictions"].append({
                         "gameTime": f"{half_idx + 1} - {minute:02d}:{sec:02d}",
-                        "label": inv_dict.get(0, "comments"),
+                        "label": pred_label,
                         "position": str(int((f_idx / framerate) * 1000)),
                         "half": str(half_idx + 1),
                         "confidence": f"{c_val:.4f}"
@@ -1792,6 +1895,13 @@ def run_stage1_classifying():
     # Dọn dẹp sạch vùng đệm /kaggle/working/active_features/ sau khi train xong
     ds_train.feat_mgr.cleanup()
 
+    # CƯỠNG BỨC NẠP LẠI TRỌNG SỐ TỐT NHẤT (BEST CHECKPOINT) TỪ ĐĨA
+    best_ckpt_path = os.path.join(save_dir, "model.pth.tar")
+    if os.path.exists(best_ckpt_path):
+        best_ckpt = torch.load(best_ckpt_path, map_location=device)
+        model_cls.load_state_dict(best_ckpt["state_dict"])
+        print(f">> [BẢO CHỨNG CHECKPOINT] Đã khôi phục trọng số BEST MODEL từ Epoch {best_ckpt.get('epoch')} (Val Loss: {best_ckpt.get('best_loss', 0):.4f})!")
+
     # ĐÓNG GÓI & TẢI TRỌNG SỐ + LOG VỀ MÁY TÍNH NGAY LẬP TỨC
     export_stage_package("stage1_classifying", save_dir, history, val_metrics)
 
@@ -1805,9 +1915,9 @@ run_stage1_classifying()
     add_code("""# ==============================================================================
 # CELL 13: GIAI ĐOẠN 2 - END-TO-END GPT-2 CAPTIONING FINE-TUNING (15 EPOCHS)
 # ==============================================================================
-def run_stage2_captioning():
+def run_stage2_captioning(epochs=15):
     print("="*80)
-    print(" GIAI ĐOẠN 2: HUẤN LUYỆN END-TO-END GPT-2 CAPTIONING DECODER (15 EPOCHS)")
+    print(f" GIAI ĐOẠN 2: HUẤN LUYỆN END-TO-END GPT-2 CAPTIONING DECODER ({epochs} EPOCHS)")
     print("="*80)
     
     # 1. Giải phóng sạch sẽ VRAM còn kẹt từ lần chạy trước (Tránh lỗi CUDA Out of Memory)
@@ -1856,14 +1966,14 @@ def run_stage2_captioning():
                     history = json.load(f).get("history", [])
             except Exception:
                 pass
-        # Nếu đã có đủ 15 epochs trong history thì không cần train thêm
-        if len(history) >= 15:
-            start_epoch = 16
-            print(f" [Hoàn tất] Toàn bộ 15 Epochs của Stage 2 đã được huấn luyện xong (Best Val Loss: {best_loss:.4f})!")
+        # Nếu đã có đủ epochs trong history thì không cần train thêm
+        if len(history) >= epochs:
+            start_epoch = epochs + 1
+            print(f" [Hoàn tất] Toàn bộ {epochs} Epochs của Stage 2 đã được huấn luyện xong (Best Val Loss: {best_loss:.4f})!")
             print(f" -> Đang tiến hành đóng gói kết quả và tạo link tải...")
         else:
             print(f" [Auto-Resume] Đã nạp thành công checkpoint từ Epoch {saved_epoch} (Best Loss: {best_loss:.4f})!")
-            print(f"               -> Tiếp tục huấn luyện từ Epoch {start_epoch} đến 15 (tiết kiệm thời gian)...")
+            print(f"               -> Tiếp tục huấn luyện từ Epoch {start_epoch} đến {epochs} (tiết kiệm thời gian)...")
     else:
         enc_ckpt = os.path.join("models", args.model_name, "classifying", "model.pth.tar")
         if os.path.exists(enc_ckpt):
@@ -1872,14 +1982,14 @@ def run_stage2_captioning():
             print(" [Load] Đã nạp thành công weights Encoder từ Phase 1!")
         
     optimizer = torch.optim.AdamW(model_cap.parameters(), lr=args.LR)
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=15)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
     for _ in range(1, start_epoch):
         scheduler.step()
     criterion = nn.CrossEntropyLoss()
     
-    for epoch in range(start_epoch, 16):
-        loss_tr, t_tr = train_epoch("caption", loader_train, model_cap, criterion, optimizer, epoch, 15, is_train=True)
-        loss_val, t_val = train_epoch("caption", loader_val, model_cap, criterion, optimizer, epoch, 15, is_train=False)
+    for epoch in range(start_epoch, epochs + 1):
+        loss_tr, t_tr = train_epoch("caption", loader_train, model_cap, criterion, optimizer, epoch, epochs, is_train=True)
+        loss_val, t_val = train_epoch("caption", loader_val, model_cap, criterion, optimizer, epoch, epochs, is_train=False)
         curr_lr = optimizer.param_groups[0]['lr']
         scheduler.step()
         
@@ -1897,7 +2007,7 @@ def run_stage2_captioning():
             "duration_s": float(t_tr + t_val)
         }
         
-        if epoch % 5 == 0 or epoch == 15:
+        if epoch % 5 == 0 or epoch == epochs:
             scores = validate_captioning_metrics(loader_val, model_cap, num_samples_to_print=2)
             epoch_info.update({
                 "val_meteor": float(scores.get("METEOR", 0.0)),
@@ -1911,16 +2021,23 @@ def run_stage2_captioning():
         with open(os.path.join(save_dir, "training_history.json"), "w", encoding="utf-8") as f:
             json.dump({"history": history}, f, indent=4)
             
-        print(f"Epoch [{epoch:02d}/15] | Train Loss: {loss_tr:.4f} ({t_tr:.1f}s) | Val Loss: {loss_val:.4f} ({t_val:.1f}s) | LR: {curr_lr:.2e} {saved_tag}")
+        print(f"Epoch [{epoch:02d}/{epochs:02d}] | Train Loss: {loss_tr:.4f} ({t_tr:.1f}s) | Val Loss: {loss_val:.4f} ({t_val:.1f}s) | LR: {curr_lr:.2e} {saved_tag}")
 
     # Dọn dẹp sạch vùng đệm /kaggle/working/active_features/ sau khi train captioning xong
     ds_train.feat_mgr.cleanup()
 
+    # CƯỠNG BỨC NẠP LẠI TRỌNG SỐ TỐT NHẤT (BEST CHECKPOINT) TỪ ĐĨA
+    best_ckpt_path = os.path.join(save_dir, "model.pth.tar")
+    if os.path.exists(best_ckpt_path):
+        best_ckpt = torch.load(best_ckpt_path, map_location=device)
+        model_cap.load_state_dict(best_ckpt["state_dict"])
+        print(f">> [BẢO CHỨNG CHECKPOINT] Đã khôi phục trọng số BEST MODEL từ Epoch {best_ckpt.get('epoch')} (Val Loss: {best_ckpt.get('best_loss', 0):.4f})!")
+
     # ĐÓNG GÓI & TẢI TRỌNG SỐ + LOG VỀ MÁY TÍNH NGAY LẬP TỨC
     export_stage_package("stage2_captioning", save_dir, history, final_scores)
 
-# Tự động thực thi Stage 2 khi chạy toàn bộ notebook
-run_stage2_captioning()
+# Tự động thực thi Stage 2 khi chạy toàn bộ notebook (15 Epochs chuẩn DeLTA Lab & lưu Best Checkpoint)
+run_stage2_captioning(epochs=15)
 """)
 
     # ==============================================================================
@@ -1929,9 +2046,9 @@ run_stage2_captioning()
     add_code("""# ==============================================================================
 # CELL 14: TÁC VỤ 1 - HUẤN LUYỆN & ĐÁNH GIÁ ACTION SPOTTING ĐỘC LẬP (mAP@5s, @30s, @60s)
 # ==============================================================================
-def run_stage3_spotting_train(epochs=10):
+def run_stage3_spotting_train(epochs=15):
     print("="*80)
-    print(" GIAI ĐOẠN 3: HUẤN LUYỆN ACTION SPOTTING (VIDEO2SPOT) (10 EPOCHS)")
+    print(" GIAI ĐOẠN 3: HUẤN LUYỆN ACTION SPOTTING (VIDEO2SPOT) (15 EPOCHS CHUẨN TÁC GIẢ)")
     print("="*80)
     
     ds_train = SoccerNetClips(args.SoccerNet_path, features=args.features, split=["train"], window_size=args.window_size_spotting)
@@ -2001,6 +2118,13 @@ def run_stage3_spotting_train(epochs=10):
     # Dọn dẹp sạch vùng đệm /kaggle/working/active_features/ sau khi train spotting xong
     ds_train.feat_mgr.cleanup()
 
+    # CƯỠNG BỨC NẠP LẠI TRỌNG SỐ TỐT NHẤT (BEST CHECKPOINT) TỪ ĐĨA
+    best_ckpt_path = os.path.join(save_dir, "model.pth.tar")
+    if os.path.exists(best_ckpt_path):
+        best_ckpt = torch.load(best_ckpt_path, map_location=device)
+        model_spot.load_state_dict(best_ckpt["state_dict"])
+        print(f">> [BẢO CHỨNG CHECKPOINT] Đã khôi phục trọng số BEST MODEL từ Epoch {best_ckpt.get('epoch')} (Val Loss: {best_ckpt.get('best_loss', 0):.4f})!")
+
     # Đóng gói và tạo nút tải trọng số Spotting về máy tính ngay lập tức
     export_stage_package("stage3_spotting_train", save_dir, history)
 
@@ -2011,11 +2135,7 @@ def run_task1_spotting():
     
     spot_ckpt = os.path.join("models", args.model_name, "spotting", "model.pth.tar")
     if not os.path.exists(spot_ckpt):
-        raise FileNotFoundError(
-            f"[LỖI CHECKPOINT] Không tìm thấy file checkpoint Spotting tại: {spot_ckpt}\\n"
-            f"-> Vui lòng chạy hàm run_stage3_spotting_train() trong Cell này để huấn luyện trước,\\n"
-            f"   hoặc tải checkpoint weights đã huấn luyện vào thư mục models/{args.model_name}/spotting/model.pth.tar."
-        )
+        raise FileNotFoundError(f"[LỖI CHECKPOINT] Không tìm thấy file checkpoint Spotting tại: {spot_ckpt}. Vui lòng chạy Stage 3 để huấn luyện trước.")
         
     ds_test = SoccerNetClipsTesting(args.SoccerNet_path, features=args.features, split=args.split_test, window_size=args.window_size_spotting)
     loader_test = DataLoader(ds_test, batch_size=1, shuffle=False, num_workers=args.max_num_worker)
@@ -2023,20 +2143,20 @@ def run_task1_spotting():
     model_spot = Video2Spot(num_classes=17, input_size=args.feature_dim).to(device)
     ckpt = torch.load(spot_ckpt, map_location=device)
     model_spot.load_state_dict(ckpt["state_dict"])
-    print(f" [Load] Đã nạp thành công checkpoint Spotting từ {spot_ckpt}")
+    print(f">> [BẢO CHỨNG CHECKPOINT] Đã nạp Best Model từ Epoch {ckpt.get('epoch')} (Val Loss: {ckpt.get('best_loss', 0):.4f}) từ {spot_ckpt}")
         
     zip_spot = test_spotting(loader_test, model_spot, args.model_name, NMS_window=args.NMS_window, NMS_threshold=args.NMS_threshold)
     pred_dir = os.path.join("models", args.model_name, f"outputs/{'_'.join(args.split_test)}")
     
-    # Đánh giá 3 thang đo thời gian chuẩn: Tight (1-5s), Medium (30s), Loose (5-60s)
-    res_tight = evaluate_spotting(SoccerNet_path=args.SoccerNet_path, Predictions_path=pred_dir, split=args.split_test, metric="tight")
-    res_med = evaluate_spotting(SoccerNet_path=args.SoccerNet_path, Predictions_path=pred_dir, split=args.split_test, metric="medium")
-    res_loose = evaluate_spotting(SoccerNet_path=args.SoccerNet_path, Predictions_path=pred_dir, split=args.split_test, metric="loose")
+    # Đánh giá 3 thang đo thời gian chuẩn: mAP@5 (Tight), mAP@30 (Medium), mAP@60 (Loose)
+    res_map5 = evaluate_spotting(SoccerNet_path=args.SoccerNet_path, Predictions_path=pred_dir, split=args.split_test, metric="5")
+    res_map30 = evaluate_spotting(SoccerNet_path=args.SoccerNet_path, Predictions_path=pred_dir, split=args.split_test, metric="30")
+    res_map60 = evaluate_spotting(SoccerNet_path=args.SoccerNet_path, Predictions_path=pred_dir, split=args.split_test, metric="60")
     
     task1_results = {
-        "mAP_tight_1_to_5s": float(res_tight.get("a_mAP", 0.0)),
-        "mAP_medium_30s": float(res_med.get("a_mAP", 0.0)),
-        "mAP_loose_5_to_60s": float(res_loose.get("a_mAP", 0.0)),
+        "Spotting_mAP_at_5": float(res_map5.get("a_mAP", 0.0)),
+        "Spotting_mAP_at_30": float(res_map30.get("a_mAP", 0.0)),
+        "Spotting_mAP_at_60": float(res_map60.get("a_mAP", 0.0)),
         "nms_threshold": args.NMS_threshold,
         "nms_window_seconds": args.NMS_window
     }
@@ -2052,12 +2172,12 @@ def run_task1_spotting():
     shutil.copy(zip_spot, os.path.join(task1_save_dir, "results_spotting.zip"))
     
     print("\\n" + "="*80)
-    print(" BẢNG ĐIỂM TÁC VỤ 1 · ACTION SPOTTING ĐỘC LẬP (CVPR/SOCCERNET BENCHMARK)")
+    print(" 🎯 BẢNG ĐIỂM TÁC VỤ 1 · ACTION SPOTTING ĐỘC LẬP (PIPELINE ĐANG CHẠY)")
     print("="*80)
-    print(f" mAP @ 5s  (Tight)   : {task1_results['mAP_tight_1_to_5s']*100:.2f}%")
-    print(f" mAP @ 30s (Medium)  : {task1_results['mAP_medium_30s']*100:.2f}%")
-    print(f" mAP @ 60s (Loose)   : {task1_results['mAP_loose_5_to_60s']*100:.2f}%")
-    print(f" File kết quả đã lưu : {task1_json_path}")
+    print(f" • Spotting mAP@5 (%)  : {task1_results['Spotting_mAP_at_5']*100:6.2f}%")
+    print(f" • Spotting mAP@30 (%) : {task1_results['Spotting_mAP_at_30']*100:6.2f}%")
+    print(f" • Spotting mAP@60 (%) : {task1_results['Spotting_mAP_at_60']*100:6.2f}%")
+    print(f" File kết quả đã lưu   : {task1_json_path}")
     print("="*80)
     
     # Đóng gói và tạo nút tải về máy tính kết quả Tác vụ 1 ngay lập tức
@@ -2065,7 +2185,7 @@ def run_task1_spotting():
     return task1_results
 
 # Tự động thực thi Stage 3 Train & Tác vụ 1 Eval khi chạy toàn bộ notebook
-run_stage3_spotting_train(epochs=10)
+run_stage3_spotting_train(epochs=15)
 run_task1_spotting()
 """)
 
@@ -2121,13 +2241,11 @@ def run_task2_captioning_gt():
     scores = caption_scorer.compute_metrics(ref_list=[all_ref], hyp_list=all_hyp)
     
     task2_results = {
+        "Captioning_B_at_4_GT": float(scores.get("Bleu_4", 0.0)),
+        "Captioning_M_GT": float(scores.get("METEOR", 0.0)),
+        "Captioning_R_GT": float(scores.get("ROUGE_L", 0.0)),
+        "Captioning_C_GT": float(scores.get("CIDEr", 0.0)),
         "Bleu_1": float(scores.get("Bleu_1", 0.0)),
-        "Bleu_2": float(scores.get("Bleu_2", 0.0)),
-        "Bleu_3": float(scores.get("Bleu_3", 0.0)),
-        "Bleu_4": float(scores.get("Bleu_4", 0.0)),
-        "METEOR": float(scores.get("METEOR", 0.0)),
-        "ROUGE_L": float(scores.get("ROUGE_L", 0.0)),
-        "CIDEr": float(scores.get("CIDEr", 0.0)),
         "num_test_samples": len(all_hyp)
     }
     
@@ -2144,14 +2262,13 @@ def run_task2_captioning_gt():
         json.dump(sample_pairs, f, indent=4)
         
     print("\\n" + "="*80)
-    print(" BẢNG ĐIỂM TÁC VỤ 2 · CAPTIONING TRÊN GROUND-TRUTH (NLGEVAL BENCHMARK)")
+    print(" 🎯 BẢNG ĐIỂM TÁC VỤ 2 · CAPTIONING TRÊN GROUND-TRUTH (PIPELINE ĐANG CHẠY)")
     print("="*80)
-    print(f" BLEU-1 : {task2_results['Bleu_1']*100:.2f}%  [Target DeLTA Lab Test: 44.08%]")
-    print(f" BLEU-4 : {task2_results['Bleu_4']*100:.2f}%")
-    print(f" METEOR : {task2_results['METEOR']*100:.2f}%  [Target DeLTA Lab Test: 27.42%]")
-    print(f" ROUGE_L: {task2_results['ROUGE_L']*100:.2f}%")
-    print(f" CIDEr  : {task2_results['CIDEr']*100:.2f}%")
-    print(f" File kết quả đã lưu : {task2_json_path}")
+    print(f" • Captioning B@4 (GT) : {task2_results['Captioning_B_at_4_GT']*100:6.2f}%")
+    print(f" • Captioning M (GT)   : {task2_results['Captioning_M_GT']*100:6.2f}%")
+    print(f" • Captioning R (GT)   : {task2_results['Captioning_R_GT']*100:6.2f}%")
+    print(f" • Captioning C (GT)   : {task2_results['Captioning_C_GT']*100:6.2f}%")
+    print(f" File kết quả đã lưu   : {task2_json_path}")
     print("="*80)
     
     # Đóng gói và tạo nút tải về máy tính kết quả Tác vụ 2 ngay lập tức
@@ -2205,19 +2322,36 @@ def run_task3_dvc_pipeline():
         
     zip_dvc = test_captioning(loader_pred, model_cap, args.model_name)
     
-    print("\\n>> Đang chạy đánh giá chính thức Dense Video Captioning bằng evaluate_dvc...")
-    res_tight = evaluate_dvc(SoccerNet_path=args.SoccerNet_path, Predictions_path=zip_dvc, split=args.split_test, version=args.version, prediction_file="results_dense_captioning.json", window_size=5, include_SODA=False)
-    res_loose = evaluate_dvc(SoccerNet_path=args.SoccerNet_path, Predictions_path=zip_dvc, split=args.split_test, version=args.version, prediction_file="results_dense_captioning.json", window_size=30, include_SODA=False)
+    print("\\n>> Đang chạy đánh giá chính thức Dense Video Captioning (SDVC @ 30s) bằng evaluate_dvc...")
+    try:
+        res_dvc = evaluate_dvc(
+            SoccerNet_path=args.SoccerNet_path,
+            Predictions_path=zip_dvc,
+            split=args.split_test,
+            version=args.version,
+            prediction_file="results_dense_captioning.json",
+            window_size=30,
+            include_SODA=True
+        )
+    except Exception as e_soda:
+        print(f">> [Lưu ý tính SODA] {e_soda}. Chuyển sang evaluate_dvc với include_SODA=False...")
+        res_dvc = evaluate_dvc(
+            SoccerNet_path=args.SoccerNet_path,
+            Predictions_path=zip_dvc,
+            split=args.split_test,
+            version=args.version,
+            prediction_file="results_dense_captioning.json",
+            window_size=30,
+            include_SODA=False
+        )
     
+    soda_val = res_dvc.get('SODA_c', None)
     task3_results = {
-        "METEOR_at_30s": float(res_loose.get('METEOR', 0.0)),
-        "METEOR_at_5s": float(res_tight.get('METEOR', 0.0)),
-        "Bleu_1_at_30s": float(res_loose.get('Bleu_1', 0.0)),
-        "Bleu_4_at_30s": float(res_loose.get('Bleu_4', 0.0)),
-        "Bleu_4_at_5s": float(res_tight.get('Bleu_4', 0.0)),
-        "CIDEr_at_30s": float(res_loose.get('CIDEr', 0.0)),
-        "CIDEr_at_5s": float(res_tight.get('CIDEr', 0.0)),
-        "ROUGE_L_at_30s": float(res_loose.get('ROUGE_L', 0.0))
+        "SDVC_B_at_4_at_30": float(res_dvc.get('Bleu_4', 0.0)),
+        "SDVC_M_at_30": float(res_dvc.get('METEOR', 0.0)),
+        "SDVC_R_at_30": float(res_dvc.get('ROUGE_L', 0.0)),
+        "SDVC_C_at_30": float(res_dvc.get('CIDEr', 0.0)),
+        "SODA_c": float(soda_val) if soda_val is not None else None
     }
     
     # Lưu file kết quả riêng cho Tác vụ 3
@@ -2254,17 +2388,74 @@ def run_task3_dvc_pipeline():
     with open(official_json_path, "w", encoding="utf-8") as f:
         json.dump(official_all_results, f, indent=4)
         
-    print("\\n" + "="*80)
-    print(" BẢNG TỔNG HỢP TOÀN DIỆN CẢ 3 TÁC VỤ (SOCCERNET 2024 BENCHMARK)")
-    print("="*80)
-    print(f" [Tác vụ 1 - Spotting]   mAP @ 30s        : {t1_res.get('mAP_medium_30s', 0)*100:.2f}%")
-    print(f" [Tác vụ 2 - Cap trên GT] METEOR           : {t2_res.get('METEOR', 0)*100:.2f}%  | BLEU-1: {t2_res.get('Bleu_1', 0)*100:.2f}%")
-    print(f" [Tác vụ 3 - Full DVC]   METEOR @ 30s     : {task3_results['METEOR_at_30s']*100:.2f}%  [Target DeLTA Lab Winner: 27.08%]")
-    print(f"                         METEOR @  5s     : {task3_results['METEOR_at_5s']*100:.2f}%")
-    print(f"                         BLEU-4 @ 30s     : {task3_results['Bleu_4_at_30s']*100:.2f}%")
-    print(f"                         CIDEr  @ 30s     : {task3_results['CIDEr_at_30s']*100:.2f}%")
+    soda_str = f"{task3_results['SODA_c']*100:6.2f}%" if task3_results['SODA_c'] is not None else "N/A"
+    
+    print("\\n" + "="*100)
+    print(" 📊 TỔNG HỢP TOÀN BỘ CHỈ SỐ ĐÁNH GIÁ CỦA PIPELINE ĐANG CHẠY (SOCCERNET BENCHMARK)")
+    print("="*100)
+    print(" [1] ACTION SPOTTING (Nhánh 1 - Đánh giá phát hiện sự kiện độc lập):")
+    print(f"     • Spotting mAP@5 (%)  : {t1_res.get('Spotting_mAP_at_5', 0)*100:6.2f}%")
+    print(f"     • Spotting mAP@30 (%) : {t1_res.get('Spotting_mAP_at_30', 0)*100:6.2f}%")
+    print(f"     • Spotting mAP@60 (%) : {t1_res.get('Spotting_mAP_at_60', 0)*100:6.2f}%")
+    print()
+    print(" [2] CAPTIONING (Nhánh 2 - Đánh giá sinh bình luận trên Ground-Truth spots):")
+    print(f"     • Captioning B@4 (GT) : {t2_res.get('Captioning_B_at_4_GT', 0)*100:6.2f}%")
+    print(f"     • Captioning M (GT)   : {t2_res.get('Captioning_M_GT', 0)*100:6.2f}%")
+    print(f"     • Captioning R (GT)   : {t2_res.get('Captioning_R_GT', 0)*100:6.2f}%")
+    print(f"     • Captioning C (GT)   : {t2_res.get('Captioning_C_GT', 0)*100:6.2f}%")
+    print()
+    print(" [3] SINGLE-ANCHORED DENSE VIDEO CAPTIONING (Đánh giá ghép nối cả 2 nhánh @ 30s):")
+    print(f"     • SDVC B@4@30         : {task3_results.get('SDVC_B_at_4_at_30', 0)*100:6.2f}%")
+    print(f"     • SDVC M@30           : {task3_results.get('SDVC_M_at_30', 0)*100:6.2f}%")
+    print(f"     • SDVC R@30           : {task3_results.get('SDVC_R_at_30', 0)*100:6.2f}%")
+    print(f"     • SDVC C@30           : {task3_results.get('SDVC_C_at_30', 0)*100:6.2f}%")
+    print(f"     • SODA_c              : {soda_str}")
+    print("="*100)
     print(f" Bảng điểm tổng hợp đã lưu tại: {official_json_path}")
-    print("="*80)
+    
+    # Hiển thị bảng HTML kết quả chính thức của pipeline
+    from IPython.display import display, HTML
+    m5 = t1_res.get('Spotting_mAP_at_5', 0)*100
+    m30 = t1_res.get('Spotting_mAP_at_30', 0)*100
+    m60 = t1_res.get('Spotting_mAP_at_60', 0)*100
+    b4_gt = t2_res.get('Captioning_B_at_4_GT', 0)*100
+    m_gt = t2_res.get('Captioning_M_GT', 0)*100
+    r_gt = t2_res.get('Captioning_R_GT', 0)*100
+    c_gt = t2_res.get('Captioning_C_GT', 0)*100
+    b4_dvc = task3_results.get('SDVC_B_at_4_at_30', 0)*100
+    m_dvc = task3_results.get('SDVC_M_at_30', 0)*100
+    r_dvc = task3_results.get('SDVC_R_at_30', 0)*100
+    c_dvc = task3_results.get('SDVC_C_at_30', 0)*100
+    
+    html_table = f\"\"\"
+    <div style="margin: 20px 0; font-family: Segoe UI, Arial, sans-serif;">
+      <h3 style="color: #1b5e20; margin-bottom: 8px;">📊 BẢNG ĐIỂM CHÍNH THỨC CỦA PIPELINE (SOCCERNET BENCHMARK)</h3>
+      <table style="width: 100%; max-width: 800px; border-collapse: collapse; text-align: left; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden;">
+        <thead>
+          <tr style="background-color: #2e7d32; color: white; font-weight: bold;">
+            <th style="padding: 12px 16px; border: 1px solid #ddd;">Phân Hệ / Nhánh Đánh Giá</th>
+            <th style="padding: 12px 16px; border: 1px solid #ddd;">Chỉ Số Đánh Giá (Metric)</th>
+            <th style="padding: 12px 16px; border: 1px solid #ddd; text-align: right;">Kết Quả Pipeline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background-color: #f9f9f9;"><td rowspan="3" style="padding: 12px 16px; border: 1px solid #ddd; font-weight: bold; vertical-align: middle;">[1] Action Spotting<br><span style="font-size: 11px; color: #666;">(NMS >= 0.7)</span></td><td style="padding: 10px 16px; border: 1px solid #ddd;">Spotting mAP@5 (%)</td><td style="padding: 10px 16px; border: 1px solid #ddd; text-align: right; font-weight: bold; color: #1b5e20;">{m5:.2f}%</td></tr>
+          <tr style="background-color: #f9f9f9;"><td style="padding: 10px 16px; border: 1px solid #ddd;">Spotting mAP@30 (%)</td><td style="padding: 10px 16px; border: 1px solid #ddd; text-align: right; font-weight: bold; color: #1b5e20;">{m30:.2f}%</td></tr>
+          <tr style="background-color: #f9f9f9;"><td style="padding: 10px 16px; border: 1px solid #ddd;">Spotting mAP@60 (%)</td><td style="padding: 10px 16px; border: 1px solid #ddd; text-align: right; font-weight: bold; color: #1b5e20;">{m60:.2f}%</td></tr>
+          <tr><td rowspan="4" style="padding: 12px 16px; border: 1px solid #ddd; font-weight: bold; vertical-align: middle;">[2] Captioning (GT)<br><span style="font-size: 11px; color: #666;">(Oracle Spots)</span></td><td style="padding: 10px 16px; border: 1px solid #ddd;">Captioning B@4 (GT)</td><td style="padding: 10px 16px; border: 1px solid #ddd; text-align: right; font-weight: bold; color: #0277bd;">{b4_gt:.2f}%</td></tr>
+          <tr><td style="padding: 10px 16px; border: 1px solid #ddd;">Captioning M (GT)</td><td style="padding: 10px 16px; border: 1px solid #ddd; text-align: right; font-weight: bold; color: #0277bd;">{m_gt:.2f}%</td></tr>
+          <tr><td style="padding: 10px 16px; border: 1px solid #ddd;">Captioning R (GT)</td><td style="padding: 10px 16px; border: 1px solid #ddd; text-align: right; font-weight: bold; color: #0277bd;">{r_gt:.2f}%</td></tr>
+          <tr><td style="padding: 10px 16px; border: 1px solid #ddd;">Captioning C (GT)</td><td style="padding: 10px 16px; border: 1px solid #ddd; text-align: right; font-weight: bold; color: #0277bd;">{c_gt:.2f}%</td></tr>
+          <tr style="background-color: #f9f9f9;"><td rowspan="5" style="padding: 12px 16px; border: 1px solid #ddd; font-weight: bold; vertical-align: middle;">[3] Dense Video Captioning<br><span style="font-size: 11px; color: #666;">(SDVC @ 30s)</span></td><td style="padding: 10px 16px; border: 1px solid #ddd;">SDVC B@4@30</td><td style="padding: 10px 16px; border: 1px solid #ddd; text-align: right; font-weight: bold; color: #d84315;">{b4_dvc:.2f}%</td></tr>
+          <tr style="background-color: #f9f9f9;"><td style="padding: 10px 16px; border: 1px solid #ddd;">SDVC M@30</td><td style="padding: 10px 16px; border: 1px solid #ddd; text-align: right; font-weight: bold; color: #d84315;">{m_dvc:.2f}%</td></tr>
+          <tr style="background-color: #f9f9f9;"><td style="padding: 10px 16px; border: 1px solid #ddd;">SDVC R@30</td><td style="padding: 10px 16px; border: 1px solid #ddd; text-align: right; font-weight: bold; color: #d84315;">{r_dvc:.2f}%</td></tr>
+          <tr style="background-color: #f9f9f9;"><td style="padding: 10px 16px; border: 1px solid #ddd;">SDVC C@30</td><td style="padding: 10px 16px; border: 1px solid #ddd; text-align: right; font-weight: bold; color: #d84315;">{c_dvc:.2f}%</td></tr>
+          <tr style="background-color: #f9f9f9;"><td style="padding: 10px 16px; border: 1px solid #ddd;">SODA_c</td><td style="padding: 10px 16px; border: 1px solid #ddd; text-align: right; font-weight: bold; color: #d84315;">{soda_str}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    \"\"\"
+    display(HTML(html_table))
     
     # Dọn dẹp sạch vùng đệm /kaggle/working/active_features/ sau khi kết thúc DVC
     ds_pred.feat_mgr.cleanup()

@@ -1,0 +1,7 @@
+{
+    "Spotting_mAP_at_5": 0.09090909090909091,
+    "Spotting_mAP_at_30": 0.15911352329262776,
+    "Spotting_mAP_at_60": 0.16951469583048528,
+    "nms_threshold": 0.7,
+    "nms_window_seconds": 30
+}

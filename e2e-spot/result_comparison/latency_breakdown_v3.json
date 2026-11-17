@@ -1,0 +1,32 @@
+{
+    "M0_Feature_Extraction": {
+        "name": "E2E-Spot Raw Video -> Vector Feature",
+        "total_seconds": 90.0,
+        "unit_measure": "Kho\u1ea3ng 1.5 ph\u00fat / tr\u1eadn 90 ph\u00fat (Th\u1ef1c nghi\u1ec7m ki\u1ec3m ch\u1ee9ng)"
+    },
+    "M1_IO_and_Batching": {
+        "name": "Feature I/O & Window Slicing",
+        "total_seconds": 0.2596164855957031,
+        "unit_measure": "0.73 ms / 30s clip"
+    },
+    "M2_Spotting_Forward": {
+        "name": "Spotting Forward (Adapter 1 + Q-Former 1 + Head)",
+        "total_seconds": 0.10588851165771485,
+        "unit_measure": "0.30 ms / 30s clip"
+    },
+    "M3_NMS_Filtering": {
+        "name": "NMS Peak Suppression (Thresh=0.75)",
+        "total_seconds": 0.04040707015991211,
+        "unit_measure": "X\u1eed l\u00fd t\u1ee9c th\u1eddi"
+    },
+    "M4_QFormer_Pooling": {
+        "name": "Q-Former 2 Video Pooling (8 visual tokens)",
+        "total_seconds": 0.010372063636779786,
+        "unit_measure": "0.15 ms / event"
+    },
+    "M5_GPT2_LoRA_Captioning": {
+        "name": "GPT-2 + LoRA Autoregressive Generation",
+        "total_seconds": 22.7307158203125,
+        "unit_measure": "324.72 ms / commentary"
+    }
+}

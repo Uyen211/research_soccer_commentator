@@ -1,0 +1,77 @@
+{
+    "UrlLocal": "england_epl/2014-2015/2015-05-17 - 18-00 Manchester United 1 - 1 Arsenal",
+    "predictions": [
+        {
+            "gameTime": "1 - 09:31",
+            "label": "comments",
+            "position": "571000",
+            "half": "1",
+            "confidence": "0.6283294558525085",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it 's cleared ."
+        },
+        {
+            "gameTime": "1 - 21:23",
+            "label": "comments",
+            "position": "1283000",
+            "half": "1",
+            "confidence": "0.5241398811340332",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "2 - 00:00",
+            "label": "comments",
+            "position": "0",
+            "half": "2",
+            "confidence": "0.618083655834198",
+            "comment": "The second half has just started ."
+        },
+        {
+            "gameTime": "2 - 04:01",
+            "label": "comments",
+            "position": "241000",
+            "half": "2",
+            "confidence": "0.5398393273353577",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "2 - 05:27",
+            "label": "comments",
+            "position": "327000",
+            "half": "2",
+            "confidence": "0.507903516292572",
+            "comment": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area , but the opposition 's defence is ready and knocks the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 25:19",
+            "label": "comments",
+            "position": "1519000",
+            "half": "2",
+            "confidence": "0.5312913060188293",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 34:45",
+            "label": "comments",
+            "position": "2085000",
+            "half": "2",
+            "confidence": "0.5147349238395691",
+            "comment": "[PLAYER] ([TEAM]) fails to send a pass into the box as his effort is cut out . The ball goes out of play and [TEAM] have been awarded a corner kick ."
+        },
+        {
+            "gameTime": "2 - 38:42",
+            "label": "comments",
+            "position": "2322000",
+            "half": "2",
+            "confidence": "0.513053297996521",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "2 - 42:29",
+            "label": "comments",
+            "position": "2549000",
+            "half": "2",
+            "confidence": "0.5489466786384583",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        }
+    ]
+}

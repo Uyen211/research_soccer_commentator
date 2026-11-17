@@ -37,6 +37,7 @@ lib64/
 # Experiments, Logs & Tracking
 wandb/
 *.log
+scratch/
 .system_generated/
 src/debug_log/
 

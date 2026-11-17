@@ -1,0 +1,131 @@
+{
+    "UrlLocal": "europe_uefa-champions-league/2014-2015/2015-04-15 - 21-45 FC Porto 3 - 1 Bayern Munich",
+    "predictions": [
+        {
+            "gameTime": "1 - 26:24",
+            "label": "",
+            "position": "1584000",
+            "half": "1",
+            "confidence": "0.7821"
+        },
+        {
+            "gameTime": "1 - 27:03",
+            "label": "",
+            "position": "1623000",
+            "half": "1",
+            "confidence": "0.7169"
+        },
+        {
+            "gameTime": "1 - 30:26",
+            "label": "y-card",
+            "position": "1826000",
+            "half": "1",
+            "confidence": "0.7433"
+        },
+        {
+            "gameTime": "1 - 36:39",
+            "label": "y-card",
+            "position": "2199000",
+            "half": "1",
+            "confidence": "0.7198"
+        },
+        {
+            "gameTime": "1 - 37:52",
+            "label": "y-card",
+            "position": "2272000",
+            "half": "1",
+            "confidence": "0.7509"
+        },
+        {
+            "gameTime": "2 - 06:17",
+            "label": "",
+            "position": "377000",
+            "half": "2",
+            "confidence": "0.7737"
+        },
+        {
+            "gameTime": "2 - 07:37",
+            "label": "",
+            "position": "457000",
+            "half": "2",
+            "confidence": "0.7218"
+        },
+        {
+            "gameTime": "2 - 11:07",
+            "label": "substitution",
+            "position": "667000",
+            "half": "2",
+            "confidence": "0.8028"
+        },
+        {
+            "gameTime": "2 - 11:54",
+            "label": "",
+            "position": "714000",
+            "half": "2",
+            "confidence": "0.7246"
+        },
+        {
+            "gameTime": "2 - 13:53",
+            "label": "",
+            "position": "833000",
+            "half": "2",
+            "confidence": "0.7084"
+        },
+        {
+            "gameTime": "2 - 21:19",
+            "label": "",
+            "position": "1279000",
+            "half": "2",
+            "confidence": "0.7711"
+        },
+        {
+            "gameTime": "2 - 25:42",
+            "label": "y-card",
+            "position": "1542000",
+            "half": "2",
+            "confidence": "0.7450"
+        },
+        {
+            "gameTime": "2 - 28:22",
+            "label": "substitution",
+            "position": "1702000",
+            "half": "2",
+            "confidence": "0.8009"
+        },
+        {
+            "gameTime": "2 - 29:34",
+            "label": "substitution",
+            "position": "1774000",
+            "half": "2",
+            "confidence": "0.8040"
+        },
+        {
+            "gameTime": "2 - 32:40",
+            "label": "",
+            "position": "1960000",
+            "half": "2",
+            "confidence": "0.7656"
+        },
+        {
+            "gameTime": "2 - 33:51",
+            "label": "substitution",
+            "position": "2031000",
+            "half": "2",
+            "confidence": "0.7852"
+        },
+        {
+            "gameTime": "2 - 34:22",
+            "label": "substitution",
+            "position": "2062000",
+            "half": "2",
+            "confidence": "0.7341"
+        },
+        {
+            "gameTime": "2 - 41:32",
+            "label": "",
+            "position": "2492000",
+            "half": "2",
+            "confidence": "0.7507"
+        }
+    ]
+}

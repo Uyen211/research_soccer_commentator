@@ -1,191 +1,252 @@
-<?xml version="1.0" encoding="utf-8"?>
 <mxfile host="65bd71144e">
     <diagram id="diagram_1" name="OPPO SoccerNet-Caption Architecture (2023 Winner)">
-        <mxGraphModel dx="1067" dy="1893" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="1000" math="0" shadow="0">
+        <mxGraphModel dx="920" dy="710" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1750" pageHeight="1280" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
-                <mxCell id="SP" value="01 · TEMPORAL PROPOSAL LOCALIZATION &amp;amp; DUAL FILTERING" style="swimlane;whiteSpace=wrap;html=1;startSize=32;horizontal=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;rounded=1;arcSize=4;fontColor=#14532D;fontSize=13;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="40" y="130" width="1660" height="200"/>
+                <mxCell id="TITLE" value="&lt;b&gt;OPPO Dense Video Captioning Architecture (SoccerNet 2023 Winner)&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:11px;font-weight:normal;color:#475569;'&gt;Complete End-to-End Pipeline: Event Localization &amp;rarr; Dual-Stream Encoding (Perceiver Resampler &amp;amp; BERT) &amp;rarr; Cross-Attention Multi-Model Decoding &amp;rarr; Dual Filtering &amp;amp; LLM Fusion&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontFamily=Segoe UI;fontColor=#0F172A;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="10" width="1660" height="40" as="geometry"/>
                 </mxCell>
-                <mxCell id="CP" value="02 · PERCEIVER-RESAMPLER BLIP CAPTIONING &amp;amp; LLM FUSION" style="swimlane;whiteSpace=wrap;html=1;startSize=32;horizontal=1;fillColor=#F5F3FF;strokeColor=#8B5CF6;strokeWidth=2;rounded=1;arcSize=4;fontColor=#4C1D95;fontSize=13;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="40" y="370" width="1660" height="580"/>
+                <mxCell id="P1" value="PHASE 01 &amp;middot; EVENT LOCALIZATION &amp;amp; PROPOSAL GENERATION (ĐỊNH VỊ MỐC SỰ KIỆN TR&amp;Ecirc;N VIDEO 90 PH&amp;Uacute;T)" style="swimlane;whiteSpace=wrap;html=1;startSize=26;horizontal=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;rounded=1;arcSize=4;fontColor=#14532D;fontSize=12;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="60" width="1660" height="170" as="geometry"/>
                 </mxCell>
-                <mxCell id="RESAMPLER" value="TEMPORAL AGGREGATOR A · PERCEIVER RESAMPLER" style="swimlane;whiteSpace=wrap;html=1;startSize=26;horizontal=1;fillColor=#EEF2FF;strokeColor=#6366F1;strokeWidth=1.5;rounded=1;arcSize=6;fontColor=#312E81;fontSize=11;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="725" y="420" width="225" height="485"/>
+                <mxCell id="P1_V" value="&lt;b&gt;Untrimmed Soccer Match&lt;/b&gt;&lt;br/&gt;Full Broadcast Match (90 Mins)&lt;br/&gt;720p @ 25 fps &amp;middot; Continuous Stream" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#E2E8F0;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="105" width="220" height="85" as="geometry"/>
                 </mxCell>
-                <mxCell id="TEXT_BLOCK" value="TEXT ENCODER &amp;amp; PROMPT" style="swimlane;whiteSpace=wrap;html=1;startSize=26;horizontal=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;rounded=1;arcSize=6;fontColor=#1E40AF;fontSize=11;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="975" y="650" width="165" height="155"/>
+                <mxCell id="P1_MSW" value="&lt;b&gt;Multi-size Sliding Windows&lt;/b&gt;&lt;br/&gt;Multi-scale Temporal Scanning&lt;br/&gt;Short bursts (shots) &amp;amp;&lt;br/&gt;extended plays (counter-attacks)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="345" y="105" width="240" height="85" as="geometry"/>
                 </mxCell>
-                <mxCell id="DECODER" value="IMAGE-GROUNDED TEXT DECODER (BLIP) &amp;amp; LLM FUSION" style="swimlane;whiteSpace=wrap;html=1;startSize=26;horizontal=1;fillColor=#FAF5FF;strokeColor=#A855F7;strokeWidth=1.5;rounded=1;arcSize=6;fontColor=#581C87;fontSize=11;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="1165" y="420" width="295" height="505"/>
+                <mxCell id="P1_MOT" value="&lt;b&gt;Temporal Proposal Generation&lt;/b&gt;&lt;br/&gt;Visual Motion Dynamics Analysis&lt;br/&gt;Detects rapid action scene changes" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="645" y="105" width="240" height="85" as="geometry"/>
                 </mxCell>
-                <mxCell id="V" value="&lt;b&gt;Soccer Broadcast Video&lt;/b&gt;&lt;br/&gt;Untrimmed Match · 90 Minutes · 720p @ 25 fps&lt;br/&gt;(32-frame Context Window Sampling · 1 fps)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#E2E8F0;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="60" y="35" width="280" height="60"/>
+                <mxCell id="P1_CLS" value="&lt;b&gt;Proposal Classification&lt;/b&gt;&lt;br/&gt;Binary filter removes dead-ball intervals&lt;br/&gt;(discards player idling &amp;amp; restarts)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="945" y="105" width="240" height="85" as="geometry"/>
                 </mxCell>
-                <mxCell id="VCLIP" value="&lt;b&gt;Sliding Video Windows&lt;/b&gt;&lt;br/&gt;Multi-size Sliding Windows (32s)&lt;br/&gt;Step = 10s · 32 Frames [B, 32, 3, 256, 256]" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#E2E8F0;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="65" y="190" width="185" height="75"/>
+                <mxCell id="P1_CAND" value="&lt;b&gt;Candidate Event Timestamps&lt;/b&gt;&lt;br/&gt;&lt;b&gt;&amp;Pscr;&lt;sub&gt;prop&lt;/sub&gt; = {t&amp;sub1;, t&amp;sub2;, ..., t&lt;sub&gt;M&lt;/sub&gt;}&lt;/b&gt;&lt;br/&gt;Focal Action Anchor Points" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FEF9C3;strokeColor=#CA8A04;fontColor=#713F12;strokeWidth=2;fontStyle=1;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1245" y="105" width="230" height="85" as="geometry"/>
                 </mxCell>
-                <mxCell id="GEN_S" value="&lt;b&gt;Dense Candidate Generator&lt;/b&gt;&lt;br/&gt;Video-Adapted BLIP Captioner&lt;br/&gt;Generate Candidate Captions + Scores" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="285" y="190" width="190" height="75"/>
+                <mxCell id="P2" value="PHASE 02 &amp;middot; DUAL-STREAM FEATURE ENCODING (LUỒNG THỊ GI&amp;Aacute;C &amp;amp; LUỒNG NG&amp;Ocirc;N NGỮ)" style="swimlane;whiteSpace=wrap;html=1;startSize=26;horizontal=1;fillColor=#F8FAFC;strokeColor=#2563EB;strokeWidth=2;rounded=1;arcSize=4;fontColor=#1E3A8A;fontSize=12;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="250" width="1660" height="255" as="geometry"/>
                 </mxCell>
-                <mxCell id="DEDUP" value="&lt;b&gt;Central De-duplication&lt;/b&gt;&lt;br/&gt;Neighbor Duplicate Sentence Counting&lt;br/&gt;Select Central Median Timestamp" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="510" y="190" width="195" height="75"/>
+                <mxCell id="P2_VIS_SWIM" value="LUỒNG THỊ GI&amp;Aacute;C (VISUAL STREAM &amp;middot; TR&amp;Iacute;CH XUẤT &amp;amp; N&amp;Eacute;N ĐẶC TRƯNG TỪ 32 KHUNG H&amp;Igrave;NH)" style="swimlane;whiteSpace=wrap;html=1;startSize=22;horizontal=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;rounded=1;arcSize=6;fontColor=#1E40AF;fontSize=11;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="285" width="1035" height="205" as="geometry"/>
                 </mxCell>
-                <mxCell id="VCLIP_FILT" value="&lt;b&gt;VideoCLIP Background Filter&lt;/b&gt;&lt;br/&gt;3 Ensemble Models (Patch &amp;amp; Pos Emb)&lt;br/&gt;Weighted Mean Foreground Scoring" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="740" y="190" width="200" height="75"/>
+                <mxCell id="P2_V32" value="&lt;b&gt;32-frame Video Input&lt;/b&gt;&lt;br/&gt;Context Clip [t&lt;sub&gt;i&lt;/sub&gt; &amp;minus; 16s, t&lt;sub&gt;i&lt;/sub&gt; + 16s]&lt;br/&gt;Sample 32 Frames @ 1 fps&lt;br/&gt;Random Resized Crop (256&amp;times;256)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#E2E8F0;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="85" y="345" width="200" height="85" as="geometry"/>
                 </mxCell>
-                <mxCell id="CONF" value="&lt;b&gt;Confidence Thresholding&lt;/b&gt;&lt;br/&gt;Threshold Filter: Score ≥ 0.875&lt;br/&gt;(+6.12% METEOR / CIDEr: 70.12)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="975" y="190" width="190" height="75"/>
+                <mxCell id="P2_VIT" value="&lt;b&gt;Vision Encoder (ViT)&lt;/b&gt;&lt;br/&gt;Visual Transformer (Base / Large)&lt;br/&gt;Patch Size: 16&amp;times;16 pixels&lt;br/&gt;Tensor: [B &amp;times; 32, 256, D]" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="315" y="345" width="210" height="85" as="geometry"/>
                 </mxCell>
-                <mxCell id="TOP1" value="&lt;b&gt;Multi-Model Candidate Scorer&lt;/b&gt;&lt;br/&gt;BLIP, BLIP-2, Flamingo Weighted Rank&lt;br/&gt;Select Top-1 High-Confidence Score" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="1195" y="190" width="190" height="75"/>
+                <mxCell id="P2_TE" value="&lt;b&gt;Temporal Embedding&lt;/b&gt;&lt;br/&gt;Injects 1D frame order&lt;br/&gt;Tensor: [B, 32 &amp;times; 256, D]&lt;br/&gt;= &lt;b&gt;8192 visual tokens&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="555" y="345" width="210" height="85" as="geometry"/>
                 </mxCell>
-                <mxCell id="PROP" value="&lt;b&gt;Verified Anchor Proposals&lt;/b&gt;&lt;br/&gt;Timestamps: t₀, t₁, ..., tₙ&lt;br/&gt;(Background-filtered Action Spots)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="1415" y="190" width="185" height="75"/>
+                <mxCell id="P2_RES" value="&lt;b&gt;Perceiver Resampler&lt;/b&gt;&lt;br/&gt;Learned Latent Queries &amp;bull; Cross-Attn&lt;br/&gt;Nén 8192 tokens &amp;rarr; &lt;b&gt;N&lt;sub&gt;query&lt;/sub&gt; Latents&lt;/b&gt;&lt;br/&gt;Tensor: [B, N&lt;sub&gt;query&lt;/sub&gt;, D]" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#EEF2FF;strokeColor=#6366F1;fontColor=#312E81;strokeWidth=1.5;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="795" y="340" width="285" height="95" as="geometry"/>
                 </mxCell>
-                <mxCell id="CCLIP" value="&lt;b&gt;Proposal-centered Clips&lt;/b&gt;&lt;br/&gt;32-second Context Window&lt;br/&gt;[tᵢ - 16s, tᵢ + 16s] · 32 Frames" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#E2E8F0;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="65" y="570" width="185" height="70"/>
+                <mxCell id="P2_TXT_SWIM" value="LUỒNG NG&amp;Ocirc;N NGỮ (LANGUAGE STREAM &amp;middot; MÃ H&amp;Oacute;A PROMPT QUA BERT)" style="swimlane;whiteSpace=wrap;html=1;startSize=22;horizontal=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=1.5;rounded=1;arcSize=6;fontColor=#0F172A;fontSize=11;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="1130" y="285" width="545" height="205" as="geometry"/>
                 </mxCell>
-                <mxCell id="EV" value="&lt;b&gt;Vision Encoder E (ViT)&lt;/b&gt;&lt;br/&gt;Visual Transformer (Base / Large)&lt;br/&gt;Patch Projection: [B × 32, 256, D]" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="285" y="570" width="190" height="70"/>
+                <mxCell id="P2_PROMPT" value="&lt;b&gt;Text Prompt (C&amp;acirc;u nhắc)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;&amp;ldquo;a soccer match video showing...&amp;rdquo;&lt;/i&gt;&lt;br/&gt;Conditioning sports prefix" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" parent="P2_TXT_SWIM" vertex="1">
+                    <mxGeometry x="20" y="97" width="225" height="85" as="geometry"/>
                 </mxCell>
-                <mxCell id="TE" value="&lt;b&gt;Temporal Embedding Layer&lt;/b&gt;&lt;br/&gt;Learn Temporal Video Order&lt;br/&gt;Tensor: [B, 32 × 256, D]" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="510" y="570" width="185" height="70"/>
+                <mxCell id="P2_BERT" value="&lt;b&gt;Text Encoder (BERT)&lt;/b&gt;&lt;br/&gt;Pre-trained BERT-Base Encoder&lt;br/&gt;Mã hóa token ngôn ngữ từ Prompt&lt;br/&gt;Output: &lt;b&gt;Language Feature Tokens&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#F1F5F9;strokeColor=#475569;fontColor=#0F172A;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="1415" y="345" width="235" height="85" as="geometry"/>
                 </mxCell>
-                <mxCell id="QTOK" value="&lt;b&gt;Learned Latent Queries&lt;/b&gt;&lt;br/&gt;Fixed-length Latent Query Tokens&lt;br/&gt;Tensor: [B, N_query, D]" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#EEF2FF;strokeColor=#6366F1;fontColor=#312E81;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="740" y="465" width="195" height="55"/>
+                <mxCell id="P3" value="PHASE 03 &amp;middot; PARALLEL MULTI-MODEL DECODING &amp;amp; CAPTION GENERATION (BỘ GIẢI MÃ TRANSFORMER ĐA M&amp;Ocirc; H&amp;Igrave;NH SONG SONG)" style="swimlane;whiteSpace=wrap;html=1;startSize=26;horizontal=1;fillColor=#FAF5FF;strokeColor=#9333EA;strokeWidth=2;rounded=1;arcSize=4;fontColor=#581C87;fontSize=12;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="530" width="1660" height="365" as="geometry"/>
                 </mxCell>
-                <mxCell id="ATTN_RES" value="&lt;b&gt;Multi-Head Cross-Attention&lt;/b&gt;&lt;br/&gt;Queries ➔ Spatiotemporal Video&lt;br/&gt;Compress 8192 tokens → N_query" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#EEF2FF;strokeColor=#6366F1;fontColor=#312E81;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="730" y="560" width="215" height="75"/>
+                <mxCell id="P3_DEC_INT" value="KIẾN TR&amp;Uacute;C B&amp;Ecirc;N TRONG CỦA MỖI TẦNG TRANSFORMER DECODER (AUTOREGRESSIVE DECODING)" style="swimlane;whiteSpace=wrap;html=1;startSize=22;horizontal=1;fillColor=#FAF5FF;strokeColor=#A855F7;strokeWidth=1.5;rounded=1;arcSize=6;fontColor=#581C87;fontSize=11;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="575" width="720" height="300" as="geometry"/>
                 </mxCell>
-                <mxCell id="LATENT_OUT" value="&lt;b&gt;Unified Visual Latents&lt;/b&gt;&lt;br/&gt;Compact Spatiotemporal Bottleneck&lt;br/&gt;Tensor: [B, N_query, D]" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#EEF2FF;strokeColor=#6366F1;fontColor=#312E81;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="740" y="685" width="195" height="55"/>
+                <mxCell id="P3_SELF_ATTN" value="&lt;b&gt;Causal Masked Self-Attention&lt;/b&gt;&lt;br/&gt;Chỉ nhìn v&amp;agrave;o c&amp;aacute;c từ ngữ đ&amp;atilde; sinh ra trước đ&amp;oacute; (y&lt;sub&gt;&amp;lt;t&lt;/sub&gt;)&lt;br/&gt;&amp;bull; Tự hồi quy (Autoregressive word generation)&lt;br/&gt;&amp;bull; Ngăn nh&amp;igrave;n trộm c&amp;aacute;c từ tương lai" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FAF5FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="95" y="625" width="285" height="85" as="geometry"/>
                 </mxCell>
-                <mxCell id="PROMPT" value="&lt;b&gt;Text Prompt Input&lt;/b&gt;&lt;br/&gt;'Describe the soccer action:'" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#E2E8F0;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="985" y="690" width="145" height="45"/>
+                <mxCell id="P3_CROSS_ATTN" value="&lt;b&gt;Multi-Head Cross-Attention Layer&lt;/b&gt;&lt;br/&gt;&lt;b&gt;Key &amp;amp; Value (K, V):&lt;/b&gt; Nhận từ &lt;b&gt;Perceiver Resampler&lt;/b&gt; (Visual Latents)&lt;br/&gt;&lt;b&gt;Query (Q):&lt;/b&gt; Nhận từ chuỗi token từ ngữ đang sinh&lt;br/&gt;&amp;rArr; Liên tục &amp;ldquo;soi&amp;rdquo; vào đặc trưng video để mô tả chính xác mắt thấy gì!" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#F3E8FF;strokeColor=#A855F7;fontColor=#4C1D95;strokeWidth=2;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="420" y="625" width="340" height="85" as="geometry"/>
                 </mxCell>
-                <mxCell id="BERT" value="&lt;b&gt;Text Encoder (BERT)&lt;/b&gt;&lt;br/&gt;Bidirectional Self-Attention&lt;br/&gt;Language Feature Tokens" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="985" y="745" width="145" height="50"/>
+                <mxCell id="P3_FFN_DEC" value="&lt;b&gt;Feed-Forward &amp;amp; Language Prediction Head&lt;/b&gt;&lt;br/&gt;Softmax phân phối từ vựng &amp;rarr; Dự đoán từ tiếp theo w&lt;sub&gt;t&lt;/sub&gt;&lt;br/&gt;kèm theo &lt;b&gt;Confidence Score&lt;/b&gt; cho toàn bộ câu" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FAF5FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="240" y="745" width="360" height="65" as="geometry"/>
                 </mxCell>
-                <mxCell id="CROSS_ATTN" value="&lt;b&gt;Visual Cross-Attention&lt;/b&gt;&lt;br/&gt;Text Tokens ➔ Latent Visual Queries&lt;br/&gt;Grounding on Perceiver Output" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#EDE9FE;strokeColor=#8B5CF6;fontColor=#4C1D95;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="1185" y="465" width="255" height="60"/>
+                <mxCell id="P3_LOOP_NOTE" value="&lt;i&gt;[Vòng lặp tự hồi quy: Ghép từ w&lt;sub&gt;t&lt;/sub&gt; vào chuỗi y&lt;sub&gt;&amp;lt;t&lt;/sub&gt; &amp;rarr; nạp lại Self-Attn cho đến token kết thúc [EOS]]&lt;/i&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#6B21A8;fontStyle=2;" parent="1" vertex="1">
+                    <mxGeometry x="150" y="835" width="540" height="25" as="geometry"/>
                 </mxCell>
-                <mxCell id="CAUSAL_DEC" value="&lt;b&gt;Causal Transformer Decoder&lt;/b&gt;&lt;br/&gt;Autoregressive Masked Generation&lt;br/&gt;Feedforward &amp;amp; LayerNorm" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#EDE9FE;strokeColor=#8B5CF6;fontColor=#4C1D95;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="1185" y="555" width="255" height="60"/>
+                <mxCell id="P3_MODELS_SWIM" value="C&amp;Aacute;C D&amp;Ograve;NG M&amp;Ocirc; H&amp;Igrave;NH HUẤN LUYỆN CHẠY SONG SONG (PARALLEL ENSEMBLE)" style="swimlane;whiteSpace=wrap;html=1;startSize=22;horizontal=1;fillColor=#FDF4FF;strokeColor=#C026D3;strokeWidth=1.5;rounded=1;arcSize=6;fontColor=#701A75;fontSize=11;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="815" y="575" width="480" height="300" as="geometry"/>
                 </mxCell>
-                <mxCell id="VICUNA" value="&lt;b&gt;Vicuna-7B LLM Semantic Fusion&lt;/b&gt;&lt;br/&gt;Merge Multi-Model Sentences&lt;br/&gt;(e.g., Substitution + Corner Kick Refine)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="1180" y="655" width="265" height="75"/>
+                <mxCell id="P3_M_BLIP" value="&lt;b&gt;1. Modified BLIP (Core Proposed)&lt;/b&gt;&lt;br/&gt;&amp;bull; Phiên bản &lt;b&gt;ViT-Base&lt;/b&gt; + Perceiver Resampler&lt;br/&gt;&amp;bull; Phiên bản &lt;b&gt;ViT-Large&lt;/b&gt; + Perceiver Resampler&lt;br/&gt;Xuất: &lt;b&gt;C&lt;sub&gt;i&lt;/sub&gt;&lt;sup&gt;BLIP-B&lt;/sup&gt;&lt;/b&gt; &amp;amp; &lt;b&gt;C&lt;sub&gt;i&lt;/sub&gt;&lt;sup&gt;BLIP-L&lt;/sup&gt;&lt;/b&gt; + Confidence Scores" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FDF4FF;strokeColor=#C026D3;fontColor=#701A75;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="835" y="615" width="440" height="75" as="geometry"/>
                 </mxCell>
-                <mxCell id="PRED" value="&lt;b&gt;Next Word / Sentence Prediction&lt;/b&gt;&lt;br/&gt;Confidence-Weighted Generation" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="1200" y="770" width="225" height="45"/>
+                <mxCell id="P3_M_BLIP2" value="&lt;b&gt;2. BLIP-2 (ViT-Large Backbone)&lt;/b&gt;&lt;br/&gt;Tận dụng Q-Former học đa phương thức&lt;br/&gt;Xuất: &lt;b&gt;C&lt;sub&gt;i&lt;/sub&gt;&lt;sup&gt;BLIP-2&lt;/sup&gt;&lt;/b&gt; + Confidence Score" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FDF4FF;strokeColor=#C026D3;fontColor=#701A75;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="835" y="705" width="440" height="70" as="geometry"/>
                 </mxCell>
-                <mxCell id="GT" value="&lt;b&gt;Ground-truth Training Targets&lt;/b&gt;&lt;br/&gt;AdamW (lr=2e-4, Cosine Decay, Warmup 200)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#F3E8FF;strokeColor=#9333EA;fontColor=#581C87;strokeWidth=1.5;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="1185" y="845" width="255" height="35"/>
+                <mxCell id="P3_M_FLAM" value="&lt;b&gt;3. Flamingo (Visual-Language Model)&lt;/b&gt;&lt;br/&gt;Gated Cross-Attention ít mẫu (Few-shot learning)&lt;br/&gt;Xuất: &lt;b&gt;C&lt;sub&gt;i&lt;/sub&gt;&lt;sup&gt;Flamingo&lt;/sup&gt;&lt;/b&gt; + Confidence Score" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FDF4FF;strokeColor=#C026D3;fontColor=#701A75;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="835" y="790" width="440" height="70" as="geometry"/>
                 </mxCell>
-                <mxCell id="OUT" value="&lt;b&gt;Generated Soccer Commentary&lt;/b&gt;&lt;br/&gt;Caption + Timestamp&lt;br/&gt;&lt;i&gt;[PLAYER] ([TEAM]) sends a long ball...&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
-                    <mxGeometry as="geometry" x="1485" y="645" width="190" height="75"/>
+                <mxCell id="P3_POOL" value="&lt;b&gt;Multi-Model Candidate Pool&lt;/b&gt;&lt;br/&gt;Tập hợp các câu ứng viên kèm Confidence Score tại mốc t&lt;sub&gt;i&lt;/sub&gt;:&lt;br/&gt;&amp;bull; C&lt;sub&gt;i&lt;/sub&gt;&lt;sup&gt;BLIP-B&lt;/sup&gt; (Score&lt;sub&gt;1&lt;/sub&gt;)&lt;br/&gt;&amp;bull; C&lt;sub&gt;i&lt;/sub&gt;&lt;sup&gt;BLIP-L&lt;/sup&gt; (Score&lt;sub&gt;2&lt;/sub&gt;)&lt;br/&gt;&amp;bull; C&lt;sub&gt;i&lt;/sub&gt;&lt;sup&gt;BLIP-2&lt;/sup&gt; (Score&lt;sub&gt;3&lt;/sub&gt;)&lt;br/&gt;&amp;bull; C&lt;sub&gt;i&lt;/sub&gt;&lt;sup&gt;Flamingo&lt;/sup&gt; (Score&lt;sub&gt;4&lt;/sub&gt;)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FEF9C3;strokeColor=#CA8A04;fontColor=#713F12;strokeWidth=2;fontStyle=1;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1330" y="640" width="340" height="160" as="geometry"/>
                 </mxCell>
-                <mxCell id="e_v_vclip" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;" edge="1" parent="1" source="V" target="VCLIP">
-                    <mxGeometry as="geometry" relative="1"/>
+                <mxCell id="P4" value="PHASE 04 &amp;middot; POST-PROCESSING, DUAL FILTERING &amp;amp; LLM FUSION (HẬU XỬ L&amp;Yacute;, LỌC PH&amp;Ocirc;NG NỀN &amp;amp; HỢP NHẤT LLM)" style="swimlane;whiteSpace=wrap;html=1;startSize=26;horizontal=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;rounded=1;arcSize=4;fontColor=#78350F;fontSize=12;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="925" width="1660" height="275" as="geometry"/>
                 </mxCell>
-                <mxCell id="e_vclip_gens" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;" edge="1" parent="1" source="VCLIP" target="GEN_S">
-                    <mxGeometry as="geometry" relative="1"/>
+                <mxCell id="P4_DEDUP" value="&lt;b&gt;Central De-duplication&lt;/b&gt;&lt;br/&gt;Đếm số câu lặp liên tiếp ở các giây kề cận&lt;br/&gt;Chọn &lt;b&gt;middle sentence&lt;/b&gt; (mốc trung vị)&lt;br/&gt;để ghim đúng tâm điểm của hành động" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="985" width="250" height="95" as="geometry"/>
                 </mxCell>
-                <mxCell id="e_gens_dedup" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;" edge="1" parent="1" source="GEN_S" target="DEDUP">
-                    <mxGeometry as="geometry" relative="1"/>
+                <mxCell id="P4_VCLIP_SWIM" value="VIDEOCLIP BACKGROUND FILTERING (3 MODELS &amp;amp; NGƯỠNG CHẶN 0.875)" style="swimlane;whiteSpace=wrap;html=1;startSize=22;horizontal=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;rounded=1;arcSize=6;fontColor=#78350F;fontSize=11;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="355" y="960" width="470" height="145" as="geometry"/>
                 </mxCell>
-                <mxCell id="e_dedup_vclipfilt" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;" edge="1" parent="1" source="DEDUP" target="VCLIP_FILT">
-                    <mxGeometry as="geometry" relative="1"/>
+                <mxCell id="P4_VCLIP_ENS" value="&lt;b&gt;3&amp;times; VideoCLIP Models&lt;/b&gt;&lt;br/&gt;(Patch Emb, Pos Emb, Both)&lt;br/&gt;Tính độ tương đồng Video &amp;ndash; Chữ" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="375" y="995" width="200" height="65" as="geometry"/>
                 </mxCell>
-                <mxCell id="e_vclipfilt_conf" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;" edge="1" parent="1" source="VCLIP_FILT" target="CONF">
-                    <mxGeometry as="geometry" relative="1"/>
+                <mxCell id="P4_VCLIP_TH" value="&lt;b&gt;Ngưỡng chặn Score &amp;ge; 0.875&lt;/b&gt;&lt;br/&gt;Nếu Score &amp;lt; 0.875 &amp;rarr; &lt;b&gt;XÓA SỔ HOÀN TOÀN&lt;/b&gt;&lt;br/&gt;(Quét sạch bóng chết; +6.12% METEOR)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="605" y="995" width="205" height="65" as="geometry"/>
                 </mxCell>
-                <mxCell id="e_conf_top1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;" edge="1" parent="1" source="CONF" target="TOP1">
-                    <mxGeometry as="geometry" relative="1"/>
+                <mxCell id="P4_COMB" value="&lt;b&gt;Candidate Aggregation&lt;/b&gt;&lt;br/&gt;Tập hợp các câu đạt chuẩn&lt;br/&gt;Cân bằng điểm tin cậy qua Grid Search&lt;br/&gt;(Weights w&amp;sub1;, w&amp;sub2;, w&amp;sub3;)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="875" y="985" width="220" height="95" as="geometry"/>
                 </mxCell>
-                <mxCell id="e_top1_prop" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;" edge="1" parent="1" source="TOP1" target="PROP">
-                    <mxGeometry as="geometry" relative="1"/>
+                <mxCell id="P4_VICUNA" value="&lt;b&gt;Vicuna-7B LLM Semantic Fusion&lt;/b&gt;&lt;br/&gt;Đóng vai trò &lt;b&gt;Biên tập viên thể thao&lt;/b&gt;:&lt;br/&gt;Đọc tất cả các câu ứng viên, gộp chi tiết đúng&lt;br/&gt;(ví dụ: phạt góc + thay người), viết lại câu duy nhất" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="1145" y="985" width="260" height="95" as="geometry"/>
                 </mxCell>
-                <mxCell id="e_prop_cclip" value="Anchor timestamps tᵢ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2;fontFamily=Segoe UI;fontSize=11;fontColor=#78350F;fontStyle=1;" edge="1" parent="1" source="PROP" target="CCLIP">
-                    <mxGeometry as="geometry" relative="1">
+                <mxCell id="P4_FINAL" value="&lt;b&gt;Final Dense Commentaries&lt;/b&gt;&lt;br/&gt;&lt;b&gt;&amp;Cscr; = {(t&amp;sub1;, C&amp;sub1;), (t&amp;sub2;, C&amp;sub2;), ...}&lt;/b&gt;&lt;br/&gt;Quán quân SoccerNet 2023 DVC&lt;br/&gt;(METEOR: 26.66 &amp;middot; CIDEr: 69.73)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FEF9C3;strokeColor=#CA8A04;fontColor=#713F12;strokeWidth=2;fontStyle=1;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1445" y="985" width="220" height="95" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1_1" value="Stream" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#16A34A;" parent="1" source="P1_V" target="P1_MSW" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1_2" value="Windows" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#16A34A;" parent="1" source="P1_MSW" target="P1_MOT" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1_3" value="Proposals" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#16A34A;" parent="1" source="P1_MOT" target="P1_CLS" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1_4" value="Active spots" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#16A34A;" parent="1" source="P1_CLS" target="P1_CAND" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_p1_p2" value="Mốc thời gian {t_i}" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#DC2626;strokeWidth=2.5;" parent="1" source="P1_CAND" target="P2_V32" edge="1">
+                    <mxGeometry relative="1" as="geometry">
                         <Array as="points">
-                            <mxPoint x="1507" y="345"/>
-                            <mxPoint x="157" y="345"/>
+                            <mxPoint x="1360" y="240"/>
+                            <mxPoint x="185" y="240"/>
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="e_cclip_ev" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;" edge="1" parent="1" source="CCLIP" target="EV">
-                    <mxGeometry as="geometry" relative="1"/>
+                <mxCell id="e2_vis_1" value="32 Frames" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#2563EB;" parent="1" source="P2_V32" target="P2_VIT" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="e_ev_te" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;" edge="1" parent="1" source="EV" target="TE">
-                    <mxGeometry as="geometry" relative="1"/>
+                <mxCell id="e2_vis_2" value="Patch Tokens" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#2563EB;" parent="1" source="P2_VIT" target="P2_TE" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="e_te_attnres" value="Spatiotemporal video tokens [B, 32×256, D]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6366F1;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#312E81;" edge="1" parent="1" source="TE" target="ATTN_RES">
-                    <mxGeometry as="geometry" relative="1"/>
+                <mxCell id="e2_vis_3" value="8192 Tokens" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#2563EB;" parent="1" source="P2_TE" target="P2_RES" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="e_qtok_attnres" value="Latent Queries" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6366F1;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#312E81;" edge="1" parent="1" source="QTOK" target="ATTN_RES">
-                    <mxGeometry as="geometry" relative="1"/>
+                <mxCell id="e2_txt_1" value="Text Prompt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9333EA;" parent="1" source="P2_PROMPT" target="P2_BERT" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="e_attnres_latentout" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6366F1;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#312E81;" edge="1" parent="1" source="ATTN_RES" target="LATENT_OUT">
-                    <mxGeometry as="geometry" relative="1"/>
-                </mxCell>
-                <mxCell id="e_latentout_crossattn" value="Unified visual latents" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333EA;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#581C87;" edge="1" parent="1" source="LATENT_OUT" target="CROSS_ATTN">
-                    <mxGeometry as="geometry" relative="1">
+                <mxCell id="e_vis_to_cross" value="Visual Latents (K, V)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#DC2626;strokeWidth=2.5;" parent="1" source="P2_RES" target="P3_CROSS_ATTN" edge="1">
+                    <mxGeometry relative="1" as="geometry">
                         <Array as="points">
-                            <mxPoint x="837" y="790"/>
-                            <mxPoint x="1150" y="790"/>
-                            <mxPoint x="1150" y="495"/>
+                            <mxPoint x="937" y="435"/>
+                            <mxPoint x="937" y="515"/>
+                            <mxPoint x="590" y="515"/>
+                            <mxPoint x="590" y="625"/>
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="e_prompt_bert" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;" edge="1" parent="1" source="PROMPT" target="BERT">
-                    <mxGeometry as="geometry" relative="1"/>
-                </mxCell>
-                <mxCell id="e_bert_crossattn" value="Language features" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333EA;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#581C87;" edge="1" parent="1" source="BERT" target="CROSS_ATTN">
-                    <mxGeometry as="geometry" relative="1">
+                <mxCell id="e_txt_to_self" value="Language Tokens (Prompt)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#DC2626;strokeWidth=2.5;" parent="1" source="P2_BERT" target="P3_SELF_ATTN" edge="1">
+                    <mxGeometry relative="1" as="geometry">
                         <Array as="points">
-                            <mxPoint x="1150" y="770"/>
-                            <mxPoint x="1150" y="515"/>
+                            <mxPoint x="1532" y="430"/>
+                            <mxPoint x="1532" y="515"/>
+                            <mxPoint x="237" y="515"/>
+                            <mxPoint x="237" y="625"/>
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="e_crossattn_causaldec" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333EA;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#581C87;" edge="1" parent="1" source="CROSS_ATTN" target="CAUSAL_DEC">
-                    <mxGeometry as="geometry" relative="1"/>
-                </mxCell>
-                <mxCell id="e_causaldec_vicuna" value="Multi-model candidate sentences" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333EA;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#581C87;" edge="1" parent="1" source="CAUSAL_DEC" target="VICUNA">
-                    <mxGeometry as="geometry" relative="1"/>
-                </mxCell>
-                <mxCell id="e_vicuna_pred" value="Refined sentence" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333EA;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#581C87;" edge="1" parent="1" source="VICUNA" target="PRED">
-                    <mxGeometry as="geometry" relative="1"/>
-                </mxCell>
-                <mxCell id="e_pred_prompt" value="Autoregressive generation loop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333EA;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#581C87;" edge="1" parent="1" source="PRED" target="PROMPT">
-                    <mxGeometry as="geometry" relative="1">
+                <mxCell id="e_vis_to_models" value="Visual Latents" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#2563EB;dashed=1;" parent="1" source="P2_RES" target="P3_MODELS_SWIM" edge="1">
+                    <mxGeometry relative="1" as="geometry">
                         <Array as="points">
-                            <mxPoint x="1312" y="825"/>
-                            <mxPoint x="1057" y="825"/>
+                            <mxPoint x="937" y="435"/>
+                            <mxPoint x="937" y="515"/>
+                            <mxPoint x="1055" y="515"/>
+                            <mxPoint x="1055" y="575"/>
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="e_gt_causaldec" value="Cross-entropy loss" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333EA;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#581C87;" edge="1" parent="1" source="GT" target="CAUSAL_DEC">
-                    <mxGeometry as="geometry" relative="1">
+                <mxCell id="e3_dec_1" value="Self-Attended" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9333EA;" parent="1" source="P3_SELF_ATTN" target="P3_CROSS_ATTN" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3_dec_2" value="Visual-Grounded" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9333EA;" parent="1" source="P3_CROSS_ATTN" target="P3_FFN_DEC" edge="1">
+                    <mxGeometry relative="1" as="geometry">
                         <Array as="points">
-                            <mxPoint x="1170" y="862"/>
-                            <mxPoint x="1170" y="585"/>
+                            <mxPoint x="590" y="710"/>
+                            <mxPoint x="590" y="725"/>
+                            <mxPoint x="420" y="725"/>
+                            <mxPoint x="420" y="745"/>
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="e_pred_out" value="Final Verified Commentary" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2;fontFamily=Segoe UI;fontSize=11;fontColor=#78350F;fontStyle=1;" edge="1" parent="1" source="PRED" target="OUT">
-                    <mxGeometry as="geometry" relative="1">
+                <mxCell id="e3_dec_to_models" value="Decoder Architecture Applied" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9333EA;" parent="1" source="P3_DEC_INT" target="P3_MODELS_SWIM" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3_m1_pool" value="BLIP-B &amp; BLIP-L Captions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9333EA;" parent="1" source="P3_M_BLIP" target="P3_POOL" edge="1">
+                    <mxGeometry relative="1" as="geometry">
                         <Array as="points">
-                            <mxPoint x="1425" y="792"/>
-                            <mxPoint x="1455" y="792"/>
-                            <mxPoint x="1455" y="682"/>
+                            <mxPoint x="1275" y="652"/>
+                            <mxPoint x="1330" y="652"/>
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="e_param_gen_dec" value="Candidate generation powered by identical BLIP architecture" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#16A34A;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#14532D;" edge="1" parent="1" source="GEN_S" target="EV">
-                    <mxGeometry as="geometry" relative="1"/>
+                <mxCell id="e3_m2_pool" value="BLIP-2 Captions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9333EA;" parent="1" source="P3_M_BLIP2" target="P3_POOL" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1275" y="740"/>
+                            <mxPoint x="1330" y="740"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e3_m3_pool" value="Flamingo Captions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9333EA;" parent="1" source="P3_M_FLAM" target="P3_POOL" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1275" y="825"/>
+                            <mxPoint x="1330" y="825"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_p3_p4" value="Multi-Model Candidate Captions &amp; Scores" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#DC2626;strokeWidth=2.5;" parent="1" source="P3_POOL" target="P4_DEDUP" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1500" y="800"/>
+                            <mxPoint x="1500" y="910"/>
+                            <mxPoint x="190" y="910"/>
+                            <mxPoint x="190" y="985"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e4_1" value="Deduplicated Sentences" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#D97706;" parent="1" source="P4_DEDUP" target="P4_VCLIP_ENS" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4_2" value="Similarity Score" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#D97706;" parent="1" source="P4_VCLIP_ENS" target="P4_VCLIP_TH" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4_3" value="Verified Pass" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#D97706;" parent="1" source="P4_VCLIP_TH" target="P4_COMB" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4_4" value="Candidates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#D97706;" parent="1" source="P4_COMB" target="P4_VICUNA" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4_5" value="Fused Final Text" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#D97706;" parent="1" source="P4_VICUNA" target="P4_FINAL" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_v32_vclip" value="32s Video Clip" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#64748B;dashed=1;" parent="1" source="P2_V32" target="P4_VCLIP_ENS" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="185" y="430"/>
+                            <mxPoint x="185" y="495"/>
+                            <mxPoint x="55" y="495"/>
+                            <mxPoint x="55" y="915"/>
+                            <mxPoint x="475" y="915"/>
+                            <mxPoint x="475" y="995"/>
+                        </Array>
+                    </mxGeometry>
                 </mxCell>
             </root>
         </mxGraphModel>

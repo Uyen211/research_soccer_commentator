@@ -1,0 +1,909 @@
+{
+    "UrlLocal": "england_epl/2015-2016/2015-09-20 - 18-00 Southampton 2 - 3 Manchester United",
+    "predictions": [
+        {
+            "gameTime": "1 - 00:01",
+            "label": "comments",
+            "position": "1000",
+            "half": "1",
+            "confidence": "0.2213153839111328",
+            "comment": "The referee blows his whistle to signal the start of the second half ."
+        },
+        {
+            "gameTime": "1 - 00:53",
+            "label": "comments",
+            "position": "53000",
+            "half": "1",
+            "confidence": "0.11484231054782867",
+            "comment": "[PLAYER] ([TEAM]) is moving okay again after that injury scare ."
+        },
+        {
+            "gameTime": "1 - 01:30",
+            "label": "comments",
+            "position": "90000",
+            "half": "1",
+            "confidence": "0.18464314937591553",
+            "comment": "[PLAYER] ([TEAM]) commits a foul after unfairly battling his opponent for the ball ."
+        },
+        {
+            "gameTime": "1 - 02:09",
+            "label": "comments",
+            "position": "129000",
+            "half": "1",
+            "confidence": "0.05915233865380287",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball across the pitch , but it misses its target ."
+        },
+        {
+            "gameTime": "1 - 02:44",
+            "label": "comments",
+            "position": "164000",
+            "half": "1",
+            "confidence": "0.13153286278247833",
+            "comment": "[PLAYER] ([TEAM]) commits a foul after unfairly battling his opponent for the ball ."
+        },
+        {
+            "gameTime": "1 - 03:28",
+            "label": "comments",
+            "position": "208000",
+            "half": "1",
+            "confidence": "0.10708989948034286",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box , but the opposition 's defence is quick to react and thwarts the attack ."
+        },
+        {
+            "gameTime": "1 - 03:59",
+            "label": "comments",
+            "position": "239000",
+            "half": "1",
+            "confidence": "0.06491779536008835",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 04:32",
+            "label": "comments",
+            "position": "272000",
+            "half": "1",
+            "confidence": "0.36583173274993896",
+            "comment": "[PLAYER] ([TEAM]) is moving okay again after that injury scare ."
+        },
+        {
+            "gameTime": "1 - 06:11",
+            "label": "comments",
+            "position": "371000",
+            "half": "1",
+            "confidence": "0.23433034121990204",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball across the pitch , but it misses its target ."
+        },
+        {
+            "gameTime": "1 - 07:10",
+            "label": "comments",
+            "position": "430000",
+            "half": "1",
+            "confidence": "0.23790860176086426",
+            "comment": "[PLAYER] ([TEAM]) is moving okay again after that injury scare ."
+        },
+        {
+            "gameTime": "1 - 07:41",
+            "label": "comments",
+            "position": "461000",
+            "half": "1",
+            "confidence": "0.07471738010644913",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball in , but [PLAYER] comfortably gathers the ball ."
+        },
+        {
+            "gameTime": "1 - 08:19",
+            "label": "comments",
+            "position": "499000",
+            "half": "1",
+            "confidence": "0.07397710531949997",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 09:17",
+            "label": "comments",
+            "position": "557000",
+            "half": "1",
+            "confidence": "0.07711762934923172",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 09:52",
+            "label": "comments",
+            "position": "592000",
+            "half": "1",
+            "confidence": "0.4918268024921417",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "1 - 11:08",
+            "label": "comments",
+            "position": "668000",
+            "half": "1",
+            "confidence": "0.43452024459838867",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "1 - 11:42",
+            "label": "comments",
+            "position": "702000",
+            "half": "1",
+            "confidence": "0.5208790898323059",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 12:43",
+            "label": "comments",
+            "position": "763000",
+            "half": "1",
+            "confidence": "0.30012863874435425",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass inside the box from [PLAYER] and he beats the goalkeeper with a neat finish into the left side of the net . [UNK] ."
+        },
+        {
+            "gameTime": "1 - 13:39",
+            "label": "comments",
+            "position": "819000",
+            "half": "1",
+            "confidence": "0.3018959164619446",
+            "comment": "[PLAYER] ([TEAM]) is moving okay again after that injury scare ."
+        },
+        {
+            "gameTime": "1 - 14:23",
+            "label": "comments",
+            "position": "863000",
+            "half": "1",
+            "confidence": "0.04991673678159714",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 15:10",
+            "label": "comments",
+            "position": "910000",
+            "half": "1",
+            "confidence": "0.06917945295572281",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball in , but [PLAYER] comfortably gathers the ball ."
+        },
+        {
+            "gameTime": "1 - 15:36",
+            "label": "comments",
+            "position": "936000",
+            "half": "1",
+            "confidence": "0.5078861713409424",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "1 - 17:08",
+            "label": "comments",
+            "position": "1028000",
+            "half": "1",
+            "confidence": "0.5122028589248657",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "1 - 18:01",
+            "label": "comments",
+            "position": "1081000",
+            "half": "1",
+            "confidence": "0.06956429779529572",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball across the pitch , but it misses its target ."
+        },
+        {
+            "gameTime": "1 - 19:02",
+            "label": "comments",
+            "position": "1142000",
+            "half": "1",
+            "confidence": "0.23410572111606598",
+            "comment": "[PLAYER] ([TEAM]) makes a slide tackle , but referee [REFEREE] blows for a foul ."
+        },
+        {
+            "gameTime": "1 - 19:37",
+            "label": "comments",
+            "position": "1177000",
+            "half": "1",
+            "confidence": "0.26612985134124756",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but [PLAYER] comes off his line to gather the ball ."
+        },
+        {
+            "gameTime": "1 - 20:07",
+            "label": "comments",
+            "position": "1207000",
+            "half": "1",
+            "confidence": "0.4767324924468994",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "1 - 21:14",
+            "label": "comments",
+            "position": "1274000",
+            "half": "1",
+            "confidence": "0.14633701741695404",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 21:59",
+            "label": "comments",
+            "position": "1319000",
+            "half": "1",
+            "confidence": "0.07732991129159927",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball in , but [PLAYER] comfortably gathers the ball ."
+        },
+        {
+            "gameTime": "1 - 22:37",
+            "label": "comments",
+            "position": "1357000",
+            "half": "1",
+            "confidence": "0.20802979171276093",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball in , but [PLAYER] comfortably gathers the ball ."
+        },
+        {
+            "gameTime": "1 - 23:21",
+            "label": "comments",
+            "position": "1401000",
+            "half": "1",
+            "confidence": "0.4892805814743042",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "1 - 24:37",
+            "label": "comments",
+            "position": "1477000",
+            "half": "1",
+            "confidence": "0.06839185953140259",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 25:26",
+            "label": "comments",
+            "position": "1526000",
+            "half": "1",
+            "confidence": "0.29471948742866516",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 26:14",
+            "label": "comments",
+            "position": "1574000",
+            "half": "1",
+            "confidence": "0.44589003920555115",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball in , but [PLAYER] comfortably gathers the ball ."
+        },
+        {
+            "gameTime": "1 - 26:45",
+            "label": "comments",
+            "position": "1605000",
+            "half": "1",
+            "confidence": "0.46879100799560547",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 28:05",
+            "label": "comments",
+            "position": "1685000",
+            "half": "1",
+            "confidence": "0.35003602504730225",
+            "comment": "[PLAYER] ([TEAM]) commits a rough challenge and [REFEREE] blows his whistle for a foul ."
+        },
+        {
+            "gameTime": "1 - 29:10",
+            "label": "comments",
+            "position": "1750000",
+            "half": "1",
+            "confidence": "0.4926658570766449",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent . [REFEREE] had an easy - decision to make ."
+        },
+        {
+            "gameTime": "1 - 30:23",
+            "label": "comments",
+            "position": "1823000",
+            "half": "1",
+            "confidence": "0.18151597678661346",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but [PLAYER] comes off his line to gather the ball ."
+        },
+        {
+            "gameTime": "1 - 31:58",
+            "label": "comments",
+            "position": "1918000",
+            "half": "1",
+            "confidence": "0.2515382468700409",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 32:57",
+            "label": "comments",
+            "position": "1977000",
+            "half": "1",
+            "confidence": "0.10237519443035126",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 33:15",
+            "label": "comments",
+            "position": "1995000",
+            "half": "1",
+            "confidence": "0.10448261350393295",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 34:13",
+            "label": "comments",
+            "position": "2053000",
+            "half": "1",
+            "confidence": "0.34728875756263733",
+            "comment": "[PLAYER] ([TEAM]) receives a killer pass , finds himself one - on - one with the goalkeeper and drills the ball into the bottom left corner . [UNK] finish !"
+        },
+        {
+            "gameTime": "1 - 35:39",
+            "label": "comments",
+            "position": "2139000",
+            "half": "1",
+            "confidence": "0.21604932844638824",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball in , but [PLAYER] comfortably gathers the ball ."
+        },
+        {
+            "gameTime": "1 - 36:40",
+            "label": "comments",
+            "position": "2200000",
+            "half": "1",
+            "confidence": "0.059910848736763",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 37:14",
+            "label": "comments",
+            "position": "2234000",
+            "half": "1",
+            "confidence": "0.17189206182956696",
+            "comment": "[PLAYER] ([TEAM]) is flagged for offside ."
+        },
+        {
+            "gameTime": "1 - 38:08",
+            "label": "comments",
+            "position": "2288000",
+            "half": "1",
+            "confidence": "0.061038728803396225",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 38:34",
+            "label": "comments",
+            "position": "2314000",
+            "half": "1",
+            "confidence": "0.06711332499980927",
+            "comment": "[PLAYER] ([TEAM]) looks to break free , but an opposing player clears the ball away ."
+        },
+        {
+            "gameTime": "1 - 39:19",
+            "label": "comments",
+            "position": "2359000",
+            "half": "1",
+            "confidence": "0.09035811573266983",
+            "comment": "[PLAYER] ([TEAM]) is adjudged to have been offside when making his run ."
+        },
+        {
+            "gameTime": "1 - 39:51",
+            "label": "comments",
+            "position": "2391000",
+            "half": "1",
+            "confidence": "0.2634798288345337",
+            "comment": "[PLAYER] ([TEAM]) is flagged for offside ."
+        },
+        {
+            "gameTime": "1 - 40:43",
+            "label": "comments",
+            "position": "2443000",
+            "half": "1",
+            "confidence": "0.5270926356315613",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 41:25",
+            "label": "comments",
+            "position": "2485000",
+            "half": "1",
+            "confidence": "0.590404748916626",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it 's cleared ."
+        },
+        {
+            "gameTime": "1 - 42:17",
+            "label": "comments",
+            "position": "2537000",
+            "half": "1",
+            "confidence": "0.0823136493563652",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 42:57",
+            "label": "comments",
+            "position": "2577000",
+            "half": "1",
+            "confidence": "0.07121840119361877",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball in , but [PLAYER] comfortably gathers the ball ."
+        },
+        {
+            "gameTime": "1 - 43:29",
+            "label": "comments",
+            "position": "2609000",
+            "half": "1",
+            "confidence": "0.08486958593130112",
+            "comment": "[PLAYER] ([TEAM]) is moving okay again after that injury scare ."
+        },
+        {
+            "gameTime": "1 - 44:38",
+            "label": "comments",
+            "position": "2678000",
+            "half": "1",
+            "confidence": "0.31986790895462036",
+            "comment": "[PLAYER] ([TEAM]) is clearly asking for some medical attention with his painful gestures . The extent of his injury is yet to be discovered ."
+        },
+        {
+            "gameTime": "2 - 00:04",
+            "label": "comments",
+            "position": "4000",
+            "half": "2",
+            "confidence": "0.5231635570526123",
+            "comment": "The referee blows his whistle to signal the start of the second half ."
+        },
+        {
+            "gameTime": "2 - 00:42",
+            "label": "comments",
+            "position": "42000",
+            "half": "2",
+            "confidence": "0.2939409613609314",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 01:28",
+            "label": "comments",
+            "position": "88000",
+            "half": "2",
+            "confidence": "0.09600874036550522",
+            "comment": "[PLAYER] ([TEAM]) is moving okay again after that injury scare ."
+        },
+        {
+            "gameTime": "2 - 02:04",
+            "label": "comments",
+            "position": "124000",
+            "half": "2",
+            "confidence": "0.4200747609138489",
+            "comment": "[PLAYER] ([TEAM]) commits a foul after unfairly battling his opponent for the ball ."
+        },
+        {
+            "gameTime": "2 - 02:57",
+            "label": "comments",
+            "position": "177000",
+            "half": "2",
+            "confidence": "0.5433512330055237",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "2 - 03:48",
+            "label": "comments",
+            "position": "228000",
+            "half": "2",
+            "confidence": "0.22872978448867798",
+            "comment": "[PLAYER] ([TEAM]) commits a foul after unfairly battling his opponent for the ball ."
+        },
+        {
+            "gameTime": "2 - 04:36",
+            "label": "comments",
+            "position": "276000",
+            "half": "2",
+            "confidence": "0.3182162046432495",
+            "comment": "Goal ! [PLAYER] ([TEAM]) fires the rebound into the bottom right corner after the ball breaks to him in the box . The score is 3:1 ."
+        },
+        {
+            "gameTime": "2 - 05:38",
+            "label": "comments",
+            "position": "338000",
+            "half": "2",
+            "confidence": "0.335279643535614",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 06:29",
+            "label": "comments",
+            "position": "389000",
+            "half": "2",
+            "confidence": "0.058544859290122986",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball across the pitch , but it misses its target ."
+        },
+        {
+            "gameTime": "2 - 07:00",
+            "label": "comments",
+            "position": "420000",
+            "half": "2",
+            "confidence": "0.14029617607593536",
+            "comment": "[PLAYER] ([TEAM]) commits a foul after unfairly battling his opponent for the ball ."
+        },
+        {
+            "gameTime": "2 - 07:46",
+            "label": "comments",
+            "position": "466000",
+            "half": "2",
+            "confidence": "0.505157470703125",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "2 - 08:19",
+            "label": "comments",
+            "position": "499000",
+            "half": "2",
+            "confidence": "0.2953605353832245",
+            "comment": "[PLAYER] ([TEAM]) is clearly asking for some medical attention with his painful gestures . The extent of his injury is yet to be discovered ."
+        },
+        {
+            "gameTime": "2 - 08:36",
+            "label": "comments",
+            "position": "516000",
+            "half": "2",
+            "confidence": "0.3275444507598877",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick and sends the ball into the penalty area , but the opposition 's defence is ready ."
+        },
+        {
+            "gameTime": "2 - 08:58",
+            "label": "comments",
+            "position": "538000",
+            "half": "2",
+            "confidence": "0.3320453464984894",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick and sends the ball into the penalty area , but the opposition 's defence is ready ."
+        },
+        {
+            "gameTime": "2 - 10:06",
+            "label": "comments",
+            "position": "606000",
+            "half": "2",
+            "confidence": "0.23994940519332886",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent . [REFEREE] had an easy - decision to make ."
+        },
+        {
+            "gameTime": "2 - 10:34",
+            "label": "comments",
+            "position": "634000",
+            "half": "2",
+            "confidence": "0.5743283033370972",
+            "comment": "[PLAYER] ([TEAM]) is moving okay again after that injury scare ."
+        },
+        {
+            "gameTime": "2 - 10:57",
+            "label": "comments",
+            "position": "657000",
+            "half": "2",
+            "confidence": "0.5842386484146118",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates . The ball is easily cleared out of danger ."
+        },
+        {
+            "gameTime": "2 - 11:18",
+            "label": "comments",
+            "position": "678000",
+            "half": "2",
+            "confidence": "0.47685879468917847",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 11:52",
+            "label": "comments",
+            "position": "712000",
+            "half": "2",
+            "confidence": "0.11083977669477463",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 12:17",
+            "label": "comments",
+            "position": "737000",
+            "half": "2",
+            "confidence": "0.16958630084991455",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball in , but [PLAYER] comfortably gathers the ball ."
+        },
+        {
+            "gameTime": "2 - 13:21",
+            "label": "comments",
+            "position": "801000",
+            "half": "2",
+            "confidence": "0.5062743425369263",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it 's cleared ."
+        },
+        {
+            "gameTime": "2 - 13:57",
+            "label": "comments",
+            "position": "837000",
+            "half": "2",
+            "confidence": "0.4894983768463135",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "2 - 14:53",
+            "label": "comments",
+            "position": "893000",
+            "half": "2",
+            "confidence": "0.45075565576553345",
+            "comment": "[PLAYER] ([TEAM]) joins the action as a substitute , replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 16:00",
+            "label": "comments",
+            "position": "960000",
+            "half": "2",
+            "confidence": "0.3030618727207184",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball in , but [PLAYER] comfortably gathers the ball ."
+        },
+        {
+            "gameTime": "2 - 17:07",
+            "label": "comments",
+            "position": "1027000",
+            "half": "2",
+            "confidence": "0.10540293157100677",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 17:44",
+            "label": "comments",
+            "position": "1064000",
+            "half": "2",
+            "confidence": "0.07904525101184845",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball in , but [PLAYER] comfortably gathers the ball ."
+        },
+        {
+            "gameTime": "2 - 18:18",
+            "label": "comments",
+            "position": "1098000",
+            "half": "2",
+            "confidence": "0.5986102223396301",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety . The ball goes out for a corner . [TEAM] can continue in their attacking effort ."
+        },
+        {
+            "gameTime": "2 - 18:39",
+            "label": "comments",
+            "position": "1119000",
+            "half": "2",
+            "confidence": "0.5796230435371399",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates . The ball is easily cleared out of danger ."
+        },
+        {
+            "gameTime": "2 - 20:02",
+            "label": "comments",
+            "position": "1202000",
+            "half": "2",
+            "confidence": "0.29100126028060913",
+            "comment": "[PLAYER] ([TEAM]) is flagged for offside ."
+        },
+        {
+            "gameTime": "2 - 21:02",
+            "label": "comments",
+            "position": "1262000",
+            "half": "2",
+            "confidence": "0.05842820927500725",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 21:43",
+            "label": "comments",
+            "position": "1303000",
+            "half": "2",
+            "confidence": "0.0652032345533371",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 22:52",
+            "label": "comments",
+            "position": "1372000",
+            "half": "2",
+            "confidence": "0.28948143124580383",
+            "comment": "[PLAYER] ([TEAM]) receives a killer pass , finds himself one - on - one with the goalkeeper and drills the ball into the bottom left corner . [UNK] finish !"
+        },
+        {
+            "gameTime": "2 - 23:32",
+            "label": "comments",
+            "position": "1412000",
+            "half": "2",
+            "confidence": "0.3230886459350586",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass inside the box from [PLAYER] and he beats the goalkeeper with a neat finish into the left side of the net . [UNK] ."
+        },
+        {
+            "gameTime": "2 - 23:49",
+            "label": "comments",
+            "position": "1429000",
+            "half": "2",
+            "confidence": "0.3161064684391022",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 24:36",
+            "label": "comments",
+            "position": "1476000",
+            "half": "2",
+            "confidence": "0.2568688690662384",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball in , but [PLAYER] comfortably gathers the ball ."
+        },
+        {
+            "gameTime": "2 - 25:21",
+            "label": "comments",
+            "position": "1521000",
+            "half": "2",
+            "confidence": "0.1819385439157486",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 26:48",
+            "label": "comments",
+            "position": "1608000",
+            "half": "2",
+            "confidence": "0.22688673436641693",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 27:35",
+            "label": "comments",
+            "position": "1655000",
+            "half": "2",
+            "confidence": "0.42397722601890564",
+            "comment": "[PLAYER] ([TEAM]) is awarded a yellow card for his tackle . He does n't seem to agree with the decision , but [REFEREE] ignores the protests ."
+        },
+        {
+            "gameTime": "2 - 28:27",
+            "label": "comments",
+            "position": "1707000",
+            "half": "2",
+            "confidence": "0.36731526255607605",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick and sends the ball into the penalty area , but the opposition 's defence is ready ."
+        },
+        {
+            "gameTime": "2 - 29:28",
+            "label": "comments",
+            "position": "1768000",
+            "half": "2",
+            "confidence": "0.285544216632843",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but [PLAYER] comes off his line to gather the ball ."
+        },
+        {
+            "gameTime": "2 - 30:35",
+            "label": "comments",
+            "position": "1835000",
+            "half": "2",
+            "confidence": "0.38329002261161804",
+            "comment": "[PLAYER] ([TEAM]) is clearly asking for some medical attention with his painful gestures . The extent of his injury is yet to be discovered ."
+        },
+        {
+            "gameTime": "2 - 31:31",
+            "label": "comments",
+            "position": "1891000",
+            "half": "2",
+            "confidence": "0.07273455709218979",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball in , but [PLAYER] comfortably gathers the ball ."
+        },
+        {
+            "gameTime": "2 - 32:21",
+            "label": "comments",
+            "position": "1941000",
+            "half": "2",
+            "confidence": "0.4261929392814636",
+            "comment": "[PLAYER] ([TEAM]) is awarded a yellow card for his tackle . He does n't seem to agree with the decision , but [REFEREE] ignores the protests ."
+        },
+        {
+            "gameTime": "2 - 33:17",
+            "label": "comments",
+            "position": "1997000",
+            "half": "2",
+            "confidence": "0.517737627029419",
+            "comment": "[PLAYER] ([TEAM]) stands over the free kick and opts to take it himself , sending it towards the right post only for [PLAYER] to dive and make a save ."
+        },
+        {
+            "gameTime": "2 - 34:00",
+            "label": "comments",
+            "position": "2040000",
+            "half": "2",
+            "confidence": "0.1466638594865799",
+            "comment": "[PLAYER] ([TEAM]) is adjudged to have been offside when making his run ."
+        },
+        {
+            "gameTime": "2 - 34:42",
+            "label": "comments",
+            "position": "2082000",
+            "half": "2",
+            "confidence": "0.17742261290550232",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 35:24",
+            "label": "comments",
+            "position": "2124000",
+            "half": "2",
+            "confidence": "0.06358759105205536",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 36:10",
+            "label": "comments",
+            "position": "2170000",
+            "half": "2",
+            "confidence": "0.11630751937627792",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 37:26",
+            "label": "comments",
+            "position": "2246000",
+            "half": "2",
+            "confidence": "0.19564209878444672",
+            "comment": "[PLAYER] ([TEAM]) is clearly asking for some medical attention with his painful gestures . The extent of his injury is yet to be discovered ."
+        },
+        {
+            "gameTime": "2 - 38:07",
+            "label": "comments",
+            "position": "2287000",
+            "half": "2",
+            "confidence": "0.18834546208381653",
+            "comment": "[PLAYER] ([TEAM]) is clearly asking for some medical attention with his painful gestures . The extent of his injury is yet to be discovered ."
+        },
+        {
+            "gameTime": "2 - 38:51",
+            "label": "comments",
+            "position": "2331000",
+            "half": "2",
+            "confidence": "0.15573479235172272",
+            "comment": "[PLAYER] ([TEAM]) is clearly asking for some medical attention with his painful gestures . The extent of his injury is yet to be discovered ."
+        },
+        {
+            "gameTime": "2 - 39:53",
+            "label": "comments",
+            "position": "2393000",
+            "half": "2",
+            "confidence": "0.44949081540107727",
+            "comment": "[PLAYER] ([TEAM]) whips in the resulting set piece but it 's cleared ."
+        },
+        {
+            "gameTime": "2 - 40:32",
+            "label": "comments",
+            "position": "2432000",
+            "half": "2",
+            "confidence": "0.380022794008255",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "2 - 41:43",
+            "label": "comments",
+            "position": "2503000",
+            "half": "2",
+            "confidence": "0.2450958639383316",
+            "comment": "[PLAYER] ([TEAM]) sends a long ball in , but [PLAYER] comfortably gathers the ball ."
+        },
+        {
+            "gameTime": "2 - 42:09",
+            "label": "comments",
+            "position": "2529000",
+            "half": "2",
+            "confidence": "0.09565142542123795",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 42:47",
+            "label": "comments",
+            "position": "2567000",
+            "half": "2",
+            "confidence": "0.19135549664497375",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 43:20",
+            "label": "comments",
+            "position": "2600000",
+            "half": "2",
+            "confidence": "0.32175129652023315",
+            "comment": "[PLAYER] ([TEAM]) brings his opponent down . [REFEREE] has a clear sight of it and blows his whistle for a foul ."
+        },
+        {
+            "gameTime": "2 - 43:51",
+            "label": "comments",
+            "position": "2631000",
+            "half": "2",
+            "confidence": "0.5579099059104919",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick and curls the ball just over the crossbar . That was close !"
+        },
+        {
+            "gameTime": "2 - 44:57",
+            "label": "comments",
+            "position": "2697000",
+            "half": "2",
+            "confidence": "0.5151824355125427",
+            "comment": "The referee blows his whistle for half - time , bringing to a close the first 45 minutes of the match ."
+        }
+    ]
+}

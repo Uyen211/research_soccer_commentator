@@ -1,0 +1,103 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2016-11-20 - 17-00 Atalanta 2 - 1 AS Roma",
+    "predictions": [
+        {
+            "gameTime": "1 - 09:36",
+            "label": "",
+            "position": "576000",
+            "half": "1",
+            "confidence": "0.7968"
+        },
+        {
+            "gameTime": "1 - 44:37",
+            "label": "",
+            "position": "2677000",
+            "half": "1",
+            "confidence": "0.7715"
+        },
+        {
+            "gameTime": "2 - 04:17",
+            "label": "substitution",
+            "position": "257000",
+            "half": "2",
+            "confidence": "0.8255"
+        },
+        {
+            "gameTime": "2 - 07:15",
+            "label": "",
+            "position": "435000",
+            "half": "2",
+            "confidence": "0.7699"
+        },
+        {
+            "gameTime": "2 - 12:18",
+            "label": "",
+            "position": "738000",
+            "half": "2",
+            "confidence": "0.7368"
+        },
+        {
+            "gameTime": "2 - 12:58",
+            "label": "substitution",
+            "position": "778000",
+            "half": "2",
+            "confidence": "0.8432"
+        },
+        {
+            "gameTime": "2 - 21:25",
+            "label": "",
+            "position": "1285000",
+            "half": "2",
+            "confidence": "0.7355"
+        },
+        {
+            "gameTime": "2 - 27:59",
+            "label": "substitution",
+            "position": "1679000",
+            "half": "2",
+            "confidence": "0.8254"
+        },
+        {
+            "gameTime": "2 - 29:41",
+            "label": "",
+            "position": "1781000",
+            "half": "2",
+            "confidence": "0.7496"
+        },
+        {
+            "gameTime": "2 - 37:51",
+            "label": "",
+            "position": "2271000",
+            "half": "2",
+            "confidence": "0.7313"
+        },
+        {
+            "gameTime": "2 - 38:57",
+            "label": "",
+            "position": "2337000",
+            "half": "2",
+            "confidence": "0.7718"
+        },
+        {
+            "gameTime": "2 - 40:19",
+            "label": "substitution",
+            "position": "2419000",
+            "half": "2",
+            "confidence": "0.7584"
+        },
+        {
+            "gameTime": "2 - 43:25",
+            "label": "",
+            "position": "2605000",
+            "half": "2",
+            "confidence": "0.7075"
+        },
+        {
+            "gameTime": "2 - 47:11",
+            "label": "substitution",
+            "position": "2831000",
+            "half": "2",
+            "confidence": "0.8811"
+        }
+    ]
+}

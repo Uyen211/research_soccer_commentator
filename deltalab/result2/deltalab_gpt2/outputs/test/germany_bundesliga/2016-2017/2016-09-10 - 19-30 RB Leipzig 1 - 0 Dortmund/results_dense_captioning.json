@@ -1,0 +1,125 @@
+{
+    "UrlLocal": "germany_bundesliga/2016-2017/2016-09-10 - 19-30 RB Leipzig 1 - 0 Dortmund",
+    "predictions": [
+        {
+            "gameTime": "1 - 07:11",
+            "label": "",
+            "position": "431000",
+            "half": "1",
+            "confidence": "0.7425",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared."
+        },
+        {
+            "gameTime": "1 - 08:15",
+            "label": "",
+            "position": "495000",
+            "half": "1",
+            "confidence": "0.7188",
+            "comment": "[PLAYER] ([TEAM]) makes a rough challenge and [REFEREE] blows his whistle for a foul. [TEAM] win a free kick and will be able to apply some pressure on the opposition goal."
+        },
+        {
+            "gameTime": "1 - 09:20",
+            "label": "",
+            "position": "560000",
+            "half": "1",
+            "confidence": "0.7484",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 14:37",
+            "label": "",
+            "position": "877000",
+            "half": "1",
+            "confidence": "0.7289",
+            "comment": "[PLAYER] ([TEAM]) sends a beautiful cross into the penalty area, but the opposition's defence manages to clear the ball to safety. The ball is out of play and the linesman points at the corner flag. Corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 19:57",
+            "label": "",
+            "position": "1197000",
+            "half": "1",
+            "confidence": "0.7303",
+            "comment": "[PLAYER] ([TEAM]) gets on the end of a pass on the edge of the box but his shot is blocked."
+        },
+        {
+            "gameTime": "1 - 22:12",
+            "label": "",
+            "position": "1332000",
+            "half": "1",
+            "confidence": "0.7352",
+            "comment": "[PLAYER] ([TEAM]) makes a rough challenge and [REFEREE] blows his whistle for a foul. [TEAM] win a free kick and will be able to apply some pressure on the opposition goal."
+        },
+        {
+            "gameTime": "1 - 29:28",
+            "label": "",
+            "position": "1768000",
+            "half": "1",
+            "confidence": "0.7379",
+            "comment": "[PLAYER] ([TEAM]) receives a pass and decides to smash the ball from long range. His poor effort sails well wide of the right post."
+        },
+        {
+            "gameTime": "1 - 30:11",
+            "label": "",
+            "position": "1811000",
+            "half": "1",
+            "confidence": "0.7364",
+            "comment": "[PLAYER] ([TEAM]) fails to find any of his teammates inside the box as his pass is blocked. The ball is out of play. [TEAM] win a corner kick."
+        },
+        {
+            "gameTime": "1 - 39:18",
+            "label": "y-card",
+            "position": "2358000",
+            "half": "1",
+            "confidence": "0.7391",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 02:55",
+            "label": "y-card",
+            "position": "175000",
+            "half": "2",
+            "confidence": "0.7626",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 03:42",
+            "label": "",
+            "position": "222000",
+            "half": "2",
+            "confidence": "0.7361",
+            "comment": "[PLAYER] ([TEAM]) attempts to find the head of one of his teammates with a promising cross into the box, but a defender outjumps the attackers and averts the threat. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "2 - 23:34",
+            "label": "substitution",
+            "position": "1414000",
+            "half": "2",
+            "confidence": "0.7925",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 25:34",
+            "label": "substitution",
+            "position": "1534000",
+            "half": "2",
+            "confidence": "0.8145",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] leaves the pitch and [PLAYER] ([TEAM]) comes on."
+        },
+        {
+            "gameTime": "2 - 32:43",
+            "label": "",
+            "position": "1963000",
+            "half": "2",
+            "confidence": "0.7208",
+            "comment": "[PLAYER] ([TEAM]) is unlucky with a low drive from the edge of the box. A decent save by [PLAYER] stops the ball from hitting the middle of the net."
+        },
+        {
+            "gameTime": "2 - 39:24",
+            "label": "substitution",
+            "position": "2364000",
+            "half": "2",
+            "confidence": "0.7572",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        }
+    ]
+}

@@ -1,0 +1,149 @@
+{
+    "UrlLocal": "italy_serie-a/2014-2015/2015-04-29 - 21-45 Juventus 3 - 2 Fiorentina",
+    "predictions": [
+        {
+            "gameTime": "1 - 03:56",
+            "label": "comments",
+            "position": "236000",
+            "half": "1",
+            "confidence": "0.5630369782447815",
+            "comment": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area . Unfortunately for him , the opponent 's defence deals with his cross comfortably and intercepts it . The referee points to the corner flag . It 's a corner to [TEAM] ."
+        },
+        {
+            "gameTime": "1 - 14:49",
+            "label": "comments",
+            "position": "889000",
+            "half": "1",
+            "confidence": "0.5763825178146362",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety . The ball goes out for a corner . [TEAM] can continue in their attacking effort ."
+        },
+        {
+            "gameTime": "1 - 15:20",
+            "label": "comments",
+            "position": "920000",
+            "half": "1",
+            "confidence": "0.5373547077178955",
+            "comment": "[PLAYER] ([TEAM]) is caught offside !"
+        },
+        {
+            "gameTime": "1 - 25:38",
+            "label": "comments",
+            "position": "1538000",
+            "half": "1",
+            "confidence": "0.5652045607566833",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it 's cleared ."
+        },
+        {
+            "gameTime": "1 - 27:33",
+            "label": "comments",
+            "position": "1653000",
+            "half": "1",
+            "confidence": "0.6420422196388245",
+            "comment": "[PLAYER] ([TEAM]) will deliver the ball into the penalty box from a corner kick ."
+        },
+        {
+            "gameTime": "1 - 31:02",
+            "label": "comments",
+            "position": "1862000",
+            "half": "1",
+            "confidence": "0.6392663717269897",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety . The ball goes out for a corner . [TEAM] can continue in their attacking effort ."
+        },
+        {
+            "gameTime": "1 - 35:21",
+            "label": "comments",
+            "position": "2121000",
+            "half": "1",
+            "confidence": "0.5390907526016235",
+            "comment": "[PLAYER] ([TEAM]) will deliver the corner kick ."
+        },
+        {
+            "gameTime": "1 - 37:23",
+            "label": "comments",
+            "position": "2243000",
+            "half": "1",
+            "confidence": "0.5628018975257874",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 41:31",
+            "label": "comments",
+            "position": "2491000",
+            "half": "1",
+            "confidence": "0.5761469006538391",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety . The referee points to the corner flag and [TEAM] will take a corner ."
+        },
+        {
+            "gameTime": "1 - 42:13",
+            "label": "comments",
+            "position": "2533000",
+            "half": "1",
+            "confidence": "0.5717395544052124",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 00:35",
+            "label": "comments",
+            "position": "35000",
+            "half": "2",
+            "confidence": "0.6202549338340759",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety . The referee points to the corner flag and [TEAM] will take a corner ."
+        },
+        {
+            "gameTime": "2 - 08:52",
+            "label": "comments",
+            "position": "532000",
+            "half": "2",
+            "confidence": "0.6102620959281921",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "2 - 10:31",
+            "label": "comments",
+            "position": "631000",
+            "half": "2",
+            "confidence": "0.5271183848381042",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 14:59",
+            "label": "comments",
+            "position": "899000",
+            "half": "2",
+            "confidence": "0.5262176990509033",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety . The referee points to the corner flag and [TEAM] will take a corner ."
+        },
+        {
+            "gameTime": "2 - 26:17",
+            "label": "comments",
+            "position": "1577000",
+            "half": "2",
+            "confidence": "0.5758885741233826",
+            "comment": "[COACH] has decided to make a change . [PLAYER] ([TEAM]) replaces [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 30:43",
+            "label": "comments",
+            "position": "1843000",
+            "half": "2",
+            "confidence": "0.6314710378646851",
+            "comment": "[COACH] has decided to make a change . [PLAYER] ([TEAM]) replaces [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 31:40",
+            "label": "comments",
+            "position": "1900000",
+            "half": "2",
+            "confidence": "0.6036115288734436",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) comes onto the pitch for [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 42:17",
+            "label": "comments",
+            "position": "2537000",
+            "half": "2",
+            "confidence": "0.5331816077232361",
+            "comment": "[PLAYER] ([TEAM]) is penalised for a foul . [REFEREE] had a clear view and blows his whistle ."
+        }
+    ]
+}

@@ -1,0 +1,149 @@
+{
+    "UrlLocal": "germany_bundesliga/2016-2017/2016-11-05 - 17-30 Hamburger SV 2 - 5 Dortmund",
+    "predictions": [
+        {
+            "gameTime": "1 - 10:51",
+            "label": "comments",
+            "position": "651000",
+            "half": "1",
+            "confidence": "0.5566465854644775",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 16:21",
+            "label": "comments",
+            "position": "981000",
+            "half": "1",
+            "confidence": "0.586895763874054",
+            "comment": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area , but the opposition 's defence is ready and knocks the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 16:43",
+            "label": "comments",
+            "position": "1003000",
+            "half": "1",
+            "confidence": "0.5285614728927612",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 26:26",
+            "label": "comments",
+            "position": "1586000",
+            "half": "1",
+            "confidence": "0.5311062335968018",
+            "comment": "[PLAYER] ([TEAM]) makes a yard for himself on the edge of the box after picking up a pass , but produces a poor effort that sails high over the bar ."
+        },
+        {
+            "gameTime": "1 - 29:23",
+            "label": "comments",
+            "position": "1763000",
+            "half": "1",
+            "confidence": "0.5319083333015442",
+            "comment": "[PLAYER] ([TEAM]) is caught offside , but it was a really close call ."
+        },
+        {
+            "gameTime": "1 - 30:38",
+            "label": "comments",
+            "position": "1838000",
+            "half": "1",
+            "confidence": "0.5753816962242126",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "1 - 31:26",
+            "label": "comments",
+            "position": "1886000",
+            "half": "1",
+            "confidence": "0.6009530425071716",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 32:02",
+            "label": "comments",
+            "position": "1922000",
+            "half": "1",
+            "confidence": "0.5425488948822021",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates . The ball is easily cleared out of danger ."
+        },
+        {
+            "gameTime": "1 - 40:38",
+            "label": "comments",
+            "position": "2438000",
+            "half": "1",
+            "confidence": "0.5654966831207275",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "2 - 00:03",
+            "label": "comments",
+            "position": "3000",
+            "half": "2",
+            "confidence": "0.5002590417861938",
+            "comment": "The second half gets underway ."
+        },
+        {
+            "gameTime": "2 - 06:48",
+            "label": "comments",
+            "position": "408000",
+            "half": "2",
+            "confidence": "0.5952479839324951",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 12:03",
+            "label": "comments",
+            "position": "723000",
+            "half": "2",
+            "confidence": "0.5770477652549744",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 19:39",
+            "label": "comments",
+            "position": "1179000",
+            "half": "2",
+            "confidence": "0.5314407348632812",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 23:59",
+            "label": "comments",
+            "position": "1439000",
+            "half": "2",
+            "confidence": "0.5009209513664246",
+            "comment": "[PLAYER] ([TEAM]) is moving okay again after that injury scare ."
+        },
+        {
+            "gameTime": "2 - 38:05",
+            "label": "comments",
+            "position": "2285000",
+            "half": "2",
+            "confidence": "0.5651469230651855",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "2 - 39:01",
+            "label": "comments",
+            "position": "2341000",
+            "half": "2",
+            "confidence": "0.5815496444702148",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 42:35",
+            "label": "comments",
+            "position": "2555000",
+            "half": "2",
+            "confidence": "0.5236700177192688",
+            "comment": "[PLAYER] ([TEAM]) stands over the free kick and opts to take it himself , sending it towards the right post only for [PLAYER] to dive and make a save ."
+        },
+        {
+            "gameTime": "2 - 44:22",
+            "label": "comments",
+            "position": "2662000",
+            "half": "2",
+            "confidence": "0.6422724723815918",
+            "comment": "[PLAYER] ([TEAM]) receives a pass and decides to smash the ball from long range . His poor effort sails well wide of the left post ."
+        }
+    ]
+}

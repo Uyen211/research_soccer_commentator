@@ -1,0 +1,101 @@
+{
+    "UrlLocal": "italy_serie-a/2015-2016/2015-09-27 - 21-45 Inter 1 - 4 Fiorentina",
+    "predictions": [
+        {
+            "gameTime": "1 - 15:55",
+            "label": "",
+            "position": "955000",
+            "half": "1",
+            "confidence": "0.7331",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 17:51",
+            "label": "",
+            "position": "1071000",
+            "half": "1",
+            "confidence": "0.7049",
+            "comment": "[PLAYER] ([TEAM]) is caught offside!"
+        },
+        {
+            "gameTime": "1 - 20:23",
+            "label": "",
+            "position": "1223000",
+            "half": "1",
+            "confidence": "0.7559",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared."
+        },
+        {
+            "gameTime": "1 - 35:31",
+            "label": "",
+            "position": "2131000",
+            "half": "1",
+            "confidence": "0.7264",
+            "comment": "[PLAYER] ([TEAM]) swings in the corner kick, but one of the defenders leaps highest to head the ball away."
+        },
+        {
+            "gameTime": "1 - 39:59",
+            "label": "y-card",
+            "position": "2399000",
+            "half": "1",
+            "confidence": "0.7157",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "1 - 42:46",
+            "label": "y-card",
+            "position": "2566000",
+            "half": "1",
+            "confidence": "0.7666",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 23:39",
+            "label": "y-card",
+            "position": "1419000",
+            "half": "2",
+            "confidence": "0.7050",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 23:56",
+            "label": "substitution",
+            "position": "1436000",
+            "half": "2",
+            "confidence": "0.8264",
+            "comment": "[PLAYER] is substituted due to injury. [COACH] gives a chance to [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 35:33",
+            "label": "y-card",
+            "position": "2133000",
+            "half": "2",
+            "confidence": "0.7498",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 36:10",
+            "label": "substitution",
+            "position": "2170000",
+            "half": "2",
+            "confidence": "0.8541",
+            "comment": "Substitution. [PLAYER] walks off the pitch and [PLAYER] ([TEAM]) comes on as a substitute."
+        },
+        {
+            "gameTime": "2 - 38:37",
+            "label": "",
+            "position": "2317000",
+            "half": "2",
+            "confidence": "0.7686",
+            "comment": "[PLAYER] ([TEAM]) is first to the rebound but his shot is blocked. Wow, what an escape there for the opposition. The ball goes behind for a corner. [TEAM] will have an opportunity to threaten the opposition's goal."
+        },
+        {
+            "gameTime": "2 - 42:33",
+            "label": "",
+            "position": "2553000",
+            "half": "2",
+            "confidence": "0.7532",
+            "comment": "[PLAYER] ([TEAM]) attempts to send over a cross in order to find one of his teammates, but an opposition defender averts the danger by intercepting the effort. The ball is out of play. [TEAM] win a corner kick."
+        }
+    ]
+}

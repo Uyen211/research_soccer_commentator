@@ -1,0 +1,77 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2017-01-29 - 17-00 Sampdoria 3 - 2 AS Roma",
+    "predictions": [
+        {
+            "gameTime": "1 - 13:07",
+            "label": "comments",
+            "position": "787000",
+            "half": "1",
+            "confidence": "0.5103022456169128",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety . The referee points to the corner flag and [TEAM] will take a corner ."
+        },
+        {
+            "gameTime": "1 - 28:56",
+            "label": "comments",
+            "position": "1736000",
+            "half": "1",
+            "confidence": "0.5138609409332275",
+            "comment": "[PLAYER] ([TEAM]) is awarded a yellow card for his tackle . He does n't seem to agree with the decision , but [REFEREE] ignores the protests ."
+        },
+        {
+            "gameTime": "1 - 38:15",
+            "label": "comments",
+            "position": "2295000",
+            "half": "1",
+            "confidence": "0.5595411062240601",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick and sends the ball into the penalty area , but the opposition 's defence is ready ."
+        },
+        {
+            "gameTime": "2 - 13:10",
+            "label": "comments",
+            "position": "790000",
+            "half": "2",
+            "confidence": "0.5096968412399292",
+            "comment": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area , but the opposition 's defence is ready and knocks the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 19:37",
+            "label": "comments",
+            "position": "1177000",
+            "half": "2",
+            "confidence": "0.5084579586982727",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 26:17",
+            "label": "comments",
+            "position": "1577000",
+            "half": "2",
+            "confidence": "0.5136431455612183",
+            "comment": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area , but the opposition 's defence is ready and knocks the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 32:24",
+            "label": "comments",
+            "position": "1944000",
+            "half": "2",
+            "confidence": "0.5323214530944824",
+            "comment": "[PLAYER] ([TEAM]) takes the corner kick and sends the ball among a huddle of players inside the penalty area , but one of the defenders clears it to safety ."
+        },
+        {
+            "gameTime": "2 - 42:34",
+            "label": "comments",
+            "position": "2554000",
+            "half": "2",
+            "confidence": "0.5000360608100891",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety . The referee points to the corner flag and [TEAM] will take a corner ."
+        },
+        {
+            "gameTime": "2 - 44:20",
+            "label": "comments",
+            "position": "2660000",
+            "half": "2",
+            "confidence": "0.514472484588623",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        }
+    ]
+}

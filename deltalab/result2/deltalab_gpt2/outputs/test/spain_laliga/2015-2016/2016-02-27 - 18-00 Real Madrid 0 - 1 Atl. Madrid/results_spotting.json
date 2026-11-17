@@ -1,0 +1,152 @@
+{
+    "UrlLocal": "spain_laliga/2015-2016/2016-02-27 - 18-00 Real Madrid 0 - 1 Atl. Madrid",
+    "predictions": [
+        {
+            "gameTime": "1 - 00:47",
+            "label": "",
+            "position": "47000",
+            "half": "1",
+            "confidence": "0.7042"
+        },
+        {
+            "gameTime": "1 - 09:02",
+            "label": "",
+            "position": "542000",
+            "half": "1",
+            "confidence": "0.7872"
+        },
+        {
+            "gameTime": "1 - 10:19",
+            "label": "",
+            "position": "619000",
+            "half": "1",
+            "confidence": "0.7789"
+        },
+        {
+            "gameTime": "1 - 27:17",
+            "label": "",
+            "position": "1637000",
+            "half": "1",
+            "confidence": "0.7212"
+        },
+        {
+            "gameTime": "1 - 30:10",
+            "label": "y-card",
+            "position": "1810000",
+            "half": "1",
+            "confidence": "0.7055"
+        },
+        {
+            "gameTime": "1 - 31:27",
+            "label": "",
+            "position": "1887000",
+            "half": "1",
+            "confidence": "0.7038"
+        },
+        {
+            "gameTime": "1 - 36:40",
+            "label": "y-card",
+            "position": "2200000",
+            "half": "1",
+            "confidence": "0.7291"
+        },
+        {
+            "gameTime": "1 - 38:22",
+            "label": "",
+            "position": "2302000",
+            "half": "1",
+            "confidence": "0.7534"
+        },
+        {
+            "gameTime": "1 - 40:07",
+            "label": "",
+            "position": "2407000",
+            "half": "1",
+            "confidence": "0.7971"
+        },
+        {
+            "gameTime": "1 - 41:33",
+            "label": "",
+            "position": "2493000",
+            "half": "1",
+            "confidence": "0.7712"
+        },
+        {
+            "gameTime": "1 - 44:08",
+            "label": "",
+            "position": "2648000",
+            "half": "1",
+            "confidence": "0.7806"
+        },
+        {
+            "gameTime": "2 - 02:34",
+            "label": "",
+            "position": "154000",
+            "half": "2",
+            "confidence": "0.7349"
+        },
+        {
+            "gameTime": "2 - 10:50",
+            "label": "",
+            "position": "650000",
+            "half": "2",
+            "confidence": "0.7513"
+        },
+        {
+            "gameTime": "2 - 16:44",
+            "label": "y-card",
+            "position": "1004000",
+            "half": "2",
+            "confidence": "0.7370"
+        },
+        {
+            "gameTime": "2 - 26:42",
+            "label": "y-card",
+            "position": "1602000",
+            "half": "2",
+            "confidence": "0.7547"
+        },
+        {
+            "gameTime": "2 - 31:39",
+            "label": "substitution",
+            "position": "1899000",
+            "half": "2",
+            "confidence": "0.8247"
+        },
+        {
+            "gameTime": "2 - 35:44",
+            "label": "substitution",
+            "position": "2144000",
+            "half": "2",
+            "confidence": "0.8149"
+        },
+        {
+            "gameTime": "2 - 38:50",
+            "label": "",
+            "position": "2330000",
+            "half": "2",
+            "confidence": "0.7157"
+        },
+        {
+            "gameTime": "2 - 42:33",
+            "label": "",
+            "position": "2553000",
+            "half": "2",
+            "confidence": "0.7492"
+        },
+        {
+            "gameTime": "2 - 45:28",
+            "label": "y-card",
+            "position": "2728000",
+            "half": "2",
+            "confidence": "0.7141"
+        },
+        {
+            "gameTime": "2 - 46:27",
+            "label": "y-card",
+            "position": "2787000",
+            "half": "2",
+            "confidence": "0.7453"
+        }
+    ]
+}

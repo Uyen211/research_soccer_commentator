@@ -1,0 +1,141 @@
+{
+    "UrlLocal": "spain_laliga/2015-2016/2015-11-08 - 18-00 Barcelona 3 - 0 Villarreal",
+    "predictions": [
+        {
+            "gameTime": "1 - 06:37",
+            "label": "comments",
+            "position": "397000",
+            "half": "1",
+            "confidence": "0.5034962296485901",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "1 - 08:02",
+            "label": "comments",
+            "position": "482000",
+            "half": "1",
+            "confidence": "0.5955407023429871",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "1 - 15:01",
+            "label": "comments",
+            "position": "901000",
+            "half": "1",
+            "confidence": "0.5445309281349182",
+            "comment": "[PLAYER] ([TEAM]) is caught offside !"
+        },
+        {
+            "gameTime": "1 - 15:46",
+            "label": "comments",
+            "position": "946000",
+            "half": "1",
+            "confidence": "0.5466899871826172",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 18:12",
+            "label": "comments",
+            "position": "1092000",
+            "half": "1",
+            "confidence": "0.5834682583808899",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the bottom right corner . [PLAYER] guesses his intention and denies him with a fine save . The referee and one of his assistants signal for a corner kick to [TEAM] ."
+        },
+        {
+            "gameTime": "1 - 18:39",
+            "label": "comments",
+            "position": "1119000",
+            "half": "1",
+            "confidence": "0.5229009389877319",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 20:14",
+            "label": "comments",
+            "position": "1214000",
+            "half": "1",
+            "confidence": "0.5586987733840942",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 21:27",
+            "label": "comments",
+            "position": "1287000",
+            "half": "1",
+            "confidence": "0.6850320100784302",
+            "comment": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area , but the opposition 's defence is ready and knocks the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 24:01",
+            "label": "comments",
+            "position": "1441000",
+            "half": "1",
+            "confidence": "0.5846085548400879",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 24:53",
+            "label": "comments",
+            "position": "1493000",
+            "half": "1",
+            "confidence": "0.58436518907547",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "1 - 25:42",
+            "label": "comments",
+            "position": "1542000",
+            "half": "1",
+            "confidence": "0.5080055594444275",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 02:49",
+            "label": "comments",
+            "position": "169000",
+            "half": "2",
+            "confidence": "0.5832005143165588",
+            "comment": "[PLAYER] ([TEAM]) receives a sweet pass inside the box , but his effort on goal is blocked by the defender . [TEAM] have been awarded a corner kick . The referee and one of his assistants both point at the corner flag ."
+        },
+        {
+            "gameTime": "2 - 03:30",
+            "label": "comments",
+            "position": "210000",
+            "half": "2",
+            "confidence": "0.5581780076026917",
+            "comment": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area , but the opposition 's defence is ready and knocks the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 08:22",
+            "label": "comments",
+            "position": "502000",
+            "half": "2",
+            "confidence": "0.5122488737106323",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick and sends the ball into the penalty area , but the opposition 's defence is ready ."
+        },
+        {
+            "gameTime": "2 - 12:15",
+            "label": "comments",
+            "position": "735000",
+            "half": "2",
+            "confidence": "0.6547427177429199",
+            "comment": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area , but the opposition 's defence is ready and knocks the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 20:17",
+            "label": "comments",
+            "position": "1217000",
+            "half": "2",
+            "confidence": "0.5315950512886047",
+            "comment": "[COACH] has decided to make a change . [PLAYER] ([TEAM]) replaces [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 30:49",
+            "label": "comments",
+            "position": "1849000",
+            "half": "2",
+            "confidence": "0.5879577398300171",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety . The referee points to the corner flag and [TEAM] will take a corner ."
+        }
+    ]
+}

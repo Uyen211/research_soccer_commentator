@@ -1,0 +1,93 @@
+{
+    "UrlLocal": "germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund",
+    "predictions": [
+        {
+            "gameTime": "1 - 00:06",
+            "label": "comments",
+            "position": "6000",
+            "half": "1",
+            "confidence": "0.5478376746177673",
+            "comment": "The game restarts for the second half ."
+        },
+        {
+            "gameTime": "1 - 18:49",
+            "label": "comments",
+            "position": "1129000",
+            "half": "1",
+            "confidence": "0.5060065388679504",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the bottom right corner . [PLAYER] guesses his intention and denies him with a fine save . The referee and one of his assistants signal for a corner kick to [TEAM] ."
+        },
+        {
+            "gameTime": "1 - 26:25",
+            "label": "comments",
+            "position": "1585000",
+            "half": "1",
+            "confidence": "0.6676861047744751",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 30:30",
+            "label": "comments",
+            "position": "1830000",
+            "half": "1",
+            "confidence": "0.5615557432174683",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 35:33",
+            "label": "comments",
+            "position": "2133000",
+            "half": "1",
+            "confidence": "0.5901775360107422",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 40:42",
+            "label": "comments",
+            "position": "2442000",
+            "half": "1",
+            "confidence": "0.5006969571113586",
+            "comment": "[PLAYER] ([TEAM]) is awarded a yellow card for his tackle . He does n't seem to agree with the decision , but [REFEREE] ignores the protests ."
+        },
+        {
+            "gameTime": "2 - 12:51",
+            "label": "comments",
+            "position": "771000",
+            "half": "2",
+            "confidence": "0.6019603610038757",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 15:22",
+            "label": "comments",
+            "position": "922000",
+            "half": "2",
+            "confidence": "0.5962322354316711",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 25:01",
+            "label": "comments",
+            "position": "1501000",
+            "half": "2",
+            "confidence": "0.5419014692306519",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 31:02",
+            "label": "comments",
+            "position": "1862000",
+            "half": "2",
+            "confidence": "0.5934493541717529",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 37:10",
+            "label": "comments",
+            "position": "2230000",
+            "half": "2",
+            "confidence": "0.6592118740081787",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        }
+    ]
+}

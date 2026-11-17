@@ -1,0 +1,77 @@
+{
+    "UrlLocal": "spain_laliga/2016-2017/2017-04-08 - 21-45 Malaga 2 - 0 Barcelona",
+    "predictions": [
+        {
+            "gameTime": "1 - 12:45",
+            "label": "comments",
+            "position": "765000",
+            "half": "1",
+            "confidence": "0.5506352782249451",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "1 - 27:00",
+            "label": "comments",
+            "position": "1620000",
+            "half": "1",
+            "confidence": "0.5221812725067139",
+            "comment": "[PLAYER] ([TEAM]) takes the resulting free kick from outside the box . He sends a nice cross into the box , but his intention is well anticipated by the goalkeeper who comes out to collect the ball ."
+        },
+        {
+            "gameTime": "1 - 36:49",
+            "label": "comments",
+            "position": "2209000",
+            "half": "1",
+            "confidence": "0.5262617468833923",
+            "comment": "[PLAYER] ([TEAM]) is awarded a yellow card for his tackle . He does n't seem to agree with the decision , but [REFEREE] ignores the protests ."
+        },
+        {
+            "gameTime": "1 - 38:18",
+            "label": "comments",
+            "position": "2298000",
+            "half": "1",
+            "confidence": "0.5151674747467041",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 39:58",
+            "label": "comments",
+            "position": "2398000",
+            "half": "1",
+            "confidence": "0.5032471418380737",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "2 - 03:00",
+            "label": "comments",
+            "position": "180000",
+            "half": "2",
+            "confidence": "0.5010486245155334",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "2 - 18:41",
+            "label": "comments",
+            "position": "1121000",
+            "half": "2",
+            "confidence": "0.5063002705574036",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "2 - 30:34",
+            "label": "comments",
+            "position": "1834000",
+            "half": "2",
+            "confidence": "0.5800551176071167",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save . The referee and one of his assistants signal for a corner kick to [TEAM] ."
+        },
+        {
+            "gameTime": "2 - 37:21",
+            "label": "comments",
+            "position": "2241000",
+            "half": "2",
+            "confidence": "0.5202791094779968",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        }
+    ]
+}

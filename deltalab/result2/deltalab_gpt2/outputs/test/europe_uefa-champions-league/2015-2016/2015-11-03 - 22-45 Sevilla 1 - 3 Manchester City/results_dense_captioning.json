@@ -1,0 +1,149 @@
+{
+    "UrlLocal": "europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Sevilla 1 - 3 Manchester City",
+    "predictions": [
+        {
+            "gameTime": "1 - 03:11",
+            "label": "",
+            "position": "191000",
+            "half": "1",
+            "confidence": "0.7077",
+            "comment": "[PLAYER] ([TEAM]) is caught offside!"
+        },
+        {
+            "gameTime": "1 - 12:26",
+            "label": "",
+            "position": "746000",
+            "half": "1",
+            "confidence": "0.7266",
+            "comment": "[PLAYER] ([TEAM]) gets on the end of a pass on the edge of the box but his shot is blocked."
+        },
+        {
+            "gameTime": "1 - 27:38",
+            "label": "",
+            "position": "1658000",
+            "half": "1",
+            "confidence": "0.7948",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 32:03",
+            "label": "",
+            "position": "1923000",
+            "half": "1",
+            "confidence": "0.7511",
+            "comment": "[PLAYER] ([TEAM]) attempts to find the head of one of his teammates with a promising cross into the box, but a defender outjumps the attackers and averts the threat. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "1 - 33:45",
+            "label": "",
+            "position": "2025000",
+            "half": "1",
+            "confidence": "0.7192",
+            "comment": "[PLAYER] ([TEAM]) is caught offside!"
+        },
+        {
+            "gameTime": "1 - 34:24",
+            "label": "",
+            "position": "2064000",
+            "half": "1",
+            "confidence": "0.7635",
+            "comment": "[PLAYER] ([TEAM]) attempts to send over a cross in order to find one of his teammates, but an opposition defender averts the danger by intercepting the effort. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 39:46",
+            "label": "",
+            "position": "2386000",
+            "half": "1",
+            "confidence": "0.7322",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 42:54",
+            "label": "y-card",
+            "position": "2574000",
+            "half": "1",
+            "confidence": "0.7386",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 06:03",
+            "label": "",
+            "position": "363000",
+            "half": "2",
+            "confidence": "0.8067",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 09:55",
+            "label": "",
+            "position": "595000",
+            "half": "2",
+            "confidence": "0.7699",
+            "comment": "[PLAYER] ([TEAM]) is caught offside!"
+        },
+        {
+            "gameTime": "2 - 10:22",
+            "label": "substitution",
+            "position": "622000",
+            "half": "2",
+            "confidence": "0.7479",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 15:11",
+            "label": "",
+            "position": "911000",
+            "half": "2",
+            "confidence": "0.7467",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 15:42",
+            "label": "",
+            "position": "942000",
+            "half": "2",
+            "confidence": "0.7508",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 19:14",
+            "label": "substitution",
+            "position": "1154000",
+            "half": "2",
+            "confidence": "0.8292",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 24:54",
+            "label": "",
+            "position": "1494000",
+            "half": "2",
+            "confidence": "0.7613",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 25:45",
+            "label": "",
+            "position": "1545000",
+            "half": "2",
+            "confidence": "0.7147",
+            "comment": "[PLAYER] ([TEAM]) gets on the end of a pass on the edge of the box but his shot is blocked."
+        },
+        {
+            "gameTime": "2 - 27:50",
+            "label": "substitution",
+            "position": "1670000",
+            "half": "2",
+            "confidence": "0.8308",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 40:30",
+            "label": "substitution",
+            "position": "2430000",
+            "half": "2",
+            "confidence": "0.8807",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        }
+    ]
+}

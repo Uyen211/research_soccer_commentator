@@ -1,0 +1,32 @@
+{
+    "metadata": {
+        "model_name": "deltalab_gpt2",
+        "architecture": "DeLTA Lab (Q-Former Video Pooling + End-to-End GPT-2)",
+        "features": "baidu_soccer_embeddings.npy",
+        "feature_dim": 8576,
+        "nms_threshold": 0.7,
+        "timestamp": "2026-11-13 13:49:20"
+    },
+    "task1_action_spotting": {
+        "Spotting_mAP_at_5": 0.09090909090909091,
+        "Spotting_mAP_at_30": 0.15911352329262776,
+        "Spotting_mAP_at_60": 0.16951469583048528,
+        "nms_threshold": 0.7,
+        "nms_window_seconds": 30
+    },
+    "task2_captioning_ground_truth": {
+        "Captioning_B_at_4_GT": 0.06085680735042302,
+        "Captioning_M_GT": 0.2333145605204592,
+        "Captioning_R_GT": 0.23582233815581632,
+        "Captioning_C_GT": 0.29704978332450505,
+        "Bleu_1": 0.2330513032800582,
+        "num_test_samples": 7560
+    },
+    "task3_single_anchored_dvc_pipeline": {
+        "SDVC_B_at_4_at_30": 0.25062509828848356,
+        "SDVC_M_at_30": 0.2566382941237916,
+        "SDVC_R_at_30": 0.38024078616091117,
+        "SDVC_C_at_30": 0.3774864119854431,
+        "SODA_c": null
+    }
+}

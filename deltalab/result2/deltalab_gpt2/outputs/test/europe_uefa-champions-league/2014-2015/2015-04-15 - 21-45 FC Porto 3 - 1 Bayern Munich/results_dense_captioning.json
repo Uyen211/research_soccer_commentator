@@ -1,0 +1,149 @@
+{
+    "UrlLocal": "europe_uefa-champions-league/2014-2015/2015-04-15 - 21-45 FC Porto 3 - 1 Bayern Munich",
+    "predictions": [
+        {
+            "gameTime": "1 - 26:24",
+            "label": "",
+            "position": "1584000",
+            "half": "1",
+            "confidence": "0.7821",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 27:03",
+            "label": "",
+            "position": "1623000",
+            "half": "1",
+            "confidence": "0.7169",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared. The referee points to the corner flag and [TEAM] will take a corner."
+        },
+        {
+            "gameTime": "1 - 30:26",
+            "label": "y-card",
+            "position": "1826000",
+            "half": "1",
+            "confidence": "0.7433",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "1 - 36:39",
+            "label": "y-card",
+            "position": "2199000",
+            "half": "1",
+            "confidence": "0.7198",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "1 - 37:52",
+            "label": "y-card",
+            "position": "2272000",
+            "half": "1",
+            "confidence": "0.7509",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 06:17",
+            "label": "",
+            "position": "377000",
+            "half": "2",
+            "confidence": "0.7737",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "2 - 07:37",
+            "label": "",
+            "position": "457000",
+            "half": "2",
+            "confidence": "0.7218",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 11:07",
+            "label": "substitution",
+            "position": "667000",
+            "half": "2",
+            "confidence": "0.8028",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 11:54",
+            "label": "",
+            "position": "714000",
+            "half": "2",
+            "confidence": "0.7246",
+            "comment": "[PLAYER] ([TEAM]) is unlucky with a low drive from the edge of the box. A decent save by [PLAYER] stops the ball from hitting the middle of the net. [TEAM] will take a corner kick."
+        },
+        {
+            "gameTime": "2 - 13:53",
+            "label": "",
+            "position": "833000",
+            "half": "2",
+            "confidence": "0.7084",
+            "comment": "[PLAYER] ([TEAM]) is caught offside!"
+        },
+        {
+            "gameTime": "2 - 21:19",
+            "label": "",
+            "position": "1279000",
+            "half": "2",
+            "confidence": "0.7711",
+            "comment": "[PLAYER] ([TEAM]) gets on the end of a pass on the edge of the box but his shot is blocked."
+        },
+        {
+            "gameTime": "2 - 25:42",
+            "label": "y-card",
+            "position": "1542000",
+            "half": "2",
+            "confidence": "0.7450",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 28:22",
+            "label": "substitution",
+            "position": "1702000",
+            "half": "2",
+            "confidence": "0.8009",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 29:34",
+            "label": "substitution",
+            "position": "1774000",
+            "half": "2",
+            "confidence": "0.8040",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 32:40",
+            "label": "",
+            "position": "1960000",
+            "half": "2",
+            "confidence": "0.7656",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 33:51",
+            "label": "substitution",
+            "position": "2031000",
+            "half": "2",
+            "confidence": "0.7852",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 34:22",
+            "label": "substitution",
+            "position": "2062000",
+            "half": "2",
+            "confidence": "0.7341",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 41:32",
+            "label": "",
+            "position": "2492000",
+            "half": "2",
+            "confidence": "0.7507",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        }
+    ]
+}

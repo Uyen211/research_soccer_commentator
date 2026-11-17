@@ -1,0 +1,96 @@
+{
+    "UrlLocal": "germany_bundesliga/2015-2016/2015-10-24 - 16-30 Bayern Munich 4 - 0 FC Koln",
+    "predictions": [
+        {
+            "gameTime": "1 - 06:55",
+            "label": "",
+            "position": "415000",
+            "half": "1",
+            "confidence": "0.7398"
+        },
+        {
+            "gameTime": "1 - 13:40",
+            "label": "",
+            "position": "820000",
+            "half": "1",
+            "confidence": "0.7935"
+        },
+        {
+            "gameTime": "1 - 15:59",
+            "label": "",
+            "position": "959000",
+            "half": "1",
+            "confidence": "0.7967"
+        },
+        {
+            "gameTime": "1 - 30:54",
+            "label": "",
+            "position": "1854000",
+            "half": "1",
+            "confidence": "0.7450"
+        },
+        {
+            "gameTime": "1 - 31:44",
+            "label": "",
+            "position": "1904000",
+            "half": "1",
+            "confidence": "0.7064"
+        },
+        {
+            "gameTime": "1 - 36:52",
+            "label": "",
+            "position": "2212000",
+            "half": "1",
+            "confidence": "0.7584"
+        },
+        {
+            "gameTime": "2 - 03:21",
+            "label": "",
+            "position": "201000",
+            "half": "2",
+            "confidence": "0.7581"
+        },
+        {
+            "gameTime": "2 - 12:26",
+            "label": "substitution",
+            "position": "746000",
+            "half": "2",
+            "confidence": "0.8715"
+        },
+        {
+            "gameTime": "2 - 13:54",
+            "label": "",
+            "position": "834000",
+            "half": "2",
+            "confidence": "0.7362"
+        },
+        {
+            "gameTime": "2 - 15:52",
+            "label": "y-card",
+            "position": "952000",
+            "half": "2",
+            "confidence": "0.7676"
+        },
+        {
+            "gameTime": "2 - 16:23",
+            "label": "substitution",
+            "position": "983000",
+            "half": "2",
+            "confidence": "0.8257"
+        },
+        {
+            "gameTime": "2 - 19:47",
+            "label": "substitution",
+            "position": "1187000",
+            "half": "2",
+            "confidence": "0.8391"
+        },
+        {
+            "gameTime": "2 - 25:29",
+            "label": "substitution",
+            "position": "1529000",
+            "half": "2",
+            "confidence": "0.7708"
+        }
+    ]
+}

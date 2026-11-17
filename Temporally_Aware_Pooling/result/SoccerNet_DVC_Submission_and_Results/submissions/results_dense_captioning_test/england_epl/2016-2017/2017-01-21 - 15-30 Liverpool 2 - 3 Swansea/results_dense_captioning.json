@@ -1,0 +1,125 @@
+{
+    "UrlLocal": "england_epl/2016-2017/2017-01-21 - 15-30 Liverpool 2 - 3 Swansea",
+    "predictions": [
+        {
+            "gameTime": "1 - 00:01",
+            "label": "comments",
+            "position": "1000",
+            "half": "1",
+            "confidence": "0.5340169668197632",
+            "comment": "The second half gets underway ."
+        },
+        {
+            "gameTime": "1 - 13:02",
+            "label": "comments",
+            "position": "782000",
+            "half": "1",
+            "confidence": "0.5028654336929321",
+            "comment": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area , but the opposition 's defence is ready and knocks the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 15:05",
+            "label": "comments",
+            "position": "905000",
+            "half": "1",
+            "confidence": "0.5554988384246826",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "1 - 32:13",
+            "label": "comments",
+            "position": "1933000",
+            "half": "1",
+            "confidence": "0.5117153525352478",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "1 - 38:47",
+            "label": "comments",
+            "position": "2327000",
+            "half": "1",
+            "confidence": "0.5135671496391296",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "1 - 40:40",
+            "label": "comments",
+            "position": "2440000",
+            "half": "1",
+            "confidence": "0.540009081363678",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "2 - 02:05",
+            "label": "comments",
+            "position": "125000",
+            "half": "2",
+            "confidence": "0.5952982902526855",
+            "comment": "[PLAYER] ([TEAM]) will deliver the corner kick ."
+        },
+        {
+            "gameTime": "2 - 12:57",
+            "label": "comments",
+            "position": "777000",
+            "half": "2",
+            "confidence": "0.5305101871490479",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "2 - 20:18",
+            "label": "comments",
+            "position": "1218000",
+            "half": "2",
+            "confidence": "0.6755944490432739",
+            "comment": "[PLAYER] ([TEAM]) will deliver the ball into the penalty box from a corner kick ."
+        },
+        {
+            "gameTime": "2 - 22:56",
+            "label": "comments",
+            "position": "1376000",
+            "half": "2",
+            "confidence": "0.611161470413208",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 30:49",
+            "label": "comments",
+            "position": "1849000",
+            "half": "2",
+            "confidence": "0.549846351146698",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety . The ball goes out for a corner . [TEAM] can continue in their attacking effort ."
+        },
+        {
+            "gameTime": "2 - 31:16",
+            "label": "comments",
+            "position": "1876000",
+            "half": "2",
+            "confidence": "0.5137926340103149",
+            "comment": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area , but the opposition 's defence is ready and knocks the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 35:45",
+            "label": "comments",
+            "position": "2145000",
+            "half": "2",
+            "confidence": "0.534217357635498",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "2 - 40:52",
+            "label": "comments",
+            "position": "2452000",
+            "half": "2",
+            "confidence": "0.5504974722862244",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "2 - 44:14",
+            "label": "comments",
+            "position": "2654000",
+            "half": "2",
+            "confidence": "0.5695132613182068",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent . [REFEREE] had an easy - decision to make ."
+        }
+    ]
+}

@@ -1,0 +1,138 @@
+{
+    "UrlLocal": "europe_uefa-champions-league/2016-2017/2016-11-01 - 20-45 Besiktas 1 - 1 Napoli",
+    "predictions": [
+        {
+            "gameTime": "1 - 13:09",
+            "label": "",
+            "position": "789000",
+            "half": "1",
+            "confidence": "0.7129"
+        },
+        {
+            "gameTime": "1 - 15:49",
+            "label": "",
+            "position": "949000",
+            "half": "1",
+            "confidence": "0.7602"
+        },
+        {
+            "gameTime": "1 - 17:00",
+            "label": "",
+            "position": "1020000",
+            "half": "1",
+            "confidence": "0.7280"
+        },
+        {
+            "gameTime": "1 - 19:14",
+            "label": "",
+            "position": "1154000",
+            "half": "1",
+            "confidence": "0.7307"
+        },
+        {
+            "gameTime": "1 - 23:02",
+            "label": "substitution",
+            "position": "1382000",
+            "half": "1",
+            "confidence": "0.8609"
+        },
+        {
+            "gameTime": "1 - 25:01",
+            "label": "",
+            "position": "1501000",
+            "half": "1",
+            "confidence": "0.7215"
+        },
+        {
+            "gameTime": "1 - 40:45",
+            "label": "",
+            "position": "2445000",
+            "half": "1",
+            "confidence": "0.7158"
+        },
+        {
+            "gameTime": "2 - 02:02",
+            "label": "y-card",
+            "position": "122000",
+            "half": "2",
+            "confidence": "0.7369"
+        },
+        {
+            "gameTime": "2 - 02:37",
+            "label": "",
+            "position": "157000",
+            "half": "2",
+            "confidence": "0.7162"
+        },
+        {
+            "gameTime": "2 - 10:22",
+            "label": "",
+            "position": "622000",
+            "half": "2",
+            "confidence": "0.7406"
+        },
+        {
+            "gameTime": "2 - 16:57",
+            "label": "",
+            "position": "1017000",
+            "half": "2",
+            "confidence": "0.7583"
+        },
+        {
+            "gameTime": "2 - 17:45",
+            "label": "substitution",
+            "position": "1065000",
+            "half": "2",
+            "confidence": "0.8632"
+        },
+        {
+            "gameTime": "2 - 20:02",
+            "label": "substitution",
+            "position": "1202000",
+            "half": "2",
+            "confidence": "0.8667"
+        },
+        {
+            "gameTime": "2 - 23:07",
+            "label": "",
+            "position": "1387000",
+            "half": "2",
+            "confidence": "0.7025"
+        },
+        {
+            "gameTime": "2 - 26:54",
+            "label": "",
+            "position": "1614000",
+            "half": "2",
+            "confidence": "0.7477"
+        },
+        {
+            "gameTime": "2 - 29:51",
+            "label": "",
+            "position": "1791000",
+            "half": "2",
+            "confidence": "0.7577"
+        },
+        {
+            "gameTime": "2 - 30:39",
+            "label": "",
+            "position": "1839000",
+            "half": "2",
+            "confidence": "0.7069"
+        },
+        {
+            "gameTime": "2 - 35:22",
+            "label": "substitution",
+            "position": "2122000",
+            "half": "2",
+            "confidence": "0.8473"
+        },
+        {
+            "gameTime": "2 - 37:26",
+            "label": "y-card",
+            "position": "2246000",
+            "half": "2",
+            "confidence": "0.7001"
+        }
+    ]
+}

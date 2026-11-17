@@ -1,0 +1,101 @@
+{
+    "UrlLocal": "spain_laliga/2015-2016/2015-12-05 - 18-00 Real Madrid 4 - 1 Getafe",
+    "predictions": [
+        {
+            "gameTime": "1 - 05:30",
+            "label": "comments",
+            "position": "330000",
+            "half": "1",
+            "confidence": "0.5330718755722046",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 07:59",
+            "label": "comments",
+            "position": "479000",
+            "half": "1",
+            "confidence": "0.5619648694992065",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick but it is cleared by the first defender . The ball goes out of play . [TEAM] are awarded a corner kick ."
+        },
+        {
+            "gameTime": "1 - 10:36",
+            "label": "comments",
+            "position": "636000",
+            "half": "1",
+            "confidence": "0.6390447020530701",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 16:02",
+            "label": "comments",
+            "position": "962000",
+            "half": "1",
+            "confidence": "0.5257860422134399",
+            "comment": "[PLAYER] ([TEAM]) receives a killer pass , finds himself one - on - one with the goalkeeper and drills the ball into the bottom left corner . [UNK] finish !"
+        },
+        {
+            "gameTime": "1 - 22:49",
+            "label": "comments",
+            "position": "1369000",
+            "half": "1",
+            "confidence": "0.5803684592247009",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "1 - 25:42",
+            "label": "comments",
+            "position": "1542000",
+            "half": "1",
+            "confidence": "0.5291836857795715",
+            "comment": "[PLAYER] ([TEAM]) makes a yard for himself inside the box after an accurate pass and takes a shot that goes just wide of the left post ."
+        },
+        {
+            "gameTime": "1 - 43:23",
+            "label": "comments",
+            "position": "2603000",
+            "half": "1",
+            "confidence": "0.513290286064148",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "2 - 13:40",
+            "label": "comments",
+            "position": "820000",
+            "half": "2",
+            "confidence": "0.5055615901947021",
+            "comment": "[PLAYER] ([TEAM]) commits a rough challenge and [REFEREE] blows his whistle for a foul ."
+        },
+        {
+            "gameTime": "2 - 24:31",
+            "label": "comments",
+            "position": "1471000",
+            "half": "2",
+            "confidence": "0.5785083174705505",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but it 's intercepted by the defender ."
+        },
+        {
+            "gameTime": "2 - 27:54",
+            "label": "comments",
+            "position": "1674000",
+            "half": "2",
+            "confidence": "0.6034631133079529",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 34:10",
+            "label": "comments",
+            "position": "2050000",
+            "half": "2",
+            "confidence": "0.5506119132041931",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 35:06",
+            "label": "comments",
+            "position": "2106000",
+            "half": "2",
+            "confidence": "0.6514987349510193",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        }
+    ]
+}

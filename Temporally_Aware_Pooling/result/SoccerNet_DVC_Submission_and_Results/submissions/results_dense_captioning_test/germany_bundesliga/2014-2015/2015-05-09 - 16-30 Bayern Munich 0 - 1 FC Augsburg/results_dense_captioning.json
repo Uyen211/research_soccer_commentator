@@ -1,0 +1,149 @@
+{
+    "UrlLocal": "germany_bundesliga/2014-2015/2015-05-09 - 16-30 Bayern Munich 0 - 1 FC Augsburg",
+    "predictions": [
+        {
+            "gameTime": "1 - 00:05",
+            "label": "comments",
+            "position": "5000",
+            "half": "1",
+            "confidence": "0.5144121646881104",
+            "comment": "The game restarts for the second half ."
+        },
+        {
+            "gameTime": "1 - 02:32",
+            "label": "comments",
+            "position": "152000",
+            "half": "1",
+            "confidence": "0.5771348476409912",
+            "comment": "[PLAYER] ([TEAM]) will take the corner ."
+        },
+        {
+            "gameTime": "1 - 08:13",
+            "label": "comments",
+            "position": "493000",
+            "half": "1",
+            "confidence": "0.5335495471954346",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "1 - 10:18",
+            "label": "comments",
+            "position": "618000",
+            "half": "1",
+            "confidence": "0.5532779693603516",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "1 - 12:21",
+            "label": "comments",
+            "position": "741000",
+            "half": "1",
+            "confidence": "0.5627606511116028",
+            "comment": "[PLAYER] ([TEAM]) is awarded a yellow card for his tackle . He does n't seem to agree with the decision , but [REFEREE] ignores the protests ."
+        },
+        {
+            "gameTime": "1 - 27:08",
+            "label": "comments",
+            "position": "1628000",
+            "half": "1",
+            "confidence": "0.52157062292099",
+            "comment": "[PLAYER] ([TEAM]) takes the ball and sets it for the free kick ."
+        },
+        {
+            "gameTime": "1 - 30:02",
+            "label": "comments",
+            "position": "1802000",
+            "half": "1",
+            "confidence": "0.5908657312393188",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "1 - 31:32",
+            "label": "comments",
+            "position": "1892000",
+            "half": "1",
+            "confidence": "0.595440149307251",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "1 - 44:05",
+            "label": "comments",
+            "position": "2645000",
+            "half": "1",
+            "confidence": "0.5135356187820435",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "2 - 05:46",
+            "label": "comments",
+            "position": "346000",
+            "half": "2",
+            "confidence": "0.5685362219810486",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 17:53",
+            "label": "comments",
+            "position": "1073000",
+            "half": "2",
+            "confidence": "0.5458037257194519",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "2 - 18:45",
+            "label": "comments",
+            "position": "1125000",
+            "half": "2",
+            "confidence": "0.5239483118057251",
+            "comment": "[PLAYER] ([TEAM]) is caught offside !"
+        },
+        {
+            "gameTime": "2 - 28:14",
+            "label": "comments",
+            "position": "1694000",
+            "half": "2",
+            "confidence": "0.6511142253875732",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 32:40",
+            "label": "comments",
+            "position": "1960000",
+            "half": "2",
+            "confidence": "0.524795413017273",
+            "comment": "[PLAYER] ([TEAM]) stands over the free kick and opts to take it himself , sending it towards the right post only for [PLAYER] to dive and make a save ."
+        },
+        {
+            "gameTime": "2 - 36:04",
+            "label": "comments",
+            "position": "2164000",
+            "half": "2",
+            "confidence": "0.5799147486686707",
+            "comment": "[PLAYER] ([TEAM]) is caught offside !"
+        },
+        {
+            "gameTime": "2 - 38:02",
+            "label": "comments",
+            "position": "2282000",
+            "half": "2",
+            "confidence": "0.5104493498802185",
+            "comment": "[PLAYER] ([TEAM]) is adjudged to have been offside when making his run ."
+        },
+        {
+            "gameTime": "2 - 40:34",
+            "label": "comments",
+            "position": "2434000",
+            "half": "2",
+            "confidence": "0.6062374711036682",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "2 - 42:11",
+            "label": "comments",
+            "position": "2531000",
+            "half": "2",
+            "confidence": "0.5718399286270142",
+            "comment": "[PLAYER] ([TEAM]) commits a foul after unfairly battling his opponent for the ball ."
+        }
+    ]
+}

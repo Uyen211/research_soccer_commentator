@@ -1,0 +1,53 @@
+{
+    "UrlLocal": "italy_serie-a/2015-2016/2015-09-20 - 16-00 Genoa 0 - 2 Juventus",
+    "predictions": [
+        {
+            "gameTime": "1 - 23:05",
+            "label": "comments",
+            "position": "1385000",
+            "half": "1",
+            "confidence": "0.5626893639564514",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick and sends the ball into the penalty area , but the opposition 's defence is ready ."
+        },
+        {
+            "gameTime": "1 - 35:05",
+            "label": "comments",
+            "position": "2105000",
+            "half": "1",
+            "confidence": "0.5614944696426392",
+            "comment": "[PLAYER] ([TEAM]) stands over the free kick and opts to take it himself , sending it towards the right post only for [PLAYER] to dive and make a save ."
+        },
+        {
+            "gameTime": "1 - 44:59",
+            "label": "comments",
+            "position": "2699000",
+            "half": "1",
+            "confidence": "0.518375813961029",
+            "comment": "The referee blows his whistle to end the first half and the players are now heading to their respective dressing rooms ."
+        },
+        {
+            "gameTime": "2 - 00:00",
+            "label": "comments",
+            "position": "0",
+            "half": "2",
+            "confidence": "0.5422256588935852",
+            "comment": "The second half gets underway ."
+        },
+        {
+            "gameTime": "2 - 06:26",
+            "label": "comments",
+            "position": "386000",
+            "half": "2",
+            "confidence": "0.5109946131706238",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "2 - 12:58",
+            "label": "comments",
+            "position": "778000",
+            "half": "2",
+            "confidence": "0.5842338800430298",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety . The ball goes out for a corner . [TEAM] can continue in their attacking effort ."
+        }
+    ]
+}

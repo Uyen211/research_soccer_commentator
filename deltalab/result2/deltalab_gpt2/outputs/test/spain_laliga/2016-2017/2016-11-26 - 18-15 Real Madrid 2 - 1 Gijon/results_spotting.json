@@ -1,0 +1,117 @@
+{
+    "UrlLocal": "spain_laliga/2016-2017/2016-11-26 - 18-15 Real Madrid 2 - 1 Gijon",
+    "predictions": [
+        {
+            "gameTime": "1 - 11:04",
+            "label": "",
+            "position": "664000",
+            "half": "1",
+            "confidence": "0.7988"
+        },
+        {
+            "gameTime": "1 - 12:10",
+            "label": "",
+            "position": "730000",
+            "half": "1",
+            "confidence": "0.8136"
+        },
+        {
+            "gameTime": "1 - 19:48",
+            "label": "",
+            "position": "1188000",
+            "half": "1",
+            "confidence": "0.7528"
+        },
+        {
+            "gameTime": "1 - 28:22",
+            "label": "",
+            "position": "1702000",
+            "half": "1",
+            "confidence": "0.7615"
+        },
+        {
+            "gameTime": "1 - 29:05",
+            "label": "",
+            "position": "1745000",
+            "half": "1",
+            "confidence": "0.7706"
+        },
+        {
+            "gameTime": "1 - 31:10",
+            "label": "",
+            "position": "1870000",
+            "half": "1",
+            "confidence": "0.7780"
+        },
+        {
+            "gameTime": "1 - 33:43",
+            "label": "",
+            "position": "2023000",
+            "half": "1",
+            "confidence": "0.7198"
+        },
+        {
+            "gameTime": "2 - 15:38",
+            "label": "y-card",
+            "position": "938000",
+            "half": "2",
+            "confidence": "0.7043"
+        },
+        {
+            "gameTime": "2 - 18:50",
+            "label": "",
+            "position": "1130000",
+            "half": "2",
+            "confidence": "0.7460"
+        },
+        {
+            "gameTime": "2 - 20:20",
+            "label": "y-card",
+            "position": "1220000",
+            "half": "2",
+            "confidence": "0.7301"
+        },
+        {
+            "gameTime": "2 - 26:32",
+            "label": "substitution",
+            "position": "1592000",
+            "half": "2",
+            "confidence": "0.8201"
+        },
+        {
+            "gameTime": "2 - 29:50",
+            "label": "",
+            "position": "1790000",
+            "half": "2",
+            "confidence": "0.7124"
+        },
+        {
+            "gameTime": "2 - 30:20",
+            "label": "substitution",
+            "position": "1820000",
+            "half": "2",
+            "confidence": "0.7843"
+        },
+        {
+            "gameTime": "2 - 32:03",
+            "label": "y-card",
+            "position": "1923000",
+            "half": "2",
+            "confidence": "0.7224"
+        },
+        {
+            "gameTime": "2 - 37:09",
+            "label": "",
+            "position": "2229000",
+            "half": "2",
+            "confidence": "0.7018"
+        },
+        {
+            "gameTime": "2 - 40:46",
+            "label": "",
+            "position": "2446000",
+            "half": "2",
+            "confidence": "0.7759"
+        }
+    ]
+}

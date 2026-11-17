@@ -1,0 +1,238 @@
+<mxfile host="65bd71144e">
+    <diagram id="diagram_e2espot" name="E2E-Spot Architecture (ECCV 2022)">
+        <mxGraphModel dx="1562" dy="947" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1760" pageHeight="1480" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="TITLE" value="&lt;b&gt;E2E-Spot: Spotting Temporally Precise, Fine-Grained Events in Video&lt;/b&gt;&lt;br/&gt;&lt;font style='font-size:11px;font-weight:normal;color:#475569;'&gt;Stanford University &amp;amp; Adobe Research (ECCV 2022 &amp;middot; 2nd Place SoccerNet-v2 Action Spotting Challenge 2022) &amp;middot; End-to-End Single-GPU Trainable Pipeline: Lightweight RegNet-Y + Gate Shift Modules (GSM) + Bidirectional GRU&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontFamily=Segoe UI;fontColor=#0F172A;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="10" width="1680" height="35" as="geometry"/>
+                </mxCell>
+                <mxCell id="SEC_A" value="PHẦN A &amp;middot; KIẾN TRÚC MÔ HÌNH &amp;amp; QUY TRÌNH HUẤN LUYỆN END-TO-END TRÊN GPU ĐƠN (END-TO-END TRAINING PIPELINE)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;horizontal=1;fillColor=#F8FAFC;strokeColor=#1E40AF;strokeWidth=2;rounded=1;arcSize=4;fontColor=#1E3A8A;fontSize=12;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="55" width="1680" height="755" as="geometry"/>
+                </mxCell>
+                <mxCell id="TR_CLIP_IN" value="&lt;b&gt;RGB Video Clip (Huấn luyện)&lt;/b&gt;&lt;br/&gt;Chuỗi N = 100 khung hình liên tiếp&lt;br/&gt;Kích thước tensor: &lt;b&gt;[B, 100, 3, 224, 224]&lt;/b&gt;&lt;br/&gt;Lấy mẫu ngẫu nhiên từ video thể thao" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#E2E8F0;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="95" width="250" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="TR_AUG" value="&lt;b&gt;Bộ Tăng cường Dữ liệu (Augmentation Suite)&lt;/b&gt;&lt;br/&gt;Cắt ngẫu nhiên ngang (Crop 224&amp;times;224) &amp;bull; Biến đổi màu (Color Jitter)&lt;br/&gt;Làm mờ Gauss (Gaussian Blur) &amp;bull; Trộn mẫu thời gian (Mixup)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#E2E8F0;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="345" y="95" width="330" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="TR_STREAM" value="&lt;b&gt;Dòng Khung hình Chuẩn hóa&lt;/b&gt;&lt;br/&gt;Tensor tăng cường: &lt;b&gt;[B, 100, 3, 224, 224]&lt;/b&gt;&lt;br/&gt;Sẵn sàng nạp trực tiếp vào mạng F" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="705" y="95" width="240" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="TR_GPU_NOTE" value="&lt;b&gt;Ưu thế Tối ưu Bộ nhớ &amp;amp; Tốc độ Huấn luyện&lt;/b&gt;&lt;br/&gt;&amp;bull; Khả năng xử lý &lt;b&gt;100 khung hình liên tiếp&lt;/b&gt; trên &lt;b&gt;1 GPU đơn lẻ&lt;/b&gt; (Nvidia A5000 24GB)&lt;br/&gt;&amp;bull; Batch size tối đa: &lt;b&gt;18 clips (200MF)&lt;/b&gt; hoặc &lt;b&gt;8 clips (800MF)&lt;/b&gt; &amp;middot; Không cần lưu trữ trung gian" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;strokeWidth=1.2;" parent="1" vertex="1">
+                    <mxGeometry x="975" y="95" width="720" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="F_SWIM" value="BỘ TRÍCH XUẤT ĐẶC TRƯNG KHÔNG-THỜI GIAN CỤC BỘ F (LOCAL SPATIAL-TEMPORAL FEATURE EXTRACTOR &amp;middot; REGNET-Y + GSM)" style="swimlane;whiteSpace=wrap;html=1;startSize=24;horizontal=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;rounded=1;arcSize=4;fontColor=#1E3A8A;fontSize=11;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="175" width="1630" height="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="F_REGNET" value="&lt;b&gt;Xương sống 2D CNN: RegNet-Y&lt;/b&gt;&lt;br/&gt;Phiên bản &lt;b&gt;200MF&lt;/b&gt; (3.2M params) hoặc &lt;b&gt;800MF&lt;/b&gt; (6.2M params)&lt;br/&gt;Khởi tạo trọng số từ ImageNet-1K &amp;middot; Xử lý độc lập từng ảnh&lt;br/&gt;Hiệu quả tham số vượt trội hoàn toàn so với ResNet-18/152" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;" parent="F_SWIM" vertex="1">
+                    <mxGeometry x="17" y="125" width="280" height="111" as="geometry"/>
+                </mxCell>
+                <mxCell id="F_NOPOOL" value="&lt;b&gt;Loại bỏ Hoàn toàn Temporal Pooling&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Omission of Temporal Pooling&lt;/i&gt;&lt;br/&gt;Không gộp thời gian như phân loại video&lt;br/&gt;&lt;b&gt;Bảo toàn nguyên vẹn 100 bước thời gian&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#EFF6FF;strokeColor=#3B82F6;fontColor=#1E40AF;strokeWidth=1.2;" parent="F_SWIM" vertex="1">
+                    <mxGeometry x="1142" y="28" width="230" height="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="F_SPOOL" value="&lt;b&gt;Spatial Global Average Pooling&lt;/b&gt;&lt;br/&gt;Gộp trung bình trên không gian ảnh (H, W)&lt;br/&gt;Nén mỗi frame thành 1 vector duy nhất&lt;br/&gt;Kích thước: &lt;b&gt;368-d (200MF)&lt;/b&gt; hoặc &lt;b&gt;768-d (800MF)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#EFF6FF;strokeColor=#3B82F6;fontColor=#1E40AF;strokeWidth=1.2;" parent="F_SWIM" vertex="1">
+                    <mxGeometry x="1121" y="156" width="230" height="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_F_3" value="100 frames giữ nguyên" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="F_SWIM" source="F_NOPOOL" target="F_SPOOL" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="GSM_BOX" value="GIẢI PHẪU MÔ-ĐUN DỊCH CHUYỂN CỔNG GSM (GATE SHIFT MODULE &amp;middot; CHÈN VÀO MỖI RESIDUAL BLOCK)" style="swimlane;whiteSpace=wrap;html=1;startSize=20;horizontal=1;fillColor=#FEF2F2;strokeColor=#EF4444;strokeWidth=1.5;rounded=1;arcSize=4;fontColor=#991B1B;fontSize=10;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="395" y="210" width="760" height="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="GSM_GATE" value="&lt;b&gt;Cổng Học Trọng số (Learned Gating)&lt;/b&gt;&lt;br/&gt;Nhánh tích chập nhẹ học trọng số cổng &lt;b&gt;&amp;alpha;&lt;/b&gt;&lt;br/&gt;Kiểm soát mức độ trao đổi chuyển động" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FEF2F2;strokeColor=#F87171;fontColor=#B91C1C;strokeWidth=1.2;" parent="GSM_BOX" vertex="1">
+                    <mxGeometry x="13" y="130" width="210" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="GSM_MERGE" value="&lt;b&gt;Ghép lại Kênh (Merge)&lt;/b&gt;&lt;br/&gt;Hợp nhất các kênh dịch chuyển với 3/4 kênh gốc&lt;br/&gt;Đưa vào tích chập không gian của RegNet" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FEF2F2;strokeColor=#F87171;fontColor=#B91C1C;strokeWidth=1.2;" parent="GSM_BOX" vertex="1">
+                    <mxGeometry x="618" y="120" width="135" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="GSM_SHIFT" value="&lt;b&gt;Dịch chuyển Thời gian Hai chiều (Temporal Shift)&lt;/b&gt;&lt;br/&gt;&amp;bull; &lt;b&gt;Kênh Lùi (Backward):&lt;/b&gt; Dịch chuyển sang khung hình trước &lt;b&gt;x&lt;sub&gt;t-1&lt;/sub&gt;&lt;/b&gt; (&amp;Delta;t = &amp;minus;1)&lt;br/&gt;&amp;bull; &lt;b&gt;Kênh Tiến (Forward):&lt;/b&gt; Dịch chuyển sang khung hình sau &lt;b&gt;x&lt;sub&gt;t+1&lt;/sub&gt;&lt;/b&gt; (&amp;Delta;t = +1)&lt;br/&gt;&lt;b&gt;0 FLOPs bổ sung&lt;/b&gt; &amp;bull; Biến mạng 2D thành bộ lọc không-thời gian 3D" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;strokeWidth=1.5;" parent="GSM_BOX" vertex="1">
+                    <mxGeometry x="279" y="38" width="320" height="135" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_GSM_2" value="Gate weight alpha" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="GSM_BOX" source="GSM_GATE" target="GSM_SHIFT" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_GSM_3" value="Shifted features" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="GSM_BOX" source="GSM_SHIFT" target="GSM_MERGE" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="GSM_SPLIT" value="&lt;b&gt;Phân tách Kênh (Channel Splitting)&lt;/b&gt;&lt;br/&gt;Tách &lt;b&gt;1/4 số kênh (C/4)&lt;/b&gt; của khối Residual&lt;br/&gt;3/4 kênh còn lại giữ nguyên không biến đổi" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="415" y="240" width="210" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="F_OUT" value="&lt;b&gt;Chuỗi Vector Đặc trưng Dày đặc (Dense Frame Features)&lt;/b&gt;&lt;br/&gt;Đầu ra của mô-đun F: Tensor kích thước &lt;b&gt;[B, 100, D]&lt;/b&gt;&lt;br/&gt;(D = 368 với RegNet-Y 200MF &amp;bull; D = 768 với RegNet-Y 800MF)&lt;br/&gt;Mỗi vector đã chứa đựng thông tin biến động vi mô lân cận" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="1445" y="240" width="235" height="125" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_TR_1" value="100 frames" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="TR_CLIP_IN" target="TR_AUG" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_TR_2" value="Augmented" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="TR_AUG" target="TR_STREAM" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_TR_3" value="Nạp vào F" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="TR_STREAM" target="F_REGNET" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="825" y="165"/>
+                            <mxPoint x="225" y="165"/>
+                            <mxPoint x="225" y="215"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E_F_1" value="Residual Block" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="F_REGNET" target="GSM_BOX" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_GSM_1" value="1/4 Channels" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="GSM_SPLIT" target="GSM_SHIFT" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_F_2" value="Video representations" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="GSM_BOX" target="F_NOPOOL" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_F_4" value="Vector [B, 100, D]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="F_SPOOL" target="F_OUT" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="G_SWIM" value="BỘ LẬP LUẬN THỜI GIAN DÀI HẠN G &amp;amp; GIÁM SÁT MẤT MÁT (LONG-TERM REASONING G &amp;amp; PER-FRAME LOSS)" style="swimlane;whiteSpace=wrap;html=1;startSize=24;horizontal=1;fillColor=#FAF5FF;strokeColor=#8B5CF6;strokeWidth=1.5;rounded=1;arcSize=4;fontColor=#4C1D95;fontSize=11;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="460" width="1630" height="335" as="geometry"/>
+                </mxCell>
+                <mxCell id="G_PRED" value="&lt;b&gt;Ma trận Dự đoán Xác suất Khung hình&lt;/b&gt;&lt;br/&gt;Tensor xác suất: &lt;b&gt;y&amp;#770; &amp;isin; [0, 1]&lt;sup&gt;B &amp;times; 100 &amp;times; (K+1)&lt;/sup&gt;&lt;/b&gt;&lt;br/&gt;Mỗi khung hình có một phân phối xác suất riêng biệt" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1.5;" parent="G_SWIM" vertex="1">
+                    <mxGeometry x="872" y="32" width="270" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="GT_LABEL" value="&lt;b&gt;Nhãn Thực tế One-hot (Ground-truth Labels)&lt;/b&gt;&lt;br/&gt;Chuỗi nhãn thực tế cho từng khung hình: &lt;b&gt;y&lt;sub&gt;t&lt;/sub&gt; &amp;isin; {c&lt;sub&gt;1&lt;/sub&gt;..c&lt;sub&gt;K&lt;/sub&gt;} &amp;cup; {c&lt;sub&gt;bg&lt;/sub&gt;}&lt;/b&gt;&lt;br/&gt;Cực kỳ thưa thớt: Sự kiện chỉ chiếm &lt;b&gt;&amp;lt; 3%&lt;/b&gt; tổng số khung hình" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#E2E8F0;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.5;" parent="G_SWIM" vertex="1">
+                    <mxGeometry x="851" y="114" width="270" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="G_BIGRU" value="&lt;b&gt;1-Layer Bidirectional Gated Recurrent Unit (Bi-GRU)&lt;/b&gt;&lt;br/&gt;Mô hình hóa chuỗi thời gian dài hạn &amp;bull; Số chiều ẩn: &lt;b&gt;H = D&lt;/b&gt; (368 hoặc 768)&lt;br/&gt;&amp;bull; &lt;b&gt;Nhánh Tiến (Forward GRU):&lt;/b&gt; Truyền ngữ cảnh từ quá khứ &amp;rarr; hiện tại (ví dụ: giai đoạn vung vợt, lấy đà)&lt;br/&gt;&amp;bull; &lt;b&gt;Nhánh Lùi (Backward GRU):&lt;/b&gt; Truyền ngữ cảnh từ tương lai &amp;rarr; hiện tại (ví dụ: bóng nảy sân, tiếp đất)&lt;br/&gt;&lt;b&gt;Đầu ra trạng thái ẩn: Tensor [B, 100, 2H]&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#EDE9FE;strokeColor=#8B5CF6;fontColor=#4C1D95;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="85" y="500" width="440" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="G_HEAD" value="&lt;b&gt;Tầng Phân loại Dày đặc Cấp Khung hình (Dense Frame Head)&lt;/b&gt;&lt;br/&gt;Tầng tuyến tính Fully Connected chiếu từ 2H &amp;rarr; (K + 1) lớp&lt;br/&gt;Kích hoạt Softmax trên từng frame: &lt;b&gt;p&amp;#770;&lt;sub&gt;t&lt;/sub&gt; = Softmax(W &amp;middot; h&lt;sub&gt;t&lt;/sub&gt; + b)&lt;/b&gt;&lt;br/&gt;K Lớp sự kiện thể thao + 1 Lớp nền (Background)" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FAF5FF;strokeColor=#A855F7;fontColor=#581C87;strokeWidth=1.2;" parent="1" vertex="1">
+                    <mxGeometry x="565" y="505" width="330" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="G_LOSS" value="&lt;b&gt;Hàm Mất Mát Có Trọng Số Phạt (Weighted Per-frame Cross-Entropy Loss)&lt;/b&gt;&lt;br/&gt;&lt;b&gt;L = &amp;sum;&lt;sub&gt;t=1..100&lt;/sub&gt; w&lt;sub&gt;y&lt;sub&gt;t&lt;/sub&gt;&lt;/sub&gt; &amp;middot; CE(y&amp;#770;&lt;sub&gt;t&lt;/sub&gt;, y&lt;sub&gt;t&lt;/sub&gt;)&lt;/b&gt;&lt;br/&gt;Đánh trọng số phạt &lt;b&gt;5&amp;times;&lt;/b&gt; cho các lớp sự kiện (Foreground Weight = 5.0)&lt;br/&gt;Triệt tiêu triệt để vấn đề mất cân bằng dữ liệu cực đoan giữa sự kiện và nền" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FFE4E6;strokeColor=#E11D48;fontColor=#881337;strokeWidth=1.5;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="1245" y="505" width="430" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="G_OPT" value="&lt;b&gt;Bộ Tối ưu Hóa End-to-End Toàn diện&lt;/b&gt;&lt;br/&gt;AdamW &amp;bull; Tốc độ học cơ sở 10&lt;sup&gt;-3&lt;/sup&gt; &amp;bull; 3 Linear Warmup Cycles &amp;bull; Cosine Decay&lt;br/&gt;Gradient truyền thẳng từ Loss qua G xuống tận các lớp tích chập của RegNet-Y trong F&lt;br/&gt;&lt;b&gt;Huấn luyện hoàn tất toàn bộ mạng trực tiếp từ pixel thô&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="1245" y="615" width="430" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="G_CKPT" value="&lt;b&gt;TRỌNG SỐ MÔ HÌNH HUẤN LUYỆN HOÀN CHỈNH (E2E-SPOT TRAINED WEIGHTS)&lt;/b&gt;&lt;br/&gt;Mô hình G &amp;comp; F nhỏ gọn, siêu tốc, sẵn sàng đưa vào luồng suy luận toàn cục" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FEF9C3;strokeColor=#CA8A04;fontColor=#713F12;strokeWidth=2;fontStyle=1;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="85" y="615" width="810" height="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_G_1" value="Chuỗi đặc trưng [B, 100, D]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="F_OUT" target="G_BIGRU" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1562" y="375"/>
+                            <mxPoint x="1562" y="455"/>
+                            <mxPoint x="305" y="455"/>
+                            <mxPoint x="305" y="500"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E_G_2" value="Trạng thái ẩn [B, 100, 2H]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="G_BIGRU" target="G_HEAD" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_G_3" value="Dự đoán Softmax" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="G_HEAD" target="G_PRED" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_G_PRED_LOSS" value="Xác suất dự đoán y_hat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="G_PRED" target="G_LOSS" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_GT_LOSS" value="Nhãn ground-truth y_t" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="GT_LABEL" target="G_LOSS" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1220" y="640"/>
+                            <mxPoint x="1220" y="560"/>
+                            <mxPoint x="1245" y="560"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E_LOSS_OPT" value="Tính Gradient" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="G_LOSS" target="G_OPT" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_OPT_BACKPROP" value="Lan truyền ngược End-to-End" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="G_OPT" target="F_REGNET" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1460" y="715"/>
+                            <mxPoint x="50" y="715"/>
+                            <mxPoint x="50" y="252"/>
+                            <mxPoint x="85" y="252"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E_OPT_CKPT" value="Lưu Trọng số Tối ưu" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="G_OPT" target="G_CKPT" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1245" y="655"/>
+                            <mxPoint x="895" y="655"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="SEC_B" value="PHẦN B &amp;middot; LUỒNG THỰC NGHIỆM SUY LUẬN TOÀN CỤC &amp;amp; ĐỐI SÁNH HIỆU NĂNG (END-TO-END INFERENCE &amp;amp; BENCHMARKS)" style="swimlane;whiteSpace=wrap;html=1;startSize=28;horizontal=1;fillColor=#F8FAFC;strokeColor=#16A34A;strokeWidth=2;rounded=1;arcSize=4;fontColor=#14532D;fontSize=12;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="830" width="1680" height="620" as="geometry"/>
+                </mxCell>
+                <mxCell id="INF_VIN" value="&lt;b&gt;Untrimmed Match Video&lt;/b&gt;&lt;br/&gt;Video thể thao đầy đủ chưa cắt tỉa&lt;br/&gt;(Tennis, Skating, Soccer 90 mins)&lt;br/&gt;Không dùng Data Augmentation" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#E2E8F0;strokeColor=#64748B;fontColor=#1E293B;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="875" width="220" height="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="INF_SLIDE" value="&lt;b&gt;Cửa sổ Trượt Gối đầu 50% (50% Overlapping Stride)&lt;/b&gt;&lt;br/&gt;Trích xuất các clip 100 khung hình liên tiếp&lt;br/&gt;Độ trượt: &lt;b&gt;50 frames&lt;/b&gt; &amp;bull; Mỗi frame nằm trong 2 cửa sổ kề cận&lt;br/&gt;Khắc phục triệt để hiện tượng sai lệch ở biên của chuỗi" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="325" y="875" width="280" height="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="INF_ENGINE" value="&lt;b&gt;Bộ Suy luận E2E-Spot Đóng băng (Frozen Inference G &amp;comp; F)&lt;/b&gt;&lt;br/&gt;RegNet-Y 200MF / 800MF w/ GSM + 1-Layer Bi-GRU&lt;br/&gt;&lt;b&gt;Tốc độ siêu tốc: 0.3 ms (200MF) &amp;bull; 0.6 ms (800MF) mỗi khung hình&lt;/b&gt;&lt;br/&gt;Nhanh hơn từ 10&amp;times; đến 30&amp;times; so với các bộ trích xuất I3D / R(2+1)D" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="645" y="875" width="340" height="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="INF_AVG" value="&lt;b&gt;Trung bình hóa Xác suất Giao thoa (Temporal Prediction Averaging)&lt;/b&gt;&lt;br/&gt;Cộng gộp và chia đôi xác suất tại các khung hình giao thoa:&lt;br/&gt;&lt;b&gt;p&amp;#772;&lt;sub&gt;t&lt;/sub&gt; = (p&lt;sub&gt;t&lt;/sub&gt;&lt;sup&gt;(clip 1)&lt;/sup&gt; + p&lt;sub&gt;t&lt;/sub&gt;&lt;sup&gt;(clip 2)&lt;/sup&gt;) / 2&lt;/b&gt;&lt;br/&gt;Tạo chuỗi xác suất liên tục, êm dịu, loại bỏ nhiễu biên" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#F0FDF4;strokeColor=#22C55E;fontColor=#15803D;strokeWidth=1.2;" parent="1" vertex="1">
+                    <mxGeometry x="1025" y="875" width="320" height="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="INF_NMS" value="&lt;b&gt;Triệt tiêu Cực đại Cục bộ Cực hẹp (Fine-grained Temporal NMS)&lt;/b&gt;&lt;br/&gt;&amp;bull; &lt;b&gt;Các môn chính xác cao (Tennis, Skating, Gym):&lt;/b&gt; Cửa sổ &lt;b&gt;&amp;plusmn; 1 frame&lt;/b&gt;&lt;br/&gt;&amp;bull; &lt;b&gt;SoccerNet-v2 (2 fps):&lt;/b&gt; Cửa sổ &lt;b&gt;&amp;plusmn; 2 frames&lt;/b&gt;&lt;br/&gt;Dập tắt các đỉnh lân cận, giữ lại đúng 1 khung hình tâm điểm chính xác nhất" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="1385" y="875" width="310" height="75" as="geometry"/>
+                </mxCell>
+                <mxCell id="INF_OUT" value="&lt;b&gt;KẾT QUẢ ĐỊNH VỊ SỰ KIỆN CHÍNH XÁC ĐẾN TỪNG KHUNG HÌNH (PRECISE SPOTTING OUTPUT)&lt;/b&gt;&lt;br/&gt;Mốc thời gian (Timestamps) &amp;bull; Chỉ số khung hình (Frame Index) &amp;bull; Loại sự kiện &amp;bull; Điểm tự tin (Confidence Scores)&lt;br/&gt;&lt;b&gt;Độ chính xác chuẩn xác: Dung sai sai số khắt khe &amp;delta; = 1 frame (&amp;sim; 33 mili-giây)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#FEF9C3;strokeColor=#CA8A04;fontColor=#713F12;strokeWidth=2;fontStyle=1;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="980" width="1630" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_INF_1" value="Video stream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="INF_VIN" target="INF_SLIDE" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_INF_2" value="Overlapping Clips" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="INF_SLIDE" target="INF_ENGINE" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_INF_3" value="Per-frame Scores" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="INF_ENGINE" target="INF_AVG" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_INF_4" value="Smoothed Sequence" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="INF_AVG" target="INF_NMS" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="E_INF_5" value="Peak Frames" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="INF_NMS" target="INF_OUT" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1540" y="955"/>
+                            <mxPoint x="1540" y="970"/>
+                            <mxPoint x="880" y="970"/>
+                            <mxPoint x="880" y="980"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="E_CKPT_INF" value="Nạp Trọng số Huấn luyện" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;" parent="1" source="G_CKPT" target="INF_ENGINE" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="490" y="690"/>
+                            <mxPoint x="490" y="815"/>
+                            <mxPoint x="815" y="815"/>
+                            <mxPoint x="815" y="875"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="BM_BOX" value="BẢNG ĐỐI SÁNH THỰC NGHIỆM VƯỢT TRỘI TRÊN 5 TẬP DỮ LIỆU THỂ THAO (EMPIRICAL SOTA BENCHMARKS)" style="swimlane;whiteSpace=wrap;html=1;startSize=22;horizontal=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;rounded=1;arcSize=4;fontColor=#0F172A;fontSize=11;fontStyle=1;fontFamily=Segoe UI;collapsible=0;" parent="1" vertex="1">
+                    <mxGeometry x="65" y="1055" width="1630" height="375" as="geometry"/>
+                </mxCell>
+                <mxCell id="C_TENNIS" value="&lt;b&gt;TENNIS (Vid2Player Dataset)&lt;/b&gt;&lt;br/&gt;&amp;bull; Sự kiện: Vợt chạm bóng khi giao bóng, đánh bóng, bóng nảy sân&lt;br/&gt;&amp;bull; Baseline tốt nhất (TSP + ASFormer): 89.8% mAP&lt;br/&gt;&amp;bull; &lt;b&gt;E2E-Spot 200MF (RGB): 96.1% mAP (@ &amp;delta; = 1 frame)&lt;/b&gt;&lt;br/&gt;&amp;bull; &lt;b&gt;E2E-Spot 800MF (2-stream): 96.9% mAP (@ &amp;delta; = 1 frame)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Vượt trội baseline +7.1% mAP ở dung sai khắt khe nhất&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;strokeWidth=1.2;" parent="1" vertex="1">
+                    <mxGeometry x="85" y="1090" width="370" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="C_SKATE" value="&lt;b&gt;FIGURE SKATING (Trượt băng nghệ thuật)&lt;/b&gt;&lt;br/&gt;&amp;bull; Sự kiện: Thời điểm bật nhảy (Take-off) và Tiếp đất (Landing)&lt;br/&gt;&amp;bull; Baseline I3D (K400): 41.8% mAP &amp;bull; TSP fine-tuned: 68.4% mAP&lt;br/&gt;&amp;bull; &lt;b&gt;E2E-Spot 200MF: 81.0% (Comp) &amp;bull; 85.1% (Perf) (@ &amp;delta; = 1)&lt;/b&gt;&lt;br/&gt;&amp;bull; &lt;b&gt;E2E-Spot 800MF: 83.4% (Comp) &amp;bull; 83.3% (Perf) (@ &amp;delta; = 1)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Ngang ngửa với đặc trưng theo dõi tư thế người 2D-VPD (83.5%) mà không cần tri thức miền&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;strokeWidth=1.2;" parent="1" vertex="1">
+                    <mxGeometry x="485" y="1090" width="380" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="C_GYM" value="&lt;b&gt;FINEGYM &amp;amp; FINEDIVING (Gymnastics &amp;amp; Diving)&lt;/b&gt;&lt;br/&gt;&amp;bull; FineDiving: Chuyển bước xoay vòng, gập người, tiếp nước&lt;br/&gt;&amp;bull; FineGym: 32 lớp ranh giới hành động thể dục dụng cụ&lt;br/&gt;&amp;bull; FineDiving: &lt;b&gt;68.4% mAP (@ &amp;delta; = 1)&lt;/b&gt; (Vượt TSP 57.7% mAP)&lt;br/&gt;&amp;bull; FineGym-Start: &lt;b&gt;65.3% mAP (@ &amp;delta; = 1)&lt;/b&gt; (Vượt TSP 53.9% mAP)&lt;br/&gt;&lt;i&gt;Chứng minh tính tổng quát hóa cao trên nhiều thể loại thể thao&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;strokeWidth=1.2;" parent="1" vertex="1">
+                    <mxGeometry x="895" y="1090" width="380" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="C_SOCCER" value="&lt;b&gt;SOCCERNET-V2 ACTION SPOTTING (Bóng đá 90 phút)&lt;/b&gt;&lt;br/&gt;&amp;bull; 17 Lớp sự kiện bóng đá trên 550 trận đấu truyền hình LQ&lt;br/&gt;&amp;bull; Baidu Winner 2021 (Zhou et al.): 49.56% Average-mAP (Tight 1&amp;ndash;5s)&lt;br/&gt;&amp;bull; &lt;b&gt;E2E-Spot 800MF: 66.01% Average-mAP (Tight 1&amp;ndash;5s) (+16.45%)&lt;/b&gt;&lt;br/&gt;&amp;bull; &lt;b&gt;Challenge 2022: Á quân (66.73%) &amp;bull; Top-1 ở sự kiện hiển thị (74.84%)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Mô hình End-to-End đơn lẻ vượt qua các hệ thống tổ hợp 5&amp;ndash;6 backbone phức tạp&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;strokeWidth=1.5;" parent="1" vertex="1">
+                    <mxGeometry x="1305" y="1090" width="370" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="BM_SUMMARY" value="&lt;b&gt;CÁC KẾT LUẬN KIẾN TRÚC then chốt TỪ BÀI BÁO (KEY ARCHITECTURAL TAKEAWAYS)&lt;/b&gt;&lt;br/&gt;1. &lt;b&gt;Chất lượng đặc trưng cấp khung hình quyết định thành bại:&lt;/b&gt; Học End-to-End trực tiếp từ pixel giải quyết hiện tượng mất mát thông tin của phương pháp 2 giai đoạn.&lt;br/&gt;2. &lt;b&gt;GSM mang lại khả năng nắm bắt không-thời gian với 0 FLOPs:&lt;/b&gt; Việc dịch chuyển 1/4 kênh biến 2D CNN thành mạng 3D hiệu năng cao mà không làm bùng nổ bộ nhớ GPU.&lt;br/&gt;3. &lt;b&gt;Mô hình đuôi đơn giản (1-Layer Bi-GRU) là tối ưu nhất:&lt;/b&gt; Khi đặc trưng thị giác từ F đã được huấn luyện trúng đích, các mô hình chuỗi phức tạp (MS-TCN, ASFormer) không đem lại thêm lợi ích." style="rounded=1;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;arcSize=10;fillColor=#EFF6FF;strokeColor=#3B82F6;fontColor=#1E40AF;strokeWidth=1.2;" parent="1" vertex="1">
+                    <mxGeometry x="85" y="1255" width="1590" height="155" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

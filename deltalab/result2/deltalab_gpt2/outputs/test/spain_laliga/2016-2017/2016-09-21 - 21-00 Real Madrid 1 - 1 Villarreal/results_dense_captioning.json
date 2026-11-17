@@ -1,0 +1,197 @@
+{
+    "UrlLocal": "spain_laliga/2016-2017/2016-09-21 - 21-00 Real Madrid 1 - 1 Villarreal",
+    "predictions": [
+        {
+            "gameTime": "1 - 04:10",
+            "label": "",
+            "position": "250000",
+            "half": "1",
+            "confidence": "0.7680",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 06:31",
+            "label": "",
+            "position": "391000",
+            "half": "1",
+            "confidence": "0.7766",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "1 - 09:24",
+            "label": "",
+            "position": "564000",
+            "half": "1",
+            "confidence": "0.7536",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 10:22",
+            "label": "",
+            "position": "622000",
+            "half": "1",
+            "confidence": "0.7258",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared. The referee points to the corner flag and [TEAM] will take a corner."
+        },
+        {
+            "gameTime": "1 - 22:41",
+            "label": "",
+            "position": "1361000",
+            "half": "1",
+            "confidence": "0.7890",
+            "comment": "[PLAYER] ([TEAM]) is about to take a corner kick."
+        },
+        {
+            "gameTime": "1 - 28:10",
+            "label": "",
+            "position": "1690000",
+            "half": "1",
+            "confidence": "0.7444",
+            "comment": "[PLAYER] ([TEAM]) is first to the rebound but his shot is blocked. Wow, what an escape there for the opposition. The ball goes behind for a corner. [TEAM] will have an opportunity to threaten the opposition's goal."
+        },
+        {
+            "gameTime": "1 - 29:38",
+            "label": "",
+            "position": "1778000",
+            "half": "1",
+            "confidence": "0.7267",
+            "comment": "[PLAYER] ([TEAM]) is caught offside!"
+        },
+        {
+            "gameTime": "1 - 44:44",
+            "label": "y-card",
+            "position": "2684000",
+            "half": "1",
+            "confidence": "0.7166",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 02:36",
+            "label": "",
+            "position": "156000",
+            "half": "2",
+            "confidence": "0.7109",
+            "comment": "[PLAYER] ([TEAM]) is the one who receives a yellow card."
+        },
+        {
+            "gameTime": "2 - 11:01",
+            "label": "",
+            "position": "661000",
+            "half": "2",
+            "confidence": "0.7532",
+            "comment": "[PLAYER] ([TEAM]) attempts to send a low pass into the box from the edge of the penalty area, but the opposition's defence knocks the ball to safety. The ball goes out of play. [TEAM] are awarded a corner kick."
+        },
+        {
+            "gameTime": "2 - 13:54",
+            "label": "",
+            "position": "834000",
+            "half": "2",
+            "confidence": "0.7217",
+            "comment": "[PLAYER] ([TEAM]) attempts to find the head of one of his teammates with a promising cross into the box, but a defender outjumps the attackers and averts the threat. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "2 - 17:29",
+            "label": "",
+            "position": "1049000",
+            "half": "2",
+            "confidence": "0.7744",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 18:30",
+            "label": "substitution",
+            "position": "1110000",
+            "half": "2",
+            "confidence": "0.7773",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 18:47",
+            "label": "substitution",
+            "position": "1127000",
+            "half": "2",
+            "confidence": "0.7910",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 26:00",
+            "label": "substitution",
+            "position": "1560000",
+            "half": "2",
+            "confidence": "0.7355",
+            "comment": "Substitution. [PLAYER] walks off the pitch and [PLAYER] ([TEAM]) comes on as a substitute."
+        },
+        {
+            "gameTime": "2 - 26:20",
+            "label": "substitution",
+            "position": "1580000",
+            "half": "2",
+            "confidence": "0.7971",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 27:50",
+            "label": "substitution",
+            "position": "1670000",
+            "half": "2",
+            "confidence": "0.7523",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 33:25",
+            "label": "",
+            "position": "2005000",
+            "half": "2",
+            "confidence": "0.7637",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "2 - 35:00",
+            "label": "",
+            "position": "2100000",
+            "half": "2",
+            "confidence": "0.7030",
+            "comment": "[PLAYER] ([TEAM]) is caught offside!"
+        },
+        {
+            "gameTime": "2 - 37:42",
+            "label": "",
+            "position": "2262000",
+            "half": "2",
+            "confidence": "0.7512",
+            "comment": "[PLAYER] ([TEAM]) receives a good pass just outside the box, unleashes a strike from a promising position, but the shot is blocked by the defender. The referee signals a corner kick to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 40:24",
+            "label": "",
+            "position": "2424000",
+            "half": "2",
+            "confidence": "0.7741",
+            "comment": "[PLAYER] ([TEAM]) attempts to find the head of one of his teammates with a promising cross into the box, but a defender outjumps the attackers and averts the threat. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "2 - 42:36",
+            "label": "substitution",
+            "position": "2556000",
+            "half": "2",
+            "confidence": "0.8146",
+            "comment": "Substitution. [PLAYER] walks off the pitch and [PLAYER] ([TEAM]) comes on as a substitute."
+        },
+        {
+            "gameTime": "2 - 47:45",
+            "label": "",
+            "position": "2865000",
+            "half": "2",
+            "confidence": "0.7728",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick and attempts to find some of his teammates inside the box, but the ball is intercepted and cleared out of danger."
+        },
+        {
+            "gameTime": "2 - 48:22",
+            "label": "y-card",
+            "position": "2902000",
+            "half": "2",
+            "confidence": "0.7038",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        }
+    ]
+}

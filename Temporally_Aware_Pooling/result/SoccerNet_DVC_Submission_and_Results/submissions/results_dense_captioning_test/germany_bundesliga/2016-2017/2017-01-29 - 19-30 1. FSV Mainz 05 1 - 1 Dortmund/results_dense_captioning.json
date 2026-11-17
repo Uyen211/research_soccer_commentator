@@ -1,0 +1,133 @@
+{
+    "UrlLocal": "germany_bundesliga/2016-2017/2017-01-29 - 19-30 1. FSV Mainz 05 1 - 1 Dortmund",
+    "predictions": [
+        {
+            "gameTime": "1 - 10:03",
+            "label": "comments",
+            "position": "603000",
+            "half": "1",
+            "confidence": "0.5061503052711487",
+            "comment": "[PLAYER] ([TEAM]) is caught offside !"
+        },
+        {
+            "gameTime": "1 - 13:58",
+            "label": "comments",
+            "position": "838000",
+            "half": "1",
+            "confidence": "0.5614724159240723",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates . The ball is easily cleared out of danger ."
+        },
+        {
+            "gameTime": "1 - 23:30",
+            "label": "comments",
+            "position": "1410000",
+            "half": "1",
+            "confidence": "0.5412629246711731",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "1 - 43:20",
+            "label": "comments",
+            "position": "2600000",
+            "half": "1",
+            "confidence": "0.523380696773529",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it 's cleared ."
+        },
+        {
+            "gameTime": "2 - 00:07",
+            "label": "comments",
+            "position": "7000",
+            "half": "2",
+            "confidence": "0.501100480556488",
+            "comment": "The second half gets underway ."
+        },
+        {
+            "gameTime": "2 - 10:13",
+            "label": "comments",
+            "position": "613000",
+            "half": "2",
+            "confidence": "0.5238054990768433",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick but it is cleared by the first defender ."
+        },
+        {
+            "gameTime": "2 - 10:42",
+            "label": "comments",
+            "position": "642000",
+            "half": "2",
+            "confidence": "0.5194077491760254",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick but it is cleared by the first defender ."
+        },
+        {
+            "gameTime": "2 - 15:15",
+            "label": "comments",
+            "position": "915000",
+            "half": "2",
+            "confidence": "0.5357182621955872",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the bottom right corner . [PLAYER] guesses his intention and denies him with a fine save . The referee and one of his assistants signal for a corner kick to [TEAM] ."
+        },
+        {
+            "gameTime": "2 - 15:42",
+            "label": "comments",
+            "position": "942000",
+            "half": "2",
+            "confidence": "0.5209999680519104",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it 's cleared ."
+        },
+        {
+            "gameTime": "2 - 16:09",
+            "label": "comments",
+            "position": "969000",
+            "half": "2",
+            "confidence": "0.6205356121063232",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 21:01",
+            "label": "comments",
+            "position": "1261000",
+            "half": "2",
+            "confidence": "0.6443820595741272",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 23:44",
+            "label": "comments",
+            "position": "1424000",
+            "half": "2",
+            "confidence": "0.6132827401161194",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 26:31",
+            "label": "comments",
+            "position": "1591000",
+            "half": "2",
+            "confidence": "0.584481418132782",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 28:24",
+            "label": "comments",
+            "position": "1704000",
+            "half": "2",
+            "confidence": "0.6378624439239502",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 32:47",
+            "label": "comments",
+            "position": "1967000",
+            "half": "2",
+            "confidence": "0.5274301171302795",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but [PLAYER] comes off his line to gather the ball ."
+        },
+        {
+            "gameTime": "2 - 40:03",
+            "label": "comments",
+            "position": "2403000",
+            "half": "2",
+            "confidence": "0.5262373089790344",
+            "comment": "[PLAYER] ([TEAM]) latches on to a precise pass on the edge of the box , but miskicks his shot and the ball goes high over the bar . Poor effort !"
+        }
+    ]
+}

@@ -1,0 +1,141 @@
+{
+    "UrlLocal": "germany_bundesliga/2015-2016/2015-11-08 - 17-30 Dortmund 3 - 2 Schalke",
+    "predictions": [
+        {
+            "gameTime": "1 - 01:26",
+            "label": "",
+            "position": "86000",
+            "half": "1",
+            "confidence": "0.7338",
+            "comment": "[PLAYER] ([TEAM]) attempts to send over a cross in order to find one of his teammates, but an opposition defender averts the danger by intercepting the effort. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "1 - 27:17",
+            "label": "",
+            "position": "1637000",
+            "half": "1",
+            "confidence": "0.7460",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and the linesman points at the corner flag. Corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 34:53",
+            "label": "",
+            "position": "2093000",
+            "half": "1",
+            "confidence": "0.7732",
+            "comment": "[PLAYER] ([TEAM]) is unlucky with a low drive from the edge of the box. A decent save by [PLAYER] stops the ball from hitting the middle of the net."
+        },
+        {
+            "gameTime": "1 - 36:35",
+            "label": "",
+            "position": "2195000",
+            "half": "1",
+            "confidence": "0.7920",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared. The referee signals a corner kick to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 37:36",
+            "label": "y-card",
+            "position": "2256000",
+            "half": "1",
+            "confidence": "0.7064",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "1 - 42:09",
+            "label": "",
+            "position": "2529000",
+            "half": "1",
+            "confidence": "0.7836",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and the linesman points at the corner flag. Corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 10:09",
+            "label": "substitution",
+            "position": "609000",
+            "half": "2",
+            "confidence": "0.8438",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 13:43",
+            "label": "",
+            "position": "823000",
+            "half": "2",
+            "confidence": "0.7835",
+            "comment": "[PLAYER] ([TEAM]) attempts to send over a cross in order to find one of his teammates, but an opposition defender averts the danger by intercepting the effort. The ball is out of play. [TEAM] win a corner kick."
+        },
+        {
+            "gameTime": "2 - 14:56",
+            "label": "y-card",
+            "position": "896000",
+            "half": "2",
+            "confidence": "0.7012",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 22:38",
+            "label": "",
+            "position": "1358000",
+            "half": "2",
+            "confidence": "0.8054",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "2 - 34:08",
+            "label": "",
+            "position": "2048000",
+            "half": "2",
+            "confidence": "0.7555",
+            "comment": "[PLAYER] ([TEAM]) receives a good pass just outside the box, unleashes a strike from a promising position, but the shot is blocked by the defender. The referee signals a corner kick to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 36:30",
+            "label": "y-card",
+            "position": "2190000",
+            "half": "2",
+            "confidence": "0.7746",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 37:09",
+            "label": "",
+            "position": "2229000",
+            "half": "2",
+            "confidence": "0.7779",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared. The referee points to the corner flag and [TEAM] will take a corner."
+        },
+        {
+            "gameTime": "2 - 41:08",
+            "label": "substitution",
+            "position": "2468000",
+            "half": "2",
+            "confidence": "0.8964",
+            "comment": "Substitution. [PLAYER] walks off the pitch and [PLAYER] ([TEAM]) comes on as a substitute."
+        },
+        {
+            "gameTime": "2 - 41:56",
+            "label": "",
+            "position": "2516000",
+            "half": "2",
+            "confidence": "0.7213",
+            "comment": "[PLAYER] ([TEAM]) is caught offside!"
+        },
+        {
+            "gameTime": "2 - 45:20",
+            "label": "y-card",
+            "position": "2720000",
+            "half": "2",
+            "confidence": "0.7218",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 48:07",
+            "label": "substitution",
+            "position": "2887000",
+            "half": "2",
+            "confidence": "0.7021",
+            "comment": "[PLAYER] ([TEAM]) is moving okay again after that injury scare."
+        }
+    ]
+}

@@ -1,0 +1,159 @@
+{
+    "UrlLocal": "spain_laliga/2016-2017/2016-09-10 - 21-30 Barcelona 1 - 2 Alaves",
+    "predictions": [
+        {
+            "gameTime": "1 - 14:00",
+            "label": "",
+            "position": "840000",
+            "half": "1",
+            "confidence": "0.7936"
+        },
+        {
+            "gameTime": "1 - 17:39",
+            "label": "",
+            "position": "1059000",
+            "half": "1",
+            "confidence": "0.7102"
+        },
+        {
+            "gameTime": "1 - 24:59",
+            "label": "",
+            "position": "1499000",
+            "half": "1",
+            "confidence": "0.7680"
+        },
+        {
+            "gameTime": "1 - 28:01",
+            "label": "",
+            "position": "1681000",
+            "half": "1",
+            "confidence": "0.7617"
+        },
+        {
+            "gameTime": "1 - 30:14",
+            "label": "",
+            "position": "1814000",
+            "half": "1",
+            "confidence": "0.7195"
+        },
+        {
+            "gameTime": "1 - 33:15",
+            "label": "",
+            "position": "1995000",
+            "half": "1",
+            "confidence": "0.7115"
+        },
+        {
+            "gameTime": "1 - 34:15",
+            "label": "",
+            "position": "2055000",
+            "half": "1",
+            "confidence": "0.7321"
+        },
+        {
+            "gameTime": "1 - 44:48",
+            "label": "",
+            "position": "2688000",
+            "half": "1",
+            "confidence": "0.7778"
+        },
+        {
+            "gameTime": "2 - 03:25",
+            "label": "",
+            "position": "205000",
+            "half": "2",
+            "confidence": "0.7517"
+        },
+        {
+            "gameTime": "2 - 09:39",
+            "label": "y-card",
+            "position": "579000",
+            "half": "2",
+            "confidence": "0.7206"
+        },
+        {
+            "gameTime": "2 - 12:32",
+            "label": "",
+            "position": "752000",
+            "half": "2",
+            "confidence": "0.7328"
+        },
+        {
+            "gameTime": "2 - 15:12",
+            "label": "",
+            "position": "912000",
+            "half": "2",
+            "confidence": "0.7407"
+        },
+        {
+            "gameTime": "2 - 15:56",
+            "label": "",
+            "position": "956000",
+            "half": "2",
+            "confidence": "0.7698"
+        },
+        {
+            "gameTime": "2 - 17:16",
+            "label": "",
+            "position": "1036000",
+            "half": "2",
+            "confidence": "0.7404"
+        },
+        {
+            "gameTime": "2 - 18:19",
+            "label": "substitution",
+            "position": "1099000",
+            "half": "2",
+            "confidence": "0.7507"
+        },
+        {
+            "gameTime": "2 - 24:29",
+            "label": "substitution",
+            "position": "1469000",
+            "half": "2",
+            "confidence": "0.7430"
+        },
+        {
+            "gameTime": "2 - 27:30",
+            "label": "",
+            "position": "1650000",
+            "half": "2",
+            "confidence": "0.7246"
+        },
+        {
+            "gameTime": "2 - 28:17",
+            "label": "substitution",
+            "position": "1697000",
+            "half": "2",
+            "confidence": "0.7258"
+        },
+        {
+            "gameTime": "2 - 31:08",
+            "label": "",
+            "position": "1868000",
+            "half": "2",
+            "confidence": "0.7875"
+        },
+        {
+            "gameTime": "2 - 36:15",
+            "label": "",
+            "position": "2175000",
+            "half": "2",
+            "confidence": "0.7698"
+        },
+        {
+            "gameTime": "2 - 38:15",
+            "label": "",
+            "position": "2295000",
+            "half": "2",
+            "confidence": "0.7898"
+        },
+        {
+            "gameTime": "2 - 39:33",
+            "label": "",
+            "position": "2373000",
+            "half": "2",
+            "confidence": "0.7088"
+        }
+    ]
+}

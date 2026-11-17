@@ -1,0 +1,173 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2016-11-26 - 22-45 Empoli 1 - 4 AC Milan",
+    "predictions": [
+        {
+            "gameTime": "1 - 00:02",
+            "label": "comments",
+            "position": "2000",
+            "half": "1",
+            "confidence": "0.5790532827377319",
+            "comment": "The game restarts for the second half ."
+        },
+        {
+            "gameTime": "1 - 02:11",
+            "label": "comments",
+            "position": "131000",
+            "half": "1",
+            "confidence": "0.5326297283172607",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "1 - 10:02",
+            "label": "comments",
+            "position": "602000",
+            "half": "1",
+            "confidence": "0.5382324457168579",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) comes onto the pitch for [PLAYER] ."
+        },
+        {
+            "gameTime": "1 - 13:26",
+            "label": "comments",
+            "position": "806000",
+            "half": "1",
+            "confidence": "0.6065757870674133",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety . The referee points to the corner flag and [TEAM] will take a corner ."
+        },
+        {
+            "gameTime": "1 - 18:34",
+            "label": "comments",
+            "position": "1114000",
+            "half": "1",
+            "confidence": "0.524344801902771",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick and sends the ball into the penalty area , but the opposition 's defence is ready ."
+        },
+        {
+            "gameTime": "1 - 21:32",
+            "label": "comments",
+            "position": "1292000",
+            "half": "1",
+            "confidence": "0.6102809906005859",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 22:18",
+            "label": "comments",
+            "position": "1338000",
+            "half": "1",
+            "confidence": "0.5135030746459961",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "1 - 31:58",
+            "label": "comments",
+            "position": "1918000",
+            "half": "1",
+            "confidence": "0.5837078094482422",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 32:18",
+            "label": "comments",
+            "position": "1938000",
+            "half": "1",
+            "confidence": "0.5112472176551819",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 37:17",
+            "label": "comments",
+            "position": "2237000",
+            "half": "1",
+            "confidence": "0.5642580986022949",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick but it is cleared by the first defender . The ball goes out of play . [TEAM] are awarded a corner kick ."
+        },
+        {
+            "gameTime": "1 - 37:41",
+            "label": "comments",
+            "position": "2261000",
+            "half": "1",
+            "confidence": "0.592012882232666",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 39:46",
+            "label": "comments",
+            "position": "2386000",
+            "half": "1",
+            "confidence": "0.5276103019714355",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick and sends the ball into the penalty area , but the opposition 's defence is ready ."
+        },
+        {
+            "gameTime": "2 - 00:05",
+            "label": "comments",
+            "position": "5000",
+            "half": "2",
+            "confidence": "0.5893173217773438",
+            "comment": "The game restarts for the second half ."
+        },
+        {
+            "gameTime": "2 - 10:40",
+            "label": "comments",
+            "position": "640000",
+            "half": "2",
+            "confidence": "0.6300044655799866",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 11:50",
+            "label": "comments",
+            "position": "710000",
+            "half": "2",
+            "confidence": "0.5117799043655396",
+            "comment": "[PLAYER] ([TEAM]) sends a cross into the box , but the opposition 's defence clears the ball to safety . The ball goes out for a corner . [TEAM] can continue in their attacking effort ."
+        },
+        {
+            "gameTime": "2 - 22:42",
+            "label": "comments",
+            "position": "1362000",
+            "half": "2",
+            "confidence": "0.571473240852356",
+            "comment": "[COACH] has decided to make a change . [PLAYER] ([TEAM]) replaces [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 31:25",
+            "label": "comments",
+            "position": "1885000",
+            "half": "2",
+            "confidence": "0.5603653192520142",
+            "comment": "[PLAYER] ([TEAM]) is caught offside !"
+        },
+        {
+            "gameTime": "2 - 34:59",
+            "label": "comments",
+            "position": "2099000",
+            "half": "2",
+            "confidence": "0.6098459362983704",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 39:01",
+            "label": "comments",
+            "position": "2341000",
+            "half": "2",
+            "confidence": "0.5198434591293335",
+            "comment": "[COACH] has decided to introduce fresh legs , with [PLAYER] ([TEAM]) replacing [PLAYER] ."
+        },
+        {
+            "gameTime": "2 - 42:25",
+            "label": "comments",
+            "position": "2545000",
+            "half": "2",
+            "confidence": "0.5748114585876465",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "2 - 42:46",
+            "label": "comments",
+            "position": "2566000",
+            "half": "2",
+            "confidence": "0.504503071308136",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        }
+    ]
+}

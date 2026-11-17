@@ -1,0 +1,131 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2016-11-26 - 22-45 Empoli 1 - 4 AC Milan",
+    "predictions": [
+        {
+            "gameTime": "1 - 02:08",
+            "label": "",
+            "position": "128000",
+            "half": "1",
+            "confidence": "0.7107"
+        },
+        {
+            "gameTime": "1 - 04:03",
+            "label": "y-card",
+            "position": "243000",
+            "half": "1",
+            "confidence": "0.7335"
+        },
+        {
+            "gameTime": "1 - 09:57",
+            "label": "substitution",
+            "position": "597000",
+            "half": "1",
+            "confidence": "0.8057"
+        },
+        {
+            "gameTime": "1 - 13:23",
+            "label": "",
+            "position": "803000",
+            "half": "1",
+            "confidence": "0.7689"
+        },
+        {
+            "gameTime": "1 - 21:31",
+            "label": "",
+            "position": "1291000",
+            "half": "1",
+            "confidence": "0.8025"
+        },
+        {
+            "gameTime": "1 - 30:37",
+            "label": "y-card",
+            "position": "1837000",
+            "half": "1",
+            "confidence": "0.7550"
+        },
+        {
+            "gameTime": "1 - 32:08",
+            "label": "",
+            "position": "1928000",
+            "half": "1",
+            "confidence": "0.7849"
+        },
+        {
+            "gameTime": "1 - 37:27",
+            "label": "",
+            "position": "2247000",
+            "half": "1",
+            "confidence": "0.7607"
+        },
+        {
+            "gameTime": "1 - 39:22",
+            "label": "y-card",
+            "position": "2362000",
+            "half": "1",
+            "confidence": "0.7087"
+        },
+        {
+            "gameTime": "2 - 10:35",
+            "label": "",
+            "position": "635000",
+            "half": "2",
+            "confidence": "0.7663"
+        },
+        {
+            "gameTime": "2 - 22:52",
+            "label": "substitution",
+            "position": "1372000",
+            "half": "2",
+            "confidence": "0.7971"
+        },
+        {
+            "gameTime": "2 - 28:50",
+            "label": "substitution",
+            "position": "1730000",
+            "half": "2",
+            "confidence": "0.8739"
+        },
+        {
+            "gameTime": "2 - 33:00",
+            "label": "substitution",
+            "position": "1980000",
+            "half": "2",
+            "confidence": "0.7617"
+        },
+        {
+            "gameTime": "2 - 34:22",
+            "label": "",
+            "position": "2062000",
+            "half": "2",
+            "confidence": "0.7844"
+        },
+        {
+            "gameTime": "2 - 35:00",
+            "label": "",
+            "position": "2100000",
+            "half": "2",
+            "confidence": "0.7812"
+        },
+        {
+            "gameTime": "2 - 39:11",
+            "label": "substitution",
+            "position": "2351000",
+            "half": "2",
+            "confidence": "0.8162"
+        },
+        {
+            "gameTime": "2 - 42:34",
+            "label": "",
+            "position": "2554000",
+            "half": "2",
+            "confidence": "0.7373"
+        },
+        {
+            "gameTime": "2 - 43:33",
+            "label": "y-card",
+            "position": "2613000",
+            "half": "2",
+            "confidence": "0.7351"
+        }
+    ]
+}

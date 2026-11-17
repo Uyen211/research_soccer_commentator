@@ -1,0 +1,75 @@
+{
+    "UrlLocal": "spain_laliga/2016-2017/2017-04-08 - 21-45 Malaga 2 - 0 Barcelona",
+    "predictions": [
+        {
+            "gameTime": "1 - 07:16",
+            "label": "y-card",
+            "position": "436000",
+            "half": "1",
+            "confidence": "0.7645"
+        },
+        {
+            "gameTime": "1 - 15:14",
+            "label": "",
+            "position": "914000",
+            "half": "1",
+            "confidence": "0.7178"
+        },
+        {
+            "gameTime": "1 - 36:53",
+            "label": "y-card",
+            "position": "2213000",
+            "half": "1",
+            "confidence": "0.7340"
+        },
+        {
+            "gameTime": "1 - 38:14",
+            "label": "",
+            "position": "2294000",
+            "half": "1",
+            "confidence": "0.7860"
+        },
+        {
+            "gameTime": "1 - 40:16",
+            "label": "",
+            "position": "2416000",
+            "half": "1",
+            "confidence": "0.7151"
+        },
+        {
+            "gameTime": "1 - 43:46",
+            "label": "",
+            "position": "2626000",
+            "half": "1",
+            "confidence": "0.7953"
+        },
+        {
+            "gameTime": "1 - 44:40",
+            "label": "y-card",
+            "position": "2680000",
+            "half": "1",
+            "confidence": "0.7347"
+        },
+        {
+            "gameTime": "2 - 02:47",
+            "label": "",
+            "position": "167000",
+            "half": "2",
+            "confidence": "0.7660"
+        },
+        {
+            "gameTime": "2 - 31:27",
+            "label": "substitution",
+            "position": "1887000",
+            "half": "2",
+            "confidence": "0.8000"
+        },
+        {
+            "gameTime": "2 - 38:10",
+            "label": "substitution",
+            "position": "2290000",
+            "half": "2",
+            "confidence": "0.7317"
+        }
+    ]
+}

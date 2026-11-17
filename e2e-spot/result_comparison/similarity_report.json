@@ -1,0 +1,11 @@
+{
+    "game": "england_epl/2014-2015/2015-05-17 - 18-00 Manchester United 1 - 1 Arsenal",
+    "baidu_dim": 8576,
+    "e2e_dim": 736,
+    "global_linear_cka": 0.44941872358322144,
+    "segment_cka_mean": 0.518483019537396,
+    "reconstruction_mse": 0.0023153910879045725,
+    "reconstruction_cosine_similarity": 0.8076635003089905,
+    "peak_to_background_ratio_e2espot": 0.9082862734794617,
+    "peak_to_background_ratio_baidu": 0.8766549825668335
+}

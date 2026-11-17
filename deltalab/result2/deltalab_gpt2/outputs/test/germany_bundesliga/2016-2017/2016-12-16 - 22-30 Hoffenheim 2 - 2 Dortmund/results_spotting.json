@@ -1,0 +1,103 @@
+{
+    "UrlLocal": "germany_bundesliga/2016-2017/2016-12-16 - 22-30 Hoffenheim 2 - 2 Dortmund",
+    "predictions": [
+        {
+            "gameTime": "1 - 18:50",
+            "label": "",
+            "position": "1130000",
+            "half": "1",
+            "confidence": "0.7543"
+        },
+        {
+            "gameTime": "1 - 26:25",
+            "label": "",
+            "position": "1585000",
+            "half": "1",
+            "confidence": "0.7662"
+        },
+        {
+            "gameTime": "1 - 29:32",
+            "label": "y-card",
+            "position": "1772000",
+            "half": "1",
+            "confidence": "0.7167"
+        },
+        {
+            "gameTime": "1 - 38:45",
+            "label": "y-card",
+            "position": "2325000",
+            "half": "1",
+            "confidence": "0.7467"
+        },
+        {
+            "gameTime": "1 - 40:27",
+            "label": "y-card",
+            "position": "2427000",
+            "half": "1",
+            "confidence": "0.7357"
+        },
+        {
+            "gameTime": "2 - 10:22",
+            "label": "",
+            "position": "622000",
+            "half": "2",
+            "confidence": "0.7312"
+        },
+        {
+            "gameTime": "2 - 12:18",
+            "label": "y-card",
+            "position": "738000",
+            "half": "2",
+            "confidence": "0.7040"
+        },
+        {
+            "gameTime": "2 - 12:45",
+            "label": "substitution",
+            "position": "765000",
+            "half": "2",
+            "confidence": "0.8517"
+        },
+        {
+            "gameTime": "2 - 15:17",
+            "label": "substitution",
+            "position": "917000",
+            "half": "2",
+            "confidence": "0.8373"
+        },
+        {
+            "gameTime": "2 - 23:45",
+            "label": "substitution",
+            "position": "1425000",
+            "half": "2",
+            "confidence": "0.8040"
+        },
+        {
+            "gameTime": "2 - 25:01",
+            "label": "",
+            "position": "1501000",
+            "half": "2",
+            "confidence": "0.7179"
+        },
+        {
+            "gameTime": "2 - 30:55",
+            "label": "",
+            "position": "1855000",
+            "half": "2",
+            "confidence": "0.7272"
+        },
+        {
+            "gameTime": "2 - 37:12",
+            "label": "substitution",
+            "position": "2232000",
+            "half": "2",
+            "confidence": "0.8640"
+        },
+        {
+            "gameTime": "2 - 46:48",
+            "label": "substitution",
+            "position": "2808000",
+            "half": "2",
+            "confidence": "0.8593"
+        }
+    ]
+}

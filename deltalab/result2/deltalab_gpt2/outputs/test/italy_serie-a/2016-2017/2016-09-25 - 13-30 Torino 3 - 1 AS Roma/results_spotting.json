@@ -1,0 +1,138 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2016-09-25 - 13-30 Torino 3 - 1 AS Roma",
+    "predictions": [
+        {
+            "gameTime": "1 - 00:46",
+            "label": "",
+            "position": "46000",
+            "half": "1",
+            "confidence": "0.7461"
+        },
+        {
+            "gameTime": "1 - 09:47",
+            "label": "",
+            "position": "587000",
+            "half": "1",
+            "confidence": "0.7657"
+        },
+        {
+            "gameTime": "1 - 13:21",
+            "label": "",
+            "position": "801000",
+            "half": "1",
+            "confidence": "0.7503"
+        },
+        {
+            "gameTime": "1 - 19:14",
+            "label": "",
+            "position": "1154000",
+            "half": "1",
+            "confidence": "0.7430"
+        },
+        {
+            "gameTime": "1 - 22:30",
+            "label": "substitution",
+            "position": "1350000",
+            "half": "1",
+            "confidence": "0.7141"
+        },
+        {
+            "gameTime": "1 - 23:04",
+            "label": "",
+            "position": "1384000",
+            "half": "1",
+            "confidence": "0.8043"
+        },
+        {
+            "gameTime": "1 - 27:59",
+            "label": "",
+            "position": "1679000",
+            "half": "1",
+            "confidence": "0.7177"
+        },
+        {
+            "gameTime": "1 - 33:41",
+            "label": "",
+            "position": "2021000",
+            "half": "1",
+            "confidence": "0.7049"
+        },
+        {
+            "gameTime": "1 - 34:54",
+            "label": "",
+            "position": "2094000",
+            "half": "1",
+            "confidence": "0.7767"
+        },
+        {
+            "gameTime": "1 - 40:03",
+            "label": "",
+            "position": "2403000",
+            "half": "1",
+            "confidence": "0.7051"
+        },
+        {
+            "gameTime": "1 - 42:59",
+            "label": "",
+            "position": "2579000",
+            "half": "1",
+            "confidence": "0.8180"
+        },
+        {
+            "gameTime": "2 - 03:41",
+            "label": "",
+            "position": "221000",
+            "half": "2",
+            "confidence": "0.7197"
+        },
+        {
+            "gameTime": "2 - 14:06",
+            "label": "",
+            "position": "846000",
+            "half": "2",
+            "confidence": "0.7797"
+        },
+        {
+            "gameTime": "2 - 25:23",
+            "label": "substitution",
+            "position": "1523000",
+            "half": "2",
+            "confidence": "0.7219"
+        },
+        {
+            "gameTime": "2 - 26:52",
+            "label": "",
+            "position": "1612000",
+            "half": "2",
+            "confidence": "0.7457"
+        },
+        {
+            "gameTime": "2 - 27:43",
+            "label": "",
+            "position": "1663000",
+            "half": "2",
+            "confidence": "0.7679"
+        },
+        {
+            "gameTime": "2 - 35:51",
+            "label": "",
+            "position": "2151000",
+            "half": "2",
+            "confidence": "0.7847"
+        },
+        {
+            "gameTime": "2 - 36:37",
+            "label": "",
+            "position": "2197000",
+            "half": "2",
+            "confidence": "0.7182"
+        },
+        {
+            "gameTime": "2 - 42:45",
+            "label": "",
+            "position": "2565000",
+            "half": "2",
+            "confidence": "0.7462"
+        }
+    ]
+}

@@ -1,0 +1,131 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2017-04-30 - 21-45 Inter 0 - 1 Napoli",
+    "predictions": [
+        {
+            "gameTime": "1 - 01:00",
+            "label": "",
+            "position": "60000",
+            "half": "1",
+            "confidence": "0.7775"
+        },
+        {
+            "gameTime": "1 - 11:33",
+            "label": "",
+            "position": "693000",
+            "half": "1",
+            "confidence": "0.8024"
+        },
+        {
+            "gameTime": "1 - 18:17",
+            "label": "",
+            "position": "1097000",
+            "half": "1",
+            "confidence": "0.7352"
+        },
+        {
+            "gameTime": "1 - 28:15",
+            "label": "",
+            "position": "1695000",
+            "half": "1",
+            "confidence": "0.7492"
+        },
+        {
+            "gameTime": "1 - 38:38",
+            "label": "",
+            "position": "2318000",
+            "half": "1",
+            "confidence": "0.7494"
+        },
+        {
+            "gameTime": "1 - 44:44",
+            "label": "",
+            "position": "2684000",
+            "half": "1",
+            "confidence": "0.7225"
+        },
+        {
+            "gameTime": "2 - 06:52",
+            "label": "y-card",
+            "position": "412000",
+            "half": "2",
+            "confidence": "0.7179"
+        },
+        {
+            "gameTime": "2 - 08:31",
+            "label": "",
+            "position": "511000",
+            "half": "2",
+            "confidence": "0.7605"
+        },
+        {
+            "gameTime": "2 - 10:25",
+            "label": "y-card",
+            "position": "625000",
+            "half": "2",
+            "confidence": "0.7254"
+        },
+        {
+            "gameTime": "2 - 11:29",
+            "label": "",
+            "position": "689000",
+            "half": "2",
+            "confidence": "0.7306"
+        },
+        {
+            "gameTime": "2 - 17:45",
+            "label": "substitution",
+            "position": "1065000",
+            "half": "2",
+            "confidence": "0.7515"
+        },
+        {
+            "gameTime": "2 - 18:58",
+            "label": "",
+            "position": "1138000",
+            "half": "2",
+            "confidence": "0.7742"
+        },
+        {
+            "gameTime": "2 - 19:55",
+            "label": "y-card",
+            "position": "1195000",
+            "half": "2",
+            "confidence": "0.7145"
+        },
+        {
+            "gameTime": "2 - 23:06",
+            "label": "",
+            "position": "1386000",
+            "half": "2",
+            "confidence": "0.7464"
+        },
+        {
+            "gameTime": "2 - 25:14",
+            "label": "",
+            "position": "1514000",
+            "half": "2",
+            "confidence": "0.7150"
+        },
+        {
+            "gameTime": "2 - 27:00",
+            "label": "substitution",
+            "position": "1620000",
+            "half": "2",
+            "confidence": "0.8688"
+        },
+        {
+            "gameTime": "2 - 28:07",
+            "label": "y-card",
+            "position": "1687000",
+            "half": "2",
+            "confidence": "0.7123"
+        },
+        {
+            "gameTime": "2 - 34:47",
+            "label": "",
+            "position": "2087000",
+            "half": "2",
+            "confidence": "0.7068"
+        }
+    ]
+}

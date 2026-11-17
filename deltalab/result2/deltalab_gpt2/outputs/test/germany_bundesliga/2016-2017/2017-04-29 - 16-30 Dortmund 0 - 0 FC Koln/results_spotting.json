@@ -1,0 +1,166 @@
+{
+    "UrlLocal": "germany_bundesliga/2016-2017/2017-04-29 - 16-30 Dortmund 0 - 0 FC Koln",
+    "predictions": [
+        {
+            "gameTime": "1 - 02:40",
+            "label": "",
+            "position": "160000",
+            "half": "1",
+            "confidence": "0.7335"
+        },
+        {
+            "gameTime": "1 - 10:13",
+            "label": "",
+            "position": "613000",
+            "half": "1",
+            "confidence": "0.7339"
+        },
+        {
+            "gameTime": "1 - 12:47",
+            "label": "",
+            "position": "767000",
+            "half": "1",
+            "confidence": "0.7147"
+        },
+        {
+            "gameTime": "1 - 14:08",
+            "label": "",
+            "position": "848000",
+            "half": "1",
+            "confidence": "0.7488"
+        },
+        {
+            "gameTime": "1 - 15:08",
+            "label": "",
+            "position": "908000",
+            "half": "1",
+            "confidence": "0.7410"
+        },
+        {
+            "gameTime": "1 - 25:15",
+            "label": "",
+            "position": "1515000",
+            "half": "1",
+            "confidence": "0.7070"
+        },
+        {
+            "gameTime": "1 - 30:38",
+            "label": "",
+            "position": "1838000",
+            "half": "1",
+            "confidence": "0.7453"
+        },
+        {
+            "gameTime": "1 - 33:29",
+            "label": "",
+            "position": "2009000",
+            "half": "1",
+            "confidence": "0.7122"
+        },
+        {
+            "gameTime": "1 - 38:31",
+            "label": "y-card",
+            "position": "2311000",
+            "half": "1",
+            "confidence": "0.7382"
+        },
+        {
+            "gameTime": "2 - 04:30",
+            "label": "",
+            "position": "270000",
+            "half": "2",
+            "confidence": "0.7824"
+        },
+        {
+            "gameTime": "2 - 06:53",
+            "label": "",
+            "position": "413000",
+            "half": "2",
+            "confidence": "0.7610"
+        },
+        {
+            "gameTime": "2 - 09:58",
+            "label": "substitution",
+            "position": "598000",
+            "half": "2",
+            "confidence": "0.8735"
+        },
+        {
+            "gameTime": "2 - 11:24",
+            "label": "",
+            "position": "684000",
+            "half": "2",
+            "confidence": "0.7405"
+        },
+        {
+            "gameTime": "2 - 14:20",
+            "label": "",
+            "position": "860000",
+            "half": "2",
+            "confidence": "0.7569"
+        },
+        {
+            "gameTime": "2 - 16:35",
+            "label": "",
+            "position": "995000",
+            "half": "2",
+            "confidence": "0.7150"
+        },
+        {
+            "gameTime": "2 - 19:58",
+            "label": "",
+            "position": "1198000",
+            "half": "2",
+            "confidence": "0.7184"
+        },
+        {
+            "gameTime": "2 - 20:22",
+            "label": "substitution",
+            "position": "1222000",
+            "half": "2",
+            "confidence": "0.7743"
+        },
+        {
+            "gameTime": "2 - 21:39",
+            "label": "",
+            "position": "1299000",
+            "half": "2",
+            "confidence": "0.7115"
+        },
+        {
+            "gameTime": "2 - 25:20",
+            "label": "substitution",
+            "position": "1520000",
+            "half": "2",
+            "confidence": "0.8178"
+        },
+        {
+            "gameTime": "2 - 28:42",
+            "label": "substitution",
+            "position": "1722000",
+            "half": "2",
+            "confidence": "0.8623"
+        },
+        {
+            "gameTime": "2 - 34:32",
+            "label": "substitution",
+            "position": "2072000",
+            "half": "2",
+            "confidence": "0.7826"
+        },
+        {
+            "gameTime": "2 - 38:09",
+            "label": "y-card",
+            "position": "2289000",
+            "half": "2",
+            "confidence": "0.7843"
+        },
+        {
+            "gameTime": "2 - 44:09",
+            "label": "y-card",
+            "position": "2649000",
+            "half": "2",
+            "confidence": "0.7533"
+        }
+    ]
+}

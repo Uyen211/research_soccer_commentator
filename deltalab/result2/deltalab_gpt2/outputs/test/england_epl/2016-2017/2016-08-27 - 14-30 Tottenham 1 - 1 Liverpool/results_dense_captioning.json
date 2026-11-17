@@ -1,0 +1,133 @@
+{
+    "UrlLocal": "england_epl/2016-2017/2016-08-27 - 14-30 Tottenham 1 - 1 Liverpool",
+    "predictions": [
+        {
+            "gameTime": "1 - 04:23",
+            "label": "",
+            "position": "263000",
+            "half": "1",
+            "confidence": "0.7499",
+            "comment": "[PLAYER] ([TEAM]) is caught offside!"
+        },
+        {
+            "gameTime": "1 - 22:38",
+            "label": "",
+            "position": "1358000",
+            "half": "1",
+            "confidence": "0.7324",
+            "comment": "[PLAYER] ([TEAM]) receives a good pass just outside the box, unleashes a strike from a promising position, but the shot is blocked by the defender. The referee signals a corner kick to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 28:36",
+            "label": "y-card",
+            "position": "1716000",
+            "half": "1",
+            "confidence": "0.7311",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "1 - 32:06",
+            "label": "y-card",
+            "position": "1926000",
+            "half": "1",
+            "confidence": "0.7614",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 06:07",
+            "label": "y-card",
+            "position": "367000",
+            "half": "2",
+            "confidence": "0.7333",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 06:55",
+            "label": "",
+            "position": "415000",
+            "half": "2",
+            "confidence": "0.7205",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared. The referee points to the corner flag and [TEAM] will take a corner."
+        },
+        {
+            "gameTime": "2 - 08:20",
+            "label": "",
+            "position": "500000",
+            "half": "2",
+            "confidence": "0.7549",
+            "comment": "[PLAYER] ([TEAM]) receives a good pass just outside the box, unleashes a strike from a promising position, but the shot is blocked by the defender. [TEAM] have been awarded a corner kick. The referee and one of his assistants both point at the corner flag."
+        },
+        {
+            "gameTime": "2 - 17:39",
+            "label": "y-card",
+            "position": "1059000",
+            "half": "2",
+            "confidence": "0.7367",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 18:34",
+            "label": "",
+            "position": "1114000",
+            "half": "2",
+            "confidence": "0.7351",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick and attempts to find some of his teammates inside the box, but the ball is intercepted and cleared out of danger. The ball is out of play. [TEAM] win a corner kick."
+        },
+        {
+            "gameTime": "2 - 31:45",
+            "label": "y-card",
+            "position": "1905000",
+            "half": "2",
+            "confidence": "0.7427",
+            "comment": "[PLAYER] ([TEAM]) is shown a yellow card by the referee for a bad sliding tackle on an opponent."
+        },
+        {
+            "gameTime": "2 - 37:36",
+            "label": "substitution",
+            "position": "2256000",
+            "half": "2",
+            "confidence": "0.7740",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 38:50",
+            "label": "",
+            "position": "2330000",
+            "half": "2",
+            "confidence": "0.7177",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 42:57",
+            "label": "substitution",
+            "position": "2577000",
+            "half": "2",
+            "confidence": "0.7959",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 45:00",
+            "label": "",
+            "position": "2700000",
+            "half": "2",
+            "confidence": "0.7578",
+            "comment": "[PLAYER] ([TEAM]) is unlucky with a low drive from the edge of the box. A decent save by [PLAYER] stops the ball from hitting the middle of the net."
+        },
+        {
+            "gameTime": "2 - 46:24",
+            "label": "",
+            "position": "2784000",
+            "half": "2",
+            "confidence": "0.7465",
+            "comment": "[PLAYER] ([TEAM]) receives a good pass just outside the box, unleashes a strike from a promising position, but the shot is blocked by the defender. [TEAM] have been awarded a corner kick."
+        },
+        {
+            "gameTime": "2 - 48:09",
+            "label": "substitution",
+            "position": "2889000",
+            "half": "2",
+            "confidence": "0.8022",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        }
+    ]
+}

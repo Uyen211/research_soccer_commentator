@@ -1,0 +1,117 @@
+{
+    "UrlLocal": "italy_serie-a/2014-2015/2015-04-29 - 21-45 Juventus 3 - 2 Fiorentina",
+    "predictions": [
+        {
+            "gameTime": "1 - 03:59",
+            "label": "",
+            "position": "239000",
+            "half": "1",
+            "confidence": "0.7562"
+        },
+        {
+            "gameTime": "1 - 05:25",
+            "label": "",
+            "position": "325000",
+            "half": "1",
+            "confidence": "0.7129"
+        },
+        {
+            "gameTime": "1 - 14:45",
+            "label": "",
+            "position": "885000",
+            "half": "1",
+            "confidence": "0.7505"
+        },
+        {
+            "gameTime": "1 - 25:12",
+            "label": "",
+            "position": "1512000",
+            "half": "1",
+            "confidence": "0.8069"
+        },
+        {
+            "gameTime": "1 - 27:15",
+            "label": "",
+            "position": "1635000",
+            "half": "1",
+            "confidence": "0.7258"
+        },
+        {
+            "gameTime": "1 - 31:04",
+            "label": "",
+            "position": "1864000",
+            "half": "1",
+            "confidence": "0.8143"
+        },
+        {
+            "gameTime": "1 - 41:25",
+            "label": "",
+            "position": "2485000",
+            "half": "1",
+            "confidence": "0.7160"
+        },
+        {
+            "gameTime": "2 - 08:38",
+            "label": "",
+            "position": "518000",
+            "half": "2",
+            "confidence": "0.7312"
+        },
+        {
+            "gameTime": "2 - 10:38",
+            "label": "substitution",
+            "position": "638000",
+            "half": "2",
+            "confidence": "0.7692"
+        },
+        {
+            "gameTime": "2 - 25:32",
+            "label": "substitution",
+            "position": "1532000",
+            "half": "2",
+            "confidence": "0.8234"
+        },
+        {
+            "gameTime": "2 - 26:28",
+            "label": "substitution",
+            "position": "1588000",
+            "half": "2",
+            "confidence": "0.8264"
+        },
+        {
+            "gameTime": "2 - 30:14",
+            "label": "y-card",
+            "position": "1814000",
+            "half": "2",
+            "confidence": "0.7560"
+        },
+        {
+            "gameTime": "2 - 30:42",
+            "label": "substitution",
+            "position": "1842000",
+            "half": "2",
+            "confidence": "0.8649"
+        },
+        {
+            "gameTime": "2 - 31:39",
+            "label": "substitution",
+            "position": "1899000",
+            "half": "2",
+            "confidence": "0.7885"
+        },
+        {
+            "gameTime": "2 - 36:08",
+            "label": "substitution",
+            "position": "2168000",
+            "half": "2",
+            "confidence": "0.7368"
+        },
+        {
+            "gameTime": "2 - 42:26",
+            "label": "",
+            "position": "2546000",
+            "half": "2",
+            "confidence": "0.7638"
+        }
+    ]
+}

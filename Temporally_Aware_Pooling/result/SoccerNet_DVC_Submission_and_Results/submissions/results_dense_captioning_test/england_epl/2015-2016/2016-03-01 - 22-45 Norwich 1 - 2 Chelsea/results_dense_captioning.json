@@ -1,0 +1,93 @@
+{
+    "UrlLocal": "england_epl/2015-2016/2016-03-01 - 22-45 Norwich 1 - 2 Chelsea",
+    "predictions": [
+        {
+            "gameTime": "1 - 07:16",
+            "label": "comments",
+            "position": "436000",
+            "half": "1",
+            "confidence": "0.5114879608154297",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "1 - 34:28",
+            "label": "comments",
+            "position": "2068000",
+            "half": "1",
+            "confidence": "0.5605558753013611",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "1 - 39:59",
+            "label": "comments",
+            "position": "2399000",
+            "half": "1",
+            "confidence": "0.5542296767234802",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 04:59",
+            "label": "comments",
+            "position": "299000",
+            "half": "2",
+            "confidence": "0.5473170280456543",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "2 - 07:12",
+            "label": "comments",
+            "position": "432000",
+            "half": "2",
+            "confidence": "0.6076205968856812",
+            "comment": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area , but the opposition 's defence is ready and knocks the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 07:41",
+            "label": "comments",
+            "position": "461000",
+            "half": "2",
+            "confidence": "0.5432866215705872",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save . The referee and one of his assistants signal for a corner kick to [TEAM] ."
+        },
+        {
+            "gameTime": "2 - 13:51",
+            "label": "comments",
+            "position": "831000",
+            "half": "2",
+            "confidence": "0.5612632036209106",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "2 - 31:23",
+            "label": "comments",
+            "position": "1883000",
+            "half": "2",
+            "confidence": "0.5576340556144714",
+            "comment": "[PLAYER] ([TEAM]) receives a pass and decides to smash the ball from long range . His poor effort sails well wide of the left post ."
+        },
+        {
+            "gameTime": "2 - 41:03",
+            "label": "comments",
+            "position": "2463000",
+            "half": "2",
+            "confidence": "0.5275723934173584",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it 's cleared ."
+        },
+        {
+            "gameTime": "2 - 42:00",
+            "label": "comments",
+            "position": "2520000",
+            "half": "2",
+            "confidence": "0.5098644495010376",
+            "comment": "[PLAYER] ([TEAM]) is flagged for offside ."
+        },
+        {
+            "gameTime": "2 - 42:50",
+            "label": "comments",
+            "position": "2570000",
+            "half": "2",
+            "confidence": "0.5235956311225891",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        }
+    ]
+}

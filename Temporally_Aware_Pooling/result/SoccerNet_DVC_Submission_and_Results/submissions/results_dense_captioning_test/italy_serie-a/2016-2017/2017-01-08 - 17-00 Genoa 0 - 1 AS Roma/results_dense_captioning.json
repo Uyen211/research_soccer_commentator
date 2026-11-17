@@ -1,0 +1,69 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2017-01-08 - 17-00 Genoa 0 - 1 AS Roma",
+    "predictions": [
+        {
+            "gameTime": "1 - 01:19",
+            "label": "comments",
+            "position": "79000",
+            "half": "1",
+            "confidence": "0.552661657333374",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "1 - 23:45",
+            "label": "comments",
+            "position": "1425000",
+            "half": "1",
+            "confidence": "0.5384215116500854",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "1 - 37:23",
+            "label": "comments",
+            "position": "2243000",
+            "half": "1",
+            "confidence": "0.5108249187469482",
+            "comment": "[PLAYER] ([TEAM]) is awarded a yellow card for his tackle . He does n't seem to agree with the decision , but [REFEREE] ignores the protests ."
+        },
+        {
+            "gameTime": "2 - 02:17",
+            "label": "comments",
+            "position": "137000",
+            "half": "2",
+            "confidence": "0.5753697752952576",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the bottom right corner . [PLAYER] guesses his intention and denies him with a fine save . The referee and one of his assistants signal for a corner kick to [TEAM] ."
+        },
+        {
+            "gameTime": "2 - 05:08",
+            "label": "comments",
+            "position": "308000",
+            "half": "2",
+            "confidence": "0.523991048336029",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 09:59",
+            "label": "comments",
+            "position": "599000",
+            "half": "2",
+            "confidence": "0.512184202671051",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save ."
+        },
+        {
+            "gameTime": "2 - 26:43",
+            "label": "comments",
+            "position": "1603000",
+            "half": "2",
+            "confidence": "0.58097904920578",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 37:52",
+            "label": "comments",
+            "position": "2272000",
+            "half": "2",
+            "confidence": "0.5164880752563477",
+            "comment": "[PLAYER] ([TEAM]) is caught offside !"
+        }
+    ]
+}

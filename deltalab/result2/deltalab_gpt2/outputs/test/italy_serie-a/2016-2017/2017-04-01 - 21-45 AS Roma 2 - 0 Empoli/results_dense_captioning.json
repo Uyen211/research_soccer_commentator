@@ -1,0 +1,141 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2017-04-01 - 21-45 AS Roma 2 - 0 Empoli",
+    "predictions": [
+        {
+            "gameTime": "1 - 16:22",
+            "label": "",
+            "position": "982000",
+            "half": "1",
+            "confidence": "0.7176",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 25:39",
+            "label": "",
+            "position": "1539000",
+            "half": "1",
+            "confidence": "0.7408",
+            "comment": "[PLAYER] ([TEAM]) fails to send a pass into the box as his effort is cut out. The ball is out of play. [TEAM] will have a chance to score from a corner."
+        },
+        {
+            "gameTime": "1 - 28:16",
+            "label": "",
+            "position": "1696000",
+            "half": "1",
+            "confidence": "0.7259",
+            "comment": "[PLAYER] ([TEAM]) receives a good pass just outside the box, unleashes a strike from a promising position, but the shot is blocked by the defender. The referee signals a corner kick to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 33:43",
+            "label": "",
+            "position": "2023000",
+            "half": "1",
+            "confidence": "0.7051",
+            "comment": "[PLAYER] ([TEAM]) is caught offside!"
+        },
+        {
+            "gameTime": "2 - 01:23",
+            "label": "",
+            "position": "83000",
+            "half": "2",
+            "confidence": "0.7008",
+            "comment": "[PLAYER] ([TEAM]) is first to the rebound but his shot is blocked. Wow, what an escape there for the opposition. The ball goes behind for a corner. [TEAM] will have an opportunity to threaten the opposition's goal."
+        },
+        {
+            "gameTime": "2 - 05:10",
+            "label": "",
+            "position": "310000",
+            "half": "2",
+            "confidence": "0.7367",
+            "comment": "[PLAYER] ([TEAM]) attempts to send a low pass into the box from the edge of the penalty area, but the opposition's defence knocks the ball to safety. The referee signals a corner kick to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 08:38",
+            "label": "",
+            "position": "518000",
+            "half": "2",
+            "confidence": "0.7994",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared. The referee points to the corner flag and [TEAM] will take a corner."
+        },
+        {
+            "gameTime": "2 - 12:39",
+            "label": "substitution",
+            "position": "759000",
+            "half": "2",
+            "confidence": "0.8226",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 15:31",
+            "label": "",
+            "position": "931000",
+            "half": "2",
+            "confidence": "0.7277",
+            "comment": "[PLAYER] ([TEAM]) is about to take a corner kick."
+        },
+        {
+            "gameTime": "2 - 16:35",
+            "label": "substitution",
+            "position": "995000",
+            "half": "2",
+            "confidence": "0.7773",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 18:52",
+            "label": "",
+            "position": "1132000",
+            "half": "2",
+            "confidence": "0.7814",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 27:44",
+            "label": "substitution",
+            "position": "1664000",
+            "half": "2",
+            "confidence": "0.8529",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 30:08",
+            "label": "",
+            "position": "1808000",
+            "half": "2",
+            "confidence": "0.7924",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 32:02",
+            "label": "substitution",
+            "position": "1922000",
+            "half": "2",
+            "confidence": "0.8476",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 39:43",
+            "label": "substitution",
+            "position": "2383000",
+            "half": "2",
+            "confidence": "0.7971",
+            "comment": "[PLAYER] ([TEAM]) is moving okay again after that injury scare."
+        },
+        {
+            "gameTime": "2 - 41:17",
+            "label": "",
+            "position": "2477000",
+            "half": "2",
+            "confidence": "0.7905",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 43:26",
+            "label": "",
+            "position": "2606000",
+            "half": "2",
+            "confidence": "0.7369",
+            "comment": "[PLAYER] ([TEAM]) attempts to send over a cross in order to find one of his teammates, but an opposition defender averts the danger by intercepting the effort. The ball is out of play. [TEAM] win a corner kick."
+        }
+    ]
+}

@@ -1,0 +1,109 @@
+{
+    "UrlLocal": "italy_serie-a/2015-2016/2015-08-29 - 21-45 AC Milan 2 - 1 Empoli",
+    "predictions": [
+        {
+            "gameTime": "1 - 06:48",
+            "label": "",
+            "position": "408000",
+            "half": "1",
+            "confidence": "0.7456",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "1 - 12:42",
+            "label": "",
+            "position": "762000",
+            "half": "1",
+            "confidence": "0.7565",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "1 - 26:29",
+            "label": "y-card",
+            "position": "1589000",
+            "half": "1",
+            "confidence": "0.7445",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "1 - 34:12",
+            "label": "",
+            "position": "2052000",
+            "half": "1",
+            "confidence": "0.7678",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and the linesman points at the corner flag. Corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 41:07",
+            "label": "y-card",
+            "position": "2467000",
+            "half": "1",
+            "confidence": "0.7058",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 08:30",
+            "label": "",
+            "position": "510000",
+            "half": "2",
+            "confidence": "0.7350",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 09:37",
+            "label": "substitution",
+            "position": "577000",
+            "half": "2",
+            "confidence": "0.7852",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 12:42",
+            "label": "",
+            "position": "762000",
+            "half": "2",
+            "confidence": "0.7753",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 19:25",
+            "label": "",
+            "position": "1165000",
+            "half": "2",
+            "confidence": "0.7036",
+            "comment": "[PLAYER] ([TEAM]) gets on the end of a pass on the edge of the box but his shot is blocked."
+        },
+        {
+            "gameTime": "2 - 19:56",
+            "label": "",
+            "position": "1196000",
+            "half": "2",
+            "confidence": "0.7577",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 25:22",
+            "label": "",
+            "position": "1522000",
+            "half": "2",
+            "confidence": "0.7625",
+            "comment": "[PLAYER] ([TEAM]) is about to take a corner kick."
+        },
+        {
+            "gameTime": "2 - 30:31",
+            "label": "",
+            "position": "1831000",
+            "half": "2",
+            "confidence": "0.7075",
+            "comment": "[PLAYER] ([TEAM]) is flagged for offside."
+        },
+        {
+            "gameTime": "2 - 31:00",
+            "label": "substitution",
+            "position": "1860000",
+            "half": "2",
+            "confidence": "0.7119",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        }
+    ]
+}

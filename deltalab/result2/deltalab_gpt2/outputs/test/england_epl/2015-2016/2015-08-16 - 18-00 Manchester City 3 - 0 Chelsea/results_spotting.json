@@ -1,0 +1,145 @@
+{
+    "UrlLocal": "england_epl/2015-2016/2015-08-16 - 18-00 Manchester City 3 - 0 Chelsea",
+    "predictions": [
+        {
+            "gameTime": "1 - 04:09",
+            "label": "",
+            "position": "249000",
+            "half": "1",
+            "confidence": "0.7267"
+        },
+        {
+            "gameTime": "1 - 13:02",
+            "label": "",
+            "position": "782000",
+            "half": "1",
+            "confidence": "0.7570"
+        },
+        {
+            "gameTime": "1 - 16:33",
+            "label": "",
+            "position": "993000",
+            "half": "1",
+            "confidence": "0.7048"
+        },
+        {
+            "gameTime": "1 - 19:33",
+            "label": "",
+            "position": "1173000",
+            "half": "1",
+            "confidence": "0.7161"
+        },
+        {
+            "gameTime": "1 - 28:47",
+            "label": "",
+            "position": "1727000",
+            "half": "1",
+            "confidence": "0.7465"
+        },
+        {
+            "gameTime": "1 - 32:34",
+            "label": "y-card",
+            "position": "1954000",
+            "half": "1",
+            "confidence": "0.7475"
+        },
+        {
+            "gameTime": "1 - 36:40",
+            "label": "",
+            "position": "2200000",
+            "half": "1",
+            "confidence": "0.7586"
+        },
+        {
+            "gameTime": "1 - 41:23",
+            "label": "",
+            "position": "2483000",
+            "half": "1",
+            "confidence": "0.7023"
+        },
+        {
+            "gameTime": "2 - 06:39",
+            "label": "",
+            "position": "399000",
+            "half": "2",
+            "confidence": "0.7062"
+        },
+        {
+            "gameTime": "2 - 08:14",
+            "label": "",
+            "position": "494000",
+            "half": "2",
+            "confidence": "0.7260"
+        },
+        {
+            "gameTime": "2 - 10:03",
+            "label": "",
+            "position": "603000",
+            "half": "2",
+            "confidence": "0.7446"
+        },
+        {
+            "gameTime": "2 - 18:38",
+            "label": "substitution",
+            "position": "1118000",
+            "half": "2",
+            "confidence": "0.8000"
+        },
+        {
+            "gameTime": "2 - 19:32",
+            "label": "",
+            "position": "1172000",
+            "half": "2",
+            "confidence": "0.7635"
+        },
+        {
+            "gameTime": "2 - 19:58",
+            "label": "substitution",
+            "position": "1198000",
+            "half": "2",
+            "confidence": "0.7144"
+        },
+        {
+            "gameTime": "2 - 21:12",
+            "label": "",
+            "position": "1272000",
+            "half": "2",
+            "confidence": "0.7150"
+        },
+        {
+            "gameTime": "2 - 33:27",
+            "label": "substitution",
+            "position": "2007000",
+            "half": "2",
+            "confidence": "0.8558"
+        },
+        {
+            "gameTime": "2 - 35:40",
+            "label": "y-card",
+            "position": "2140000",
+            "half": "2",
+            "confidence": "0.7467"
+        },
+        {
+            "gameTime": "2 - 36:21",
+            "label": "",
+            "position": "2181000",
+            "half": "2",
+            "confidence": "0.7441"
+        },
+        {
+            "gameTime": "2 - 38:13",
+            "label": "substitution",
+            "position": "2293000",
+            "half": "2",
+            "confidence": "0.7697"
+        },
+        {
+            "gameTime": "2 - 45:59",
+            "label": "y-card",
+            "position": "2759000",
+            "half": "2",
+            "confidence": "0.7154"
+        }
+    ]
+}

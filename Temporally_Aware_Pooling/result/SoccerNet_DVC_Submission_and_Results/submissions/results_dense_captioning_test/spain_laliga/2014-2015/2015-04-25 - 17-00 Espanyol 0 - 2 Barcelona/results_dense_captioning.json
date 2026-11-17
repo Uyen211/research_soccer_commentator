@@ -1,0 +1,77 @@
+{
+    "UrlLocal": "spain_laliga/2014-2015/2015-04-25 - 17-00 Espanyol 0 - 2 Barcelona",
+    "predictions": [
+        {
+            "gameTime": "1 - 10:46",
+            "label": "comments",
+            "position": "646000",
+            "half": "1",
+            "confidence": "0.501560628414154",
+            "comment": "[PLAYER] ([TEAM]) is caught offside !"
+        },
+        {
+            "gameTime": "1 - 12:42",
+            "label": "comments",
+            "position": "762000",
+            "half": "1",
+            "confidence": "0.5267968773841858",
+            "comment": "[PLAYER] ([TEAM]) is caught offside !"
+        },
+        {
+            "gameTime": "1 - 41:15",
+            "label": "comments",
+            "position": "2475000",
+            "half": "1",
+            "confidence": "0.5163533091545105",
+            "comment": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area , but the opposition 's defence is ready and knocks the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 03:18",
+            "label": "comments",
+            "position": "198000",
+            "half": "2",
+            "confidence": "0.507209062576294",
+            "comment": "[PLAYER] ([TEAM]) is caught offside !"
+        },
+        {
+            "gameTime": "2 - 11:18",
+            "label": "comments",
+            "position": "678000",
+            "half": "2",
+            "confidence": "0.5158470869064331",
+            "comment": "[PLAYER] ([TEAM]) makes a yard for himself inside the box after an accurate pass and takes a shot that goes just wide of the left post ."
+        },
+        {
+            "gameTime": "2 - 19:49",
+            "label": "comments",
+            "position": "1189000",
+            "half": "2",
+            "confidence": "0.6007369756698608",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the bottom right corner . [PLAYER] guesses his intention and denies him with a fine save . The referee and one of his assistants signal for a corner kick to [TEAM] ."
+        },
+        {
+            "gameTime": "2 - 32:01",
+            "label": "comments",
+            "position": "1921000",
+            "half": "2",
+            "confidence": "0.5898888111114502",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the middle of the goal . [PLAYER] guesses his intention and denies him with a fine save . The referee and one of his assistants signal for a corner kick to [TEAM] ."
+        },
+        {
+            "gameTime": "2 - 32:50",
+            "label": "comments",
+            "position": "1970000",
+            "half": "2",
+            "confidence": "0.6493493318557739",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates . The ball is easily cleared out of danger ."
+        },
+        {
+            "gameTime": "2 - 33:18",
+            "label": "comments",
+            "position": "1998000",
+            "half": "2",
+            "confidence": "0.5435380339622498",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it 's cleared ."
+        }
+    ]
+}

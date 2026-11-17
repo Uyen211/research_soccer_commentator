@@ -1,0 +1,141 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2017-05-20 - 21-45 Napoli 4 - 1 Fiorentina",
+    "predictions": [
+        {
+            "gameTime": "1 - 04:38",
+            "label": "",
+            "position": "278000",
+            "half": "1",
+            "confidence": "0.7373",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 09:43",
+            "label": "",
+            "position": "583000",
+            "half": "1",
+            "confidence": "0.7106",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared. The referee points to the corner flag and [TEAM] will take a corner."
+        },
+        {
+            "gameTime": "1 - 29:42",
+            "label": "",
+            "position": "1782000",
+            "half": "1",
+            "confidence": "0.7602",
+            "comment": "[PLAYER] ([TEAM]) is about to take a corner kick."
+        },
+        {
+            "gameTime": "1 - 39:50",
+            "label": "",
+            "position": "2390000",
+            "half": "1",
+            "confidence": "0.7844",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 42:50",
+            "label": "y-card",
+            "position": "2570000",
+            "half": "1",
+            "confidence": "0.7303",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 04:24",
+            "label": "",
+            "position": "264000",
+            "half": "2",
+            "confidence": "0.7501",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag and [TEAM] will take a corner."
+        },
+        {
+            "gameTime": "2 - 10:58",
+            "label": "",
+            "position": "658000",
+            "half": "2",
+            "confidence": "0.8046",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "2 - 13:32",
+            "label": "",
+            "position": "812000",
+            "half": "2",
+            "confidence": "0.7052",
+            "comment": "[PLAYER] ([TEAM]) takes a mid-range free kick and his beautiful strike only rattles the right post."
+        },
+        {
+            "gameTime": "2 - 17:06",
+            "label": "",
+            "position": "1026000",
+            "half": "2",
+            "confidence": "0.7047",
+            "comment": "[PLAYER] ([TEAM]) is unlucky with a low drive from the edge of the box. A decent save by [PLAYER] stops the ball from hitting the middle of the net."
+        },
+        {
+            "gameTime": "2 - 20:07",
+            "label": "substitution",
+            "position": "1207000",
+            "half": "2",
+            "confidence": "0.7902",
+            "comment": "[PLAYER] ([TEAM]) is moving okay again after that injury scare."
+        },
+        {
+            "gameTime": "2 - 23:22",
+            "label": "substitution",
+            "position": "1402000",
+            "half": "2",
+            "confidence": "0.8526",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 24:30",
+            "label": "",
+            "position": "1470000",
+            "half": "2",
+            "confidence": "0.7235",
+            "comment": "[PLAYER] ([TEAM]) receives a well-played pass inside the penalty area and shoots. He sends the ball into orbit."
+        },
+        {
+            "gameTime": "2 - 33:39",
+            "label": "substitution",
+            "position": "2019000",
+            "half": "2",
+            "confidence": "0.7580",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 34:23",
+            "label": "",
+            "position": "2063000",
+            "half": "2",
+            "confidence": "0.7675",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "2 - 35:08",
+            "label": "substitution",
+            "position": "2108000",
+            "half": "2",
+            "confidence": "0.8057",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 39:11",
+            "label": "",
+            "position": "2351000",
+            "half": "2",
+            "confidence": "0.7608",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 40:41",
+            "label": "",
+            "position": "2441000",
+            "half": "2",
+            "confidence": "0.7479",
+            "comment": "[PLAYER] ([TEAM]) receives a good pass just outside the box, unleashes a strike from a promising position, but the shot is blocked by the defender. [TEAM] have a corner."
+        }
+    ]
+}

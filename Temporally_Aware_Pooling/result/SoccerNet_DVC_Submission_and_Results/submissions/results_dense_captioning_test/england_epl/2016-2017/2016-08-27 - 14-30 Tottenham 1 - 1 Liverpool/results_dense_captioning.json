@@ -1,0 +1,125 @@
+{
+    "UrlLocal": "england_epl/2016-2017/2016-08-27 - 14-30 Tottenham 1 - 1 Liverpool",
+    "predictions": [
+        {
+            "gameTime": "1 - 12:16",
+            "label": "comments",
+            "position": "736000",
+            "half": "1",
+            "confidence": "0.5210403800010681",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "1 - 17:16",
+            "label": "comments",
+            "position": "1036000",
+            "half": "1",
+            "confidence": "0.5622814893722534",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "1 - 23:51",
+            "label": "comments",
+            "position": "1431000",
+            "half": "1",
+            "confidence": "0.5781471729278564",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "2 - 01:22",
+            "label": "comments",
+            "position": "82000",
+            "half": "2",
+            "confidence": "0.5822127461433411",
+            "comment": "[PLAYER] ([TEAM]) makes a yard for himself inside the box after an accurate pass and takes a shot that goes just wide of the left post ."
+        },
+        {
+            "gameTime": "2 - 05:12",
+            "label": "comments",
+            "position": "312000",
+            "half": "2",
+            "confidence": "0.520264208316803",
+            "comment": "[PLAYER] ([TEAM]) makes a yard for himself on the edge of the box after picking up a pass , but produces a poor effort that sails high over the bar ."
+        },
+        {
+            "gameTime": "2 - 06:52",
+            "label": "comments",
+            "position": "412000",
+            "half": "2",
+            "confidence": "0.5090287327766418",
+            "comment": "[PLAYER] ([TEAM]) takes the corner kick and sends the ball among a huddle of players inside the penalty area , but one of the defenders clears it to safety ."
+        },
+        {
+            "gameTime": "2 - 07:10",
+            "label": "comments",
+            "position": "430000",
+            "half": "2",
+            "confidence": "0.5068501234054565",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it 's cleared ."
+        },
+        {
+            "gameTime": "2 - 08:15",
+            "label": "comments",
+            "position": "495000",
+            "half": "2",
+            "confidence": "0.5348644852638245",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass and is given time inside the box to send a promising strike towards the bottom right corner . [PLAYER] guesses his intention and denies him with a fine save . The referee and one of his assistants signal for a corner kick to [TEAM] ."
+        },
+        {
+            "gameTime": "2 - 08:48",
+            "label": "comments",
+            "position": "528000",
+            "half": "2",
+            "confidence": "0.5334973931312561",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates ."
+        },
+        {
+            "gameTime": "2 - 16:38",
+            "label": "comments",
+            "position": "998000",
+            "half": "2",
+            "confidence": "0.5322996377944946",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "2 - 18:48",
+            "label": "comments",
+            "position": "1128000",
+            "half": "2",
+            "confidence": "0.6525714993476868",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates . The ball is easily cleared out of danger ."
+        },
+        {
+            "gameTime": "2 - 39:00",
+            "label": "comments",
+            "position": "2340000",
+            "half": "2",
+            "confidence": "0.5739560723304749",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it 's cleared ."
+        },
+        {
+            "gameTime": "2 - 44:56",
+            "label": "comments",
+            "position": "2696000",
+            "half": "2",
+            "confidence": "0.5114806890487671",
+            "comment": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots . His poorly placed shot flies well wide of the left post ."
+        },
+        {
+            "gameTime": "2 - 46:49",
+            "label": "comments",
+            "position": "2809000",
+            "half": "2",
+            "confidence": "0.507511556148529",
+            "comment": "[PLAYER] ([TEAM]) takes the corner , but the opposition 's defence is ready and clears the ball to safety ."
+        },
+        {
+            "gameTime": "2 - 47:11",
+            "label": "comments",
+            "position": "2831000",
+            "half": "2",
+            "confidence": "0.5252886414527893",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates . The ball is easily cleared out of danger ."
+        }
+    ]
+}
