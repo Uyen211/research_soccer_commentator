@@ -1,0 +1,47 @@
+{
+    "UrlLocal": "italy_serie-a/2015-2016/2015-09-20 - 16-00 Genoa 0 - 2 Juventus",
+    "predictions": [
+        {
+            "gameTime": "1 - 43:07",
+            "label": "y-card",
+            "position": "2587000",
+            "half": "1",
+            "confidence": "0.7384"
+        },
+        {
+            "gameTime": "2 - 12:08",
+            "label": "substitution",
+            "position": "728000",
+            "half": "2",
+            "confidence": "0.7588"
+        },
+        {
+            "gameTime": "2 - 13:04",
+            "label": "",
+            "position": "784000",
+            "half": "2",
+            "confidence": "0.7277"
+        },
+        {
+            "gameTime": "2 - 16:04",
+            "label": "y-card",
+            "position": "964000",
+            "half": "2",
+            "confidence": "0.7266"
+        },
+        {
+            "gameTime": "2 - 19:00",
+            "label": "substitution",
+            "position": "1140000",
+            "half": "2",
+            "confidence": "0.7404"
+        },
+        {
+            "gameTime": "2 - 40:36",
+            "label": "y-card",
+            "position": "2436000",
+            "half": "2",
+            "confidence": "0.7102"
+        }
+    ]
+}

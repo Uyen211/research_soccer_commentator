@@ -1,0 +1,109 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2017-01-08 - 17-00 Genoa 0 - 1 AS Roma",
+    "predictions": [
+        {
+            "gameTime": "1 - 00:58",
+            "label": "",
+            "position": "58000",
+            "half": "1",
+            "confidence": "0.7353",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and the linesman points at the corner flag. Corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 08:47",
+            "label": "substitution",
+            "position": "527000",
+            "half": "1",
+            "confidence": "0.7368",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "1 - 11:29",
+            "label": "",
+            "position": "689000",
+            "half": "1",
+            "confidence": "0.7081",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 13:41",
+            "label": "",
+            "position": "821000",
+            "half": "1",
+            "confidence": "0.7020",
+            "comment": "[PLAYER] ([TEAM]) is caught offside!"
+        },
+        {
+            "gameTime": "1 - 26:59",
+            "label": "y-card",
+            "position": "1619000",
+            "half": "1",
+            "confidence": "0.7301",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "1 - 37:25",
+            "label": "y-card",
+            "position": "2245000",
+            "half": "1",
+            "confidence": "0.7266",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 02:24",
+            "label": "",
+            "position": "144000",
+            "half": "2",
+            "confidence": "0.7093",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 17:01",
+            "label": "substitution",
+            "position": "1021000",
+            "half": "2",
+            "confidence": "0.7346",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 17:59",
+            "label": "",
+            "position": "1079000",
+            "half": "2",
+            "confidence": "0.7860",
+            "comment": "[PLAYER] ([TEAM]) is about to take a corner kick."
+        },
+        {
+            "gameTime": "2 - 20:12",
+            "label": "y-card",
+            "position": "1212000",
+            "half": "2",
+            "confidence": "0.7202",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 26:23",
+            "label": "",
+            "position": "1583000",
+            "half": "2",
+            "confidence": "0.7323",
+            "comment": "[PLAYER] ([TEAM]) attempts to find the head of one of his teammates with a promising cross into the box, but a defender outjumps the attackers and averts the threat. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "2 - 32:40",
+            "label": "substitution",
+            "position": "1960000",
+            "half": "2",
+            "confidence": "0.8218",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 38:46",
+            "label": "y-card",
+            "position": "2326000",
+            "half": "2",
+            "confidence": "0.7642",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        }
+    ]
+}

@@ -1,0 +1,2381 @@
+{
+  "match": "england_epl/2014-2015/2015-05-17 - 18-00 Manchester United 1 - 1 Arsenal",
+  "counts": {
+    "ground_truth": 101,
+    "baidu_predictions": 10,
+    "e2e_v4_predictions": 152
+  },
+  "ground_truth": [
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 10:12",
+      "position_sec": 612.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) is first to the rebound but his shot is blocked. Wow, what an escape there for the opposition. The referee blows his whistle, [TEAM] are awarded a corner kick.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 10:18",
+      "position_sec": 618.0,
+      "label": "corner",
+      "caption": "[PLAYER] ([TEAM]) quickly takes the corner kick with a short pass.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 10:27",
+      "position_sec": 627.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) delivers a promising cross into the box, but it's cleared.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 11:32",
+      "position_sec": 692.0,
+      "label": "",
+      "caption": "The game is interrupted, a clear handball by [PLAYER] ([TEAM]).",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 12:45",
+      "position_sec": 765.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 13:28",
+      "position_sec": 808.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) was trying to get to the ball but clattered into the legs of the opponent as well. [REFEREE] blows his whistle for an infringement. [TEAM] win a free kick. It's a promising situation for a direct shot.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 14:48",
+      "position_sec": 888.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) attempts to beat the goalkeeper with an accurate shot from the free kick, which is placed dangerously close to the penalty area. However, [PLAYER] pulls off a great save to deny his drilled attempt towards the middle of the goal.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 16:45",
+      "position_sec": 1005.0,
+      "label": "",
+      "caption": "The [TEAM] players are exchanging some short passes to try and open up the opposition’s defence and hit them swiftly on the break.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 17:19",
+      "position_sec": 1039.0,
+      "label": "",
+      "caption": "The referee blows his whistle as [PLAYER] ([TEAM]) was too aggressive in his challenge.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 18:18",
+      "position_sec": 1098.0,
+      "label": "",
+      "caption": "One of the defenders reacts at the last minute to brilliantly block a pass from [PLAYER] ([TEAM]).",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 20:22",
+      "position_sec": 1222.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) sends a long ball across the pitch, but it misses its target.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 23:51",
+      "position_sec": 1431.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) fails to find a teammate across the pitch with a long ball.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 24:58",
+      "position_sec": 1498.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) fails to beat the offside trap and the linesman puts his flag up.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 25:57",
+      "position_sec": 1557.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) should know this behaviour is beyond the rules. He was too careless with his challenge and left [REFEREE] no option but to blow his whistle.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 26:43",
+      "position_sec": 1603.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) sends a pass into the box, but the opposition's defence is alert to the danger and makes a clearance.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 28:46",
+      "position_sec": 1726.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) carelessly slides into the feet of his opponent and he'll be lucky to avoid punishment. [REFEREE] blows for the foul but keeps his cards in his pocket on this occasion.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 29:51",
+      "position_sec": 1791.0,
+      "label": "soccer-ball",
+      "caption": "It's a goal! [PLAYER] ([TEAM]) scores with a brilliant shot into the bottom right corner after being released inside the box by a superb lofted pass from [PLAYER]. The score is now 1:0.",
+      "important": true
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 31:11",
+      "position_sec": 1871.0,
+      "label": "",
+      "caption": "An attempted cross from [PLAYER] ([TEAM]) is cleared.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 32:07",
+      "position_sec": 1927.0,
+      "label": "",
+      "caption": "A pass by [PLAYER] ([TEAM]) ends up in no man's land, and the attacking effort comes to an end.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 32:28",
+      "position_sec": 1948.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) sends in a pass which fails to reach any of his teammates.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 34:03",
+      "position_sec": 2043.0,
+      "label": "",
+      "caption": "A crossfield pass from [PLAYER] ([TEAM]) fails to find any of his teammates.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 34:41",
+      "position_sec": 2081.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) receives a pass and unleashes a shot which goes well wide of the right post.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 35:43",
+      "position_sec": 2143.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) jumps into a tackle and [REFEREE] blows his whistle for a foul.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 37:22",
+      "position_sec": 2242.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) gives away a foul for a fierce tackle on an opponent.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 37:47",
+      "position_sec": 2267.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) sends a beautiful cross into the penalty area, but the opposition's defence manages to clear the ball to safety.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 37:50",
+      "position_sec": 2270.0,
+      "label": "",
+      "caption": "The linesman raises his flag. [PLAYER] ([TEAM]) is adjudged offside.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 38:32",
+      "position_sec": 2312.0,
+      "label": "",
+      "caption": "[REFEREE] blows his whistle and it's [PLAYER] ([TEAM]) who is penalised for an offensive foul. Good decision by the referee.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 39:35",
+      "position_sec": 2375.0,
+      "label": "",
+      "caption": "Flag goes up against [PLAYER] ([TEAM]) and the referee blows his whistle for offside.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 41:18",
+      "position_sec": 2478.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) commits a minor foul to interrupt the attacking move of his opponent and is warned by the referee that he will get a yellow card if he does it again. [TEAM] earn a free kick.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 41:55",
+      "position_sec": 2515.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) delivers a poor cross from a free kick as one of the defenders comfortably clears it away.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 42:28",
+      "position_sec": 2548.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) is unable to feed a through ball into the path of his teammates.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 44:27",
+      "position_sec": 2667.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) gives away a foul for a clumsy challenge. Referee [REFEREE] saw the whole situation. [TEAM] are awarded a free kick. Let's see what they create from this.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 45:18",
+      "position_sec": 2718.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) gets in a good position to shoot just outside the box after a nice pass, but his effort is unintentionally blocked by one of his teammate.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 45:40",
+      "position_sec": 2740.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) sees his long-range effort blocked. The referee and his assistant both point at the corner flag. [TEAM] will have an opportunity to threaten the opposition's goal.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 45:51",
+      "position_sec": 2751.0,
+      "label": "corner",
+      "caption": "[PLAYER] ([TEAM]) takes the corner with a short pass.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 46:03",
+      "position_sec": 2763.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) attempts to find the head of one of his teammates with a promising cross into the box, but a defender outjumps the attackers and averts the threat.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 46:24",
+      "position_sec": 2784.0,
+      "label": "whistle",
+      "caption": "The referee blows his whistle to end the first half and the players are now heading to their respective dressing rooms.",
+      "important": true
+    },
+    {
+      "source": "GroundTruth",
+      "half": "1",
+      "gameTime": "1 - 46:59",
+      "position_sec": 2819.0,
+      "label": "",
+      "caption": "Today's clash hasn't been that attractive up to now, but it hasn't been a total borefest. There have been a few nice movements for both sides. [TEAM] dominated the opening period and easily created the most chances. The home players have grown in confidence and started to string some passes together. The visiting side have relied on their defence and counter-attacks.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 00:00",
+      "position_sec": 0.0,
+      "label": "time",
+      "caption": "Fourth official shows 1 min. of added time.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 00:01",
+      "position_sec": 1.0,
+      "label": "whistle",
+      "caption": "The second half has just started.",
+      "important": true
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 00:44",
+      "position_sec": 44.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) deprives his opponent of the ball, but the referee blows his whistle for a foul. He's not happy with the decision!",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 01:11",
+      "position_sec": 71.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) produces a quality cross into the box, but the opposition's defence intercepts the ball and spanks it away.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 03:23",
+      "position_sec": 203.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) commits a rough foul. [REFEREE] stops the game and makes a call. That's a free kick to [TEAM].",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 03:41",
+      "position_sec": 221.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) takes a short free kick.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 03:47",
+      "position_sec": 227.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) crosses into the box from near the side line, but he doesn't connect as he wanted and it's cleared by the well-organized defence.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 04:17",
+      "position_sec": 257.0,
+      "label": "",
+      "caption": "A pass from [PLAYER] ([TEAM]) is intercepted by [PLAYER] and the move breaks down.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 05:44",
+      "position_sec": 344.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) flights in the cross, but the defender is alert and clears to safety. The linesman makes the right call and [TEAM] will have a corner.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 05:58",
+      "position_sec": 358.0,
+      "label": "corner",
+      "caption": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 06:12",
+      "position_sec": 372.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) strikes the rebound, but it goes well over the bar.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 07:38",
+      "position_sec": 458.0,
+      "label": "",
+      "caption": "A crossfield pass from [PLAYER] ([TEAM]) fails to find any of his teammates.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 08:28",
+      "position_sec": 508.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 08:48",
+      "position_sec": 528.0,
+      "label": "",
+      "caption": "[PLAYER] makes a save to deny the long-range effort from [PLAYER] ([TEAM]) towards the middle of the goal.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 09:53",
+      "position_sec": 593.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) sends a pass into the box, but his attempt is thwarted and cleared. Now [TEAM] have a corner.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 10:20",
+      "position_sec": 620.0,
+      "label": "corner",
+      "caption": "[PLAYER] ([TEAM]) swings in the corner, but it's comfortably cleared away.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 12:00",
+      "position_sec": 720.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) is offside and the linesman raises his flag.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 12:49",
+      "position_sec": 769.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) finds himself beyond the last defender, but the game is stopped by the referee after the linesman signals for offside.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 14:08",
+      "position_sec": 848.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) attempts to find some of his teammates with a dangerous pass from the edge of the box. The opponent's defence, however, intercepts the effort and clears the ball to safety.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 15:36",
+      "position_sec": 936.0,
+      "label": "substitution",
+      "caption": "The referee allows time for a substitution. [PLAYER] will be replaced by [PLAYER] ([TEAM]).",
+      "important": true
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 16:41",
+      "position_sec": 1001.0,
+      "label": "",
+      "caption": "[REFEREE] blows his whistle for a foul after [PLAYER] ([TEAM]) hacks down one of his opponents.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 17:28",
+      "position_sec": 1048.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) darts into the penalty area to latch on to a pass, and he unleashes a low drive towards the middle of the net, but [PLAYER] is alert and denies him. [TEAM] have been awarded a corner kick. The referee and one of his assistants both point at the corner flag.",
+      "important": true
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 19:03",
+      "position_sec": 1143.0,
+      "label": "corner",
+      "caption": "The corner from [PLAYER] ([TEAM]) is cleared away by the defence.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 19:22",
+      "position_sec": 1162.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) slides a pass forward, but one of the defenders cuts it out. [TEAM] force their opponents to concede a corner.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 19:45",
+      "position_sec": 1185.0,
+      "label": "corner",
+      "caption": "[PLAYER] ([TEAM]) whips in the corner, but one of the defending players gets a head on it and intercepts.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 20:08",
+      "position_sec": 1208.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM])'s poor effort is easily saved by [PLAYER]. He connects well with a cross, but mistimes it a little, and it heads towards the middle of the target and straight into the grateful hands of the goalkeeper.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 21:14",
+      "position_sec": 1274.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) sends a quick through ball into space for his teammate who is lurking close to the offside line, but one of the defenders intercepts and clears the danger.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 21:29",
+      "position_sec": 1289.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) is adjudged to have been offside when making his run.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 22:48",
+      "position_sec": 1368.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) makes a slide tackle, but referee [REFEREE] blows for a foul. Free kick. [TEAM] will probably just try to cross the ball in from here.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 23:10",
+      "position_sec": 1390.0,
+      "label": "",
+      "caption": "A poorly executed mid-range free kick by [PLAYER] ([TEAM]) as he fails to deliver a decent cross.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 23:35",
+      "position_sec": 1415.0,
+      "label": "",
+      "caption": "The linesman raises his flag for offside before [PLAYER] ([TEAM]) heads on.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 24:45",
+      "position_sec": 1485.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) trips an opposition player and [REFEREE] signals a foul.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 25:17",
+      "position_sec": 1517.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) goes on a solo run, but he fails to create a chance as an opposition player blocks him. [TEAM] force a corner. They send men into the box.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 25:34",
+      "position_sec": 1534.0,
+      "label": "corner",
+      "caption": "The resulting corner, taken by [PLAYER] ([TEAM]), comes to nothing.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 26:50",
+      "position_sec": 1610.0,
+      "label": "injury",
+      "caption": "[PLAYER] ([TEAM]) is clearly asking for some medical attention with his painful gestures. The extent of his injury is yet to be discovered.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 26:58",
+      "position_sec": 1618.0,
+      "label": "substitution",
+      "caption": "Here comes a substitution. [PLAYER] ([TEAM]) is brought on as a substitute for [PLAYER].",
+      "important": true
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 27:30",
+      "position_sec": 1650.0,
+      "label": "substitution",
+      "caption": "[COACH] has decided to make a change. [PLAYER] ([TEAM]) replaces [PLAYER].",
+      "important": true
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 27:56",
+      "position_sec": 1676.0,
+      "label": "substitution",
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) comes onto the pitch for [PLAYER].",
+      "important": true
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 28:58",
+      "position_sec": 1738.0,
+      "label": "substitution",
+      "caption": "[COACH] is forced to make a change. [PLAYER] is unable to continue due to injury, [PLAYER] ([TEAM]) comes on.",
+      "important": true
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 30:10",
+      "position_sec": 1810.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) is adjudged offside.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 30:47",
+      "position_sec": 1847.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) delivers a long ball, but it lacks enough power to reach his teammates and is intercepted by one of the defenders. [TEAM] force a corner. Their opponents will face another attacking threat.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 31:13",
+      "position_sec": 1873.0,
+      "label": "corner",
+      "caption": "[PLAYER] ([TEAM]) takes the corner but it's cleared.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 33:47",
+      "position_sec": 2027.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) sends a long ball across the pitch, but it misses its target.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 34:34",
+      "position_sec": 2074.0,
+      "label": "",
+      "caption": "It looks like [PLAYER] ([TEAM]) saw red with that tackle. [REFEREE] won't tolerate such behaviour on the pitch and blows for a foul.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 34:54",
+      "position_sec": 2094.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) fails to send a pass into the box as his effort is cut out. [TEAM] have a corner.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 35:15",
+      "position_sec": 2115.0,
+      "label": "corner",
+      "caption": "[PLAYER] ([TEAM]) decides to take a short corner instead of crossing into the box.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 36:30",
+      "position_sec": 2190.0,
+      "label": "",
+      "caption": "[REFEREE] blows his whistle after [PLAYER] ([TEAM]) brings one of his opponents down with a strong tackle.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 36:58",
+      "position_sec": 2218.0,
+      "label": "soccer-ball-own",
+      "caption": "What a bad luck! [PLAYER] ([TEAM]) got in the way of a pass and unintentionally sent the ball past his own goalkeeper. The score is 1:1.",
+      "important": true
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 38:30",
+      "position_sec": 2310.0,
+      "label": "",
+      "caption": "[PLAYER] makes a superb save to deny a header which was nodded by [PLAYER] ([TEAM]) after a cross from the side.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 38:57",
+      "position_sec": 2337.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) receives a brilliant pass and wastes a big opportunity as his shot from inside the penalty area flies narrowly wide of the left post.",
+      "important": true
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 41:39",
+      "position_sec": 2499.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) makes a reckless foul in order to win the ball from his opponent. [REFEREE] has a clear sight of it and blows his whistle.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 42:45",
+      "position_sec": 2565.0,
+      "label": "",
+      "caption": "[PLAYER] doesn't have to worry about this one. [PLAYER] plays a pass into the feet of [PLAYER] ([TEAM]), who is unable to find the target as his effort from inside the box goes high over the bar.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 43:39",
+      "position_sec": 2619.0,
+      "label": "",
+      "caption": "A neat pass is well received by [PLAYER] ([TEAM]), who is lurking on the edge of the box and strikes the ball towards the middle of the target. The goalkeeper makes a decent save to block his shot.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 44:28",
+      "position_sec": 2668.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) is flagged for offside.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 44:57",
+      "position_sec": 2697.0,
+      "label": "substitution",
+      "caption": "Substitution. [PLAYER] leaves the pitch and is replaced by [PLAYER] ([TEAM]).",
+      "important": true
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 46:11",
+      "position_sec": 2771.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) makes a rough challenge and [REFEREE] blows his whistle for a foul. It's a free kick to [TEAM], but they probably won't attempt a direct shot on goal from here.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 46:19",
+      "position_sec": 2779.0,
+      "label": "",
+      "caption": "The resulting set piece, sent into the penalty area by [PLAYER] ([TEAM]), was easily dealt with by one of the defenders.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 47:15",
+      "position_sec": 2835.0,
+      "label": "",
+      "caption": "Flag up against [PLAYER] ([TEAM]). He had space to move into behind the defence, but he went too soon.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 48:50",
+      "position_sec": 2930.0,
+      "label": "",
+      "caption": "[PLAYER] ([TEAM]) dinks a cross into the box in an attempt to find one of his teammates, but the defence manages to clear.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 49:58",
+      "position_sec": 2998.0,
+      "label": "y-card",
+      "caption": "This yellow card was deserved. The tackle by [PLAYER] ([TEAM]) was quite harsh and [REFEREE] didn't hesitate to show him a yellow card.",
+      "important": true
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 50:30",
+      "position_sec": 3030.0,
+      "label": "whistle",
+      "caption": "Nothing more will happen in this game as the referee blows for full time.",
+      "important": true
+    },
+    {
+      "source": "GroundTruth",
+      "half": "2",
+      "gameTime": "2 - 50:59",
+      "position_sec": 3059.0,
+      "label": "",
+      "caption": "We saw a few chances and nice plays, but the overall impression of the game is uninspiring and not hugely entertaining. A very even game was seen on the pitch today. Both sides tried to combine well and to keep the ball at their feet.",
+      "important": false
+    },
+    {
+      "source": "GroundTruth",
+      "half": "3",
+      "gameTime": "3 - 00:00",
+      "position_sec": 0.0,
+      "label": "time",
+      "caption": "5 additional min. will be played.",
+      "important": false
+    }
+  ],
+  "baidu_predictions": [
+    {
+      "source": "Baidu_DeLTA",
+      "half": "1",
+      "gameTime": "1 - 09:01",
+      "position_sec": 541.0,
+      "label": "",
+      "confidence": 0.7684,
+      "caption": "[PLAYER] ([TEAM]) receives a good pass just outside the box, unleashes a strike from a promising position, but the shot is blocked by the defender. The referee signals a corner kick to [TEAM]."
+    },
+    {
+      "source": "Baidu_DeLTA",
+      "half": "1",
+      "gameTime": "1 - 09:42",
+      "position_sec": 582.0,
+      "label": "",
+      "confidence": 0.7447,
+      "caption": "[PLAYER] ([TEAM]) takes the corner but it's cleared."
+    },
+    {
+      "source": "Baidu_DeLTA",
+      "half": "2",
+      "gameTime": "2 - 05:36",
+      "position_sec": 336.0,
+      "label": "",
+      "confidence": 0.738,
+      "caption": "[PLAYER] ([TEAM]) takes the corner but it's cleared."
+    },
+    {
+      "source": "Baidu_DeLTA",
+      "half": "2",
+      "gameTime": "2 - 09:57",
+      "position_sec": 597.0,
+      "label": "",
+      "confidence": 0.7559,
+      "caption": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+    },
+    {
+      "source": "Baidu_DeLTA",
+      "half": "2",
+      "gameTime": "2 - 15:45",
+      "position_sec": 945.0,
+      "label": "substitution",
+      "confidence": 0.804,
+      "caption": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+    },
+    {
+      "source": "Baidu_DeLTA",
+      "half": "2",
+      "gameTime": "2 - 19:09",
+      "position_sec": 1149.0,
+      "label": "",
+      "confidence": 0.7586,
+      "caption": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and [TEAM] manage to earn a corner."
+    },
+    {
+      "source": "Baidu_DeLTA",
+      "half": "2",
+      "gameTime": "2 - 24:59",
+      "position_sec": 1499.0,
+      "label": "",
+      "confidence": 0.7018,
+      "caption": "[PLAYER] ([TEAM]) is first to the rebound but his shot is blocked. Wow, what an escape there for the opposition. [TEAM] win a corner."
+    },
+    {
+      "source": "Baidu_DeLTA",
+      "half": "2",
+      "gameTime": "2 - 34:50",
+      "position_sec": 2090.0,
+      "label": "",
+      "confidence": 0.747,
+      "caption": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+    },
+    {
+      "source": "Baidu_DeLTA",
+      "half": "2",
+      "gameTime": "2 - 42:38",
+      "position_sec": 2558.0,
+      "label": "",
+      "confidence": 0.7121,
+      "caption": "[PLAYER] ([TEAM]) is unlucky with a low drive from the edge of the box. A decent save by [PLAYER] stops the ball from hitting the middle of the net."
+    },
+    {
+      "source": "Baidu_DeLTA",
+      "half": "2",
+      "gameTime": "2 - 50:03",
+      "position_sec": 3003.0,
+      "label": "y-card",
+      "confidence": 0.7292,
+      "caption": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+    }
+  ],
+  "e2e_predictions": [
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 00:35",
+      "position_sec": 35.0,
+      "label": "Shots on target",
+      "confidence": 0.4631,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 01:19",
+      "position_sec": 79.0,
+      "label": "Shots on target",
+      "confidence": 0.4335,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 02:09",
+      "position_sec": 129.0,
+      "label": "Shots on target",
+      "confidence": 0.4472,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 02:45",
+      "position_sec": 165.0,
+      "label": "Shots on target",
+      "confidence": 0.4609,
+      "caption": "The referee blows his whistle to signal the start of the second half."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 03:01",
+      "position_sec": 181.0,
+      "label": "Shots on target",
+      "confidence": 0.4276,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 03:41",
+      "position_sec": 221.0,
+      "label": "Shots on target",
+      "confidence": 0.4648,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 04:45",
+      "position_sec": 285.0,
+      "label": "Shots on target",
+      "confidence": 0.4508,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 05:31",
+      "position_sec": 331.0,
+      "label": "Shots on target",
+      "confidence": 0.4474,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 06:21",
+      "position_sec": 381.0,
+      "label": "Shots on target",
+      "confidence": 0.3971,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 06:41",
+      "position_sec": 401.0,
+      "label": "Shots on target",
+      "confidence": 0.4576,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 07:07",
+      "position_sec": 427.0,
+      "label": "Shots on target",
+      "confidence": 0.4465,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 07:49",
+      "position_sec": 469.0,
+      "label": "Shots on target",
+      "confidence": 0.449,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 08:11",
+      "position_sec": 491.0,
+      "label": "Shots on target",
+      "confidence": 0.4638,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 09:17",
+      "position_sec": 557.0,
+      "label": "Corner",
+      "confidence": 0.3443,
+      "caption": "The resulting corner from [PLAYER] ([TEAM]) is cleared."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 09:35",
+      "position_sec": 575.0,
+      "label": "Corner",
+      "confidence": 0.345,
+      "caption": "The resulting corner from [PLAYER] ([TEAM]) is cleared."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 09:55",
+      "position_sec": 595.0,
+      "label": "Corner",
+      "confidence": 0.3456,
+      "caption": "The resulting corner from [PLAYER] ([TEAM]) is cleared."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 10:21",
+      "position_sec": 621.0,
+      "label": "Shots on target",
+      "confidence": 0.3734,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 11:11",
+      "position_sec": 671.0,
+      "label": "Shots on target",
+      "confidence": 0.4519,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 12:13",
+      "position_sec": 733.0,
+      "label": "Shots on target",
+      "confidence": 0.4409,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 12:47",
+      "position_sec": 767.0,
+      "label": "Shots on target",
+      "confidence": 0.4541,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 13:37",
+      "position_sec": 817.0,
+      "label": "Shots on target",
+      "confidence": 0.4548,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 14:01",
+      "position_sec": 841.0,
+      "label": "Shots on target",
+      "confidence": 0.4552,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 15:17",
+      "position_sec": 917.0,
+      "label": "Shots on target",
+      "confidence": 0.4355,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 16:03",
+      "position_sec": 963.0,
+      "label": "Shots on target",
+      "confidence": 0.4429,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 16:43",
+      "position_sec": 1003.0,
+      "label": "Shots on target",
+      "confidence": 0.4468,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 17:05",
+      "position_sec": 1025.0,
+      "label": "Shots on target",
+      "confidence": 0.4472,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 17:45",
+      "position_sec": 1065.0,
+      "label": "Shots on target",
+      "confidence": 0.4348,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 18:01",
+      "position_sec": 1081.0,
+      "label": "Shots on target",
+      "confidence": 0.4914,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 18:39",
+      "position_sec": 1119.0,
+      "label": "Shots on target",
+      "confidence": 0.4368,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 19:33",
+      "position_sec": 1173.0,
+      "label": "Shots on target",
+      "confidence": 0.4693,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 20:07",
+      "position_sec": 1207.0,
+      "label": "Shots on target",
+      "confidence": 0.4653,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 20:31",
+      "position_sec": 1231.0,
+      "label": "Shots on target",
+      "confidence": 0.437,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 21:15",
+      "position_sec": 1275.0,
+      "label": "Shots on target",
+      "confidence": 0.4568,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 21:53",
+      "position_sec": 1313.0,
+      "label": "Shots on target",
+      "confidence": 0.4142,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 23:05",
+      "position_sec": 1385.0,
+      "label": "Shots on target",
+      "confidence": 0.4394,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 23:23",
+      "position_sec": 1403.0,
+      "label": "Shots on target",
+      "confidence": 0.4141,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 23:43",
+      "position_sec": 1423.0,
+      "label": "Shots on target",
+      "confidence": 0.4142,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 24:21",
+      "position_sec": 1461.0,
+      "label": "Shots on target",
+      "confidence": 0.3789,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 25:29",
+      "position_sec": 1529.0,
+      "label": "Shots on target",
+      "confidence": 0.4486,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 26:21",
+      "position_sec": 1581.0,
+      "label": "Shots on target",
+      "confidence": 0.4542,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 26:59",
+      "position_sec": 1619.0,
+      "label": "Shots on target",
+      "confidence": 0.4586,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 28:01",
+      "position_sec": 1681.0,
+      "label": "Shots on target",
+      "confidence": 0.4539,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 28:43",
+      "position_sec": 1723.0,
+      "label": "Shots on target",
+      "confidence": 0.456,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 29:01",
+      "position_sec": 1741.0,
+      "label": "Shots on target",
+      "confidence": 0.487,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 29:27",
+      "position_sec": 1767.0,
+      "label": "Shots on target",
+      "confidence": 0.4409,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 29:55",
+      "position_sec": 1795.0,
+      "label": "Shots on target",
+      "confidence": 0.395,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 30:15",
+      "position_sec": 1815.0,
+      "label": "Goal",
+      "confidence": 0.4638,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 30:43",
+      "position_sec": 1843.0,
+      "label": "Goal",
+      "confidence": 0.4843,
+      "caption": "Goal! [PLAYER] ([TEAM]) was in the right place at the right time to pounce on the rebound"
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 31:39",
+      "position_sec": 1899.0,
+      "label": "Shots on target",
+      "confidence": 0.3678,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 31:55",
+      "position_sec": 1915.0,
+      "label": "Shots on target",
+      "confidence": 0.4135,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 32:15",
+      "position_sec": 1935.0,
+      "label": "Shots on target",
+      "confidence": 0.4442,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 33:01",
+      "position_sec": 1981.0,
+      "label": "Shots on target",
+      "confidence": 0.4426,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 33:17",
+      "position_sec": 1997.0,
+      "label": "Shots on target",
+      "confidence": 0.4498,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 33:37",
+      "position_sec": 2017.0,
+      "label": "Shots on target",
+      "confidence": 0.4313,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 34:09",
+      "position_sec": 2049.0,
+      "label": "Shots on target",
+      "confidence": 0.4627,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 34:37",
+      "position_sec": 2077.0,
+      "label": "Shots on target",
+      "confidence": 0.4704,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 35:31",
+      "position_sec": 2131.0,
+      "label": "Shots on target",
+      "confidence": 0.4272,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 36:07",
+      "position_sec": 2167.0,
+      "label": "Shots on target",
+      "confidence": 0.4088,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 36:39",
+      "position_sec": 2199.0,
+      "label": "Shots on target",
+      "confidence": 0.3421,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 37:03",
+      "position_sec": 2223.0,
+      "label": "Shots on target",
+      "confidence": 0.2834,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 38:01",
+      "position_sec": 2281.0,
+      "label": "Shots on target",
+      "confidence": 0.4514,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 38:27",
+      "position_sec": 2307.0,
+      "label": "Shots on target",
+      "confidence": 0.4462,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 38:53",
+      "position_sec": 2333.0,
+      "label": "Shots on target",
+      "confidence": 0.474,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 39:25",
+      "position_sec": 2365.0,
+      "label": "Shots on target",
+      "confidence": 0.4309,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 40:31",
+      "position_sec": 2431.0,
+      "label": "Shots on target",
+      "confidence": 0.4375,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 41:21",
+      "position_sec": 2481.0,
+      "label": "Shots on target",
+      "confidence": 0.4356,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 41:51",
+      "position_sec": 2511.0,
+      "label": "Shots on target",
+      "confidence": 0.4198,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 42:55",
+      "position_sec": 2575.0,
+      "label": "Shots on target",
+      "confidence": 0.3666,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 43:51",
+      "position_sec": 2631.0,
+      "label": "Shots on target",
+      "confidence": 0.4298,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 44:41",
+      "position_sec": 2681.0,
+      "label": "Shots on target",
+      "confidence": 0.4666,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 45:17",
+      "position_sec": 2717.0,
+      "label": "Shots on target",
+      "confidence": 0.4425,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "1",
+      "gameTime": "1 - 46:19",
+      "position_sec": 2779.0,
+      "label": "Shots on target",
+      "confidence": 0.4284,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 00:15",
+      "position_sec": 15.0,
+      "label": "Kick-off",
+      "confidence": 0.5964,
+      "caption": "The whistle blows and [REFEREE] starts the second half."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 00:41",
+      "position_sec": 41.0,
+      "label": "Shots on target",
+      "confidence": 0.4434,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 01:23",
+      "position_sec": 83.0,
+      "label": "Shots on target",
+      "confidence": 0.4265,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 02:11",
+      "position_sec": 131.0,
+      "label": "Shots on target",
+      "confidence": 0.4486,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 02:45",
+      "position_sec": 165.0,
+      "label": "Shots on target",
+      "confidence": 0.4448,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 03:01",
+      "position_sec": 181.0,
+      "label": "Shots on target",
+      "confidence": 0.3936,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 03:53",
+      "position_sec": 233.0,
+      "label": "Shots on target",
+      "confidence": 0.3688,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 04:43",
+      "position_sec": 283.0,
+      "label": "Shots on target",
+      "confidence": 0.4327,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 05:17",
+      "position_sec": 317.0,
+      "label": "Shots on target",
+      "confidence": 0.3661,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 05:51",
+      "position_sec": 351.0,
+      "label": "Shots on target",
+      "confidence": 0.3478,
+      "caption": "The resulting corner from [PLAYER] ([TEAM]) is cleared by the opposition's defence."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 07:03",
+      "position_sec": 423.0,
+      "label": "Shots on target",
+      "confidence": 0.4299,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 07:33",
+      "position_sec": 453.0,
+      "label": "Shots on target",
+      "confidence": 0.4539,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 08:39",
+      "position_sec": 519.0,
+      "label": "Shots on target",
+      "confidence": 0.4689,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 09:07",
+      "position_sec": 547.0,
+      "label": "Shots on target",
+      "confidence": 0.4509,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 09:51",
+      "position_sec": 591.0,
+      "label": "Shots on target",
+      "confidence": 0.3628,
+      "caption": "The resulting corner from [PLAYER] ([TEAM]) is cleared."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 10:11",
+      "position_sec": 611.0,
+      "label": "Corner",
+      "confidence": 0.3836,
+      "caption": "The resulting corner from [PLAYER] ([TEAM]) is cleared."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 11:23",
+      "position_sec": 683.0,
+      "label": "Shots on target",
+      "confidence": 0.4241,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 11:43",
+      "position_sec": 703.0,
+      "label": "Shots on target",
+      "confidence": 0.4435,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 12:07",
+      "position_sec": 727.0,
+      "label": "Shots on target",
+      "confidence": 0.4477,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 12:55",
+      "position_sec": 775.0,
+      "label": "Shots on target",
+      "confidence": 0.4635,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 13:51",
+      "position_sec": 831.0,
+      "label": "Shots on target",
+      "confidence": 0.4547,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 14:31",
+      "position_sec": 871.0,
+      "label": "Shots on target",
+      "confidence": 0.4457,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 15:13",
+      "position_sec": 913.0,
+      "label": "Shots on target",
+      "confidence": 0.3947,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 15:45",
+      "position_sec": 945.0,
+      "label": "Substitution",
+      "confidence": 0.3908,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 17:15",
+      "position_sec": 1035.0,
+      "label": "Shots on target",
+      "confidence": 0.4518,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 18:25",
+      "position_sec": 1105.0,
+      "label": "Corner",
+      "confidence": 0.3583,
+      "caption": "The resulting corner from [PLAYER] ([TEAM]) is cleared."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 19:29",
+      "position_sec": 1169.0,
+      "label": "Shots on target",
+      "confidence": 0.3766,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 19:47",
+      "position_sec": 1187.0,
+      "label": "Shots on target",
+      "confidence": 0.3566,
+      "caption": "The resulting corner from [PLAYER] ([TEAM]) is cleared."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 20:25",
+      "position_sec": 1225.0,
+      "label": "Shots on target",
+      "confidence": 0.3435,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 22:07",
+      "position_sec": 1327.0,
+      "label": "Shots on target",
+      "confidence": 0.4178,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 22:33",
+      "position_sec": 1353.0,
+      "label": "Shots on target",
+      "confidence": 0.4113,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 23:53",
+      "position_sec": 1433.0,
+      "label": "Shots on target",
+      "confidence": 0.4653,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 24:37",
+      "position_sec": 1477.0,
+      "label": "Shots on target",
+      "confidence": 0.3984,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 25:05",
+      "position_sec": 1505.0,
+      "label": "Shots on target",
+      "confidence": 0.4161,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 25:31",
+      "position_sec": 1531.0,
+      "label": "Shots on target",
+      "confidence": 0.3497,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 25:53",
+      "position_sec": 1553.0,
+      "label": "Shots on target",
+      "confidence": 0.3592,
+      "caption": "The resulting corner from [PLAYER] ([TEAM]) is cleared."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 26:37",
+      "position_sec": 1597.0,
+      "label": "Shots on target",
+      "confidence": 0.3244,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 26:55",
+      "position_sec": 1615.0,
+      "label": "Substitution",
+      "confidence": 0.309,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 27:37",
+      "position_sec": 1657.0,
+      "label": "Substitution",
+      "confidence": 0.4716,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 28:27",
+      "position_sec": 1707.0,
+      "label": "Substitution",
+      "confidence": 0.3151,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 28:43",
+      "position_sec": 1723.0,
+      "label": "Substitution",
+      "confidence": 0.2953,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 29:15",
+      "position_sec": 1755.0,
+      "label": "Substitution",
+      "confidence": 0.3242,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 30:35",
+      "position_sec": 1835.0,
+      "label": "Shots on target",
+      "confidence": 0.4308,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 30:55",
+      "position_sec": 1855.0,
+      "label": "Shots on target",
+      "confidence": 0.4599,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 31:33",
+      "position_sec": 1893.0,
+      "label": "Shots on target",
+      "confidence": 0.3572,
+      "caption": "The resulting corner from [PLAYER] ([TEAM]) is cleared."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 32:07",
+      "position_sec": 1927.0,
+      "label": "Corner",
+      "confidence": 0.3718,
+      "caption": "The resulting corner from [PLAYER] ([TEAM]) is cleared."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 32:57",
+      "position_sec": 1977.0,
+      "label": "Shots on target",
+      "confidence": 0.4202,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 33:35",
+      "position_sec": 2015.0,
+      "label": "Shots on target",
+      "confidence": 0.4649,
+      "caption": "The referee blows his whistle to signal the start of the second half."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 34:19",
+      "position_sec": 2059.0,
+      "label": "Shots on target",
+      "confidence": 0.45,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 35:27",
+      "position_sec": 2127.0,
+      "label": "Shots on target",
+      "confidence": 0.4394,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 35:51",
+      "position_sec": 2151.0,
+      "label": "Shots on target",
+      "confidence": 0.3249,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 36:09",
+      "position_sec": 2169.0,
+      "label": "Shots on target",
+      "confidence": 0.3299,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 36:41",
+      "position_sec": 2201.0,
+      "label": "Shots on target",
+      "confidence": 0.4068,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 37:05",
+      "position_sec": 2225.0,
+      "label": "Shots on target",
+      "confidence": 0.4452,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 37:51",
+      "position_sec": 2271.0,
+      "label": "Shots on target",
+      "confidence": 0.3961,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 39:23",
+      "position_sec": 2363.0,
+      "label": "Shots on target",
+      "confidence": 0.4568,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 39:43",
+      "position_sec": 2383.0,
+      "label": "Shots on target",
+      "confidence": 0.4123,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 39:59",
+      "position_sec": 2399.0,
+      "label": "Shots on target",
+      "confidence": 0.4066,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 40:35",
+      "position_sec": 2435.0,
+      "label": "Shots on target",
+      "confidence": 0.4267,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 41:09",
+      "position_sec": 2469.0,
+      "label": "Shots on target",
+      "confidence": 0.3082,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 41:55",
+      "position_sec": 2515.0,
+      "label": "Shots on target",
+      "confidence": 0.4417,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 42:51",
+      "position_sec": 2571.0,
+      "label": "Shots on target",
+      "confidence": 0.4667,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 43:25",
+      "position_sec": 2605.0,
+      "label": "Shots on target",
+      "confidence": 0.4453,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 43:43",
+      "position_sec": 2623.0,
+      "label": "Shots on target",
+      "confidence": 0.447,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 44:03",
+      "position_sec": 2643.0,
+      "label": "Shots on target",
+      "confidence": 0.4787,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 44:19",
+      "position_sec": 2659.0,
+      "label": "Shots on target",
+      "confidence": 0.4611,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 44:45",
+      "position_sec": 2685.0,
+      "label": "Shots on target",
+      "confidence": 0.4233,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 45:53",
+      "position_sec": 2753.0,
+      "label": "Goal",
+      "confidence": 0.3484,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 46:31",
+      "position_sec": 2791.0,
+      "label": "Shots on target",
+      "confidence": 0.3583,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 47:11",
+      "position_sec": 2831.0,
+      "label": "Shots on target",
+      "confidence": 0.4526,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 47:37",
+      "position_sec": 2857.0,
+      "label": "Shots on target",
+      "confidence": 0.491,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 48:03",
+      "position_sec": 2883.0,
+      "label": "Shots on target",
+      "confidence": 0.447,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 48:37",
+      "position_sec": 2917.0,
+      "label": "Shots on target",
+      "confidence": 0.4424,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 49:03",
+      "position_sec": 2943.0,
+      "label": "Shots on target",
+      "confidence": 0.4752,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 49:39",
+      "position_sec": 2979.0,
+      "label": "Shots on target",
+      "confidence": 0.415,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 50:33",
+      "position_sec": 3033.0,
+      "label": "Shots on target",
+      "confidence": 0.4587,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 51:19",
+      "position_sec": 3079.0,
+      "label": "Shots on target",
+      "confidence": 0.4471,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 51:41",
+      "position_sec": 3101.0,
+      "label": "Shots on target",
+      "confidence": 0.3841,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 51:59",
+      "position_sec": 3119.0,
+      "label": "Shots on target",
+      "confidence": 0.3208,
+      "caption": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+    },
+    {
+      "source": "E2E_DeLTA_v4",
+      "half": "2",
+      "gameTime": "2 - 52:21",
+      "position_sec": 3141.0,
+      "label": "Shots on target",
+      "confidence": 0.2924,
+      "caption": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+    }
+  ]
+}

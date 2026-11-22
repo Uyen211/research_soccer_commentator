@@ -1,0 +1,141 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2016-10-02 - 21-45 AS Roma 2 - 1 Inter",
+    "predictions": [
+        {
+            "gameTime": "1 - 00:32",
+            "label": "",
+            "position": "32000",
+            "half": "1",
+            "confidence": "0.7007",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 01:54",
+            "label": "",
+            "position": "114000",
+            "half": "1",
+            "confidence": "0.7555",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 11:32",
+            "label": "",
+            "position": "692000",
+            "half": "1",
+            "confidence": "0.7524",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared. The referee points to the corner flag and [TEAM] will take a corner."
+        },
+        {
+            "gameTime": "1 - 21:29",
+            "label": "",
+            "position": "1289000",
+            "half": "1",
+            "confidence": "0.7494",
+            "comment": "[PLAYER] ([TEAM]) receives a good pass just outside the box, unleashes a strike from a promising position, but the shot is blocked by the defender. The referee signals a corner kick to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 21:46",
+            "label": "",
+            "position": "1306000",
+            "half": "1",
+            "confidence": "0.7484",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared."
+        },
+        {
+            "gameTime": "1 - 29:40",
+            "label": "",
+            "position": "1780000",
+            "half": "1",
+            "confidence": "0.7192",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared. The referee signals a corner kick to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 31:22",
+            "label": "",
+            "position": "1882000",
+            "half": "1",
+            "confidence": "0.7671",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "1 - 36:06",
+            "label": "y-card",
+            "position": "2166000",
+            "half": "1",
+            "confidence": "0.7377",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "1 - 41:33",
+            "label": "",
+            "position": "2493000",
+            "half": "1",
+            "confidence": "0.7812",
+            "comment": "[PLAYER] ([TEAM]) receives a well-played pass inside the penalty area and shoots. He sends the ball into orbit."
+        },
+        {
+            "gameTime": "1 - 42:51",
+            "label": "",
+            "position": "2571000",
+            "half": "1",
+            "confidence": "0.7027",
+            "comment": "[PLAYER] ([TEAM]) gets on the end of a pass on the edge of the box but his shot is blocked."
+        },
+        {
+            "gameTime": "2 - 07:38",
+            "label": "",
+            "position": "458000",
+            "half": "2",
+            "confidence": "0.7784",
+            "comment": "[PLAYER] ([TEAM]) is first to the rebound but his shot is blocked. Wow, what an escape there for the opposition. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 14:23",
+            "label": "substitution",
+            "position": "863000",
+            "half": "2",
+            "confidence": "0.8448",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 15:07",
+            "label": "",
+            "position": "907000",
+            "half": "2",
+            "confidence": "0.7030",
+            "comment": "[PLAYER] ([TEAM]) is about to take a corner kick."
+        },
+        {
+            "gameTime": "2 - 16:36",
+            "label": "substitution",
+            "position": "996000",
+            "half": "2",
+            "confidence": "0.9052",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 24:33",
+            "label": "substitution",
+            "position": "1473000",
+            "half": "2",
+            "confidence": "0.8471",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 33:31",
+            "label": "substitution",
+            "position": "2011000",
+            "half": "2",
+            "confidence": "0.8465",
+            "comment": "Substitution. [PLAYER] leaves the pitch and is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 44:21",
+            "label": "substitution",
+            "position": "2661000",
+            "half": "2",
+            "confidence": "0.7529",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        }
+    ]
+}

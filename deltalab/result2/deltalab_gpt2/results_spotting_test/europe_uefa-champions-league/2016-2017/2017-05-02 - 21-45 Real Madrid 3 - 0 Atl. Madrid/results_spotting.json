@@ -1,0 +1,117 @@
+{
+    "UrlLocal": "europe_uefa-champions-league/2016-2017/2017-05-02 - 21-45 Real Madrid 3 - 0 Atl. Madrid",
+    "predictions": [
+        {
+            "gameTime": "1 - 06:18",
+            "label": "",
+            "position": "378000",
+            "half": "1",
+            "confidence": "0.7803"
+        },
+        {
+            "gameTime": "1 - 08:34",
+            "label": "",
+            "position": "514000",
+            "half": "1",
+            "confidence": "0.7602"
+        },
+        {
+            "gameTime": "1 - 14:20",
+            "label": "",
+            "position": "860000",
+            "half": "1",
+            "confidence": "0.7644"
+        },
+        {
+            "gameTime": "1 - 14:56",
+            "label": "",
+            "position": "896000",
+            "half": "1",
+            "confidence": "0.7090"
+        },
+        {
+            "gameTime": "1 - 17:26",
+            "label": "",
+            "position": "1046000",
+            "half": "1",
+            "confidence": "0.7288"
+        },
+        {
+            "gameTime": "1 - 21:29",
+            "label": "",
+            "position": "1289000",
+            "half": "1",
+            "confidence": "0.7359"
+        },
+        {
+            "gameTime": "1 - 23:23",
+            "label": "",
+            "position": "1403000",
+            "half": "1",
+            "confidence": "0.7671"
+        },
+        {
+            "gameTime": "1 - 25:38",
+            "label": "y-card",
+            "position": "1538000",
+            "half": "1",
+            "confidence": "0.7365"
+        },
+        {
+            "gameTime": "1 - 44:15",
+            "label": "",
+            "position": "2655000",
+            "half": "1",
+            "confidence": "0.7312"
+        },
+        {
+            "gameTime": "2 - 03:05",
+            "label": "y-card",
+            "position": "185000",
+            "half": "2",
+            "confidence": "0.7448"
+        },
+        {
+            "gameTime": "2 - 05:39",
+            "label": "",
+            "position": "339000",
+            "half": "2",
+            "confidence": "0.7765"
+        },
+        {
+            "gameTime": "2 - 07:27",
+            "label": "y-card",
+            "position": "447000",
+            "half": "2",
+            "confidence": "0.7300"
+        },
+        {
+            "gameTime": "2 - 12:00",
+            "label": "substitution",
+            "position": "720000",
+            "half": "2",
+            "confidence": "0.8623"
+        },
+        {
+            "gameTime": "2 - 21:32",
+            "label": "",
+            "position": "1292000",
+            "half": "2",
+            "confidence": "0.7400"
+        },
+        {
+            "gameTime": "2 - 22:01",
+            "label": "substitution",
+            "position": "1321000",
+            "half": "2",
+            "confidence": "0.8579"
+        },
+        {
+            "gameTime": "2 - 32:12",
+            "label": "substitution",
+            "position": "1932000",
+            "half": "2",
+            "confidence": "0.8630"
+        }
+    ]
+}

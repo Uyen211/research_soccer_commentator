@@ -1,0 +1,124 @@
+{
+    "UrlLocal": "europe_uefa-champions-league/2014-2015/2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+    "predictions": [
+        {
+            "gameTime": "1 - 05:02",
+            "label": "y-card",
+            "position": "302000",
+            "half": "1",
+            "confidence": "0.7127"
+        },
+        {
+            "gameTime": "1 - 10:55",
+            "label": "",
+            "position": "655000",
+            "half": "1",
+            "confidence": "0.7673"
+        },
+        {
+            "gameTime": "1 - 12:01",
+            "label": "",
+            "position": "721000",
+            "half": "1",
+            "confidence": "0.7777"
+        },
+        {
+            "gameTime": "1 - 29:15",
+            "label": "",
+            "position": "1755000",
+            "half": "1",
+            "confidence": "0.7786"
+        },
+        {
+            "gameTime": "1 - 33:50",
+            "label": "",
+            "position": "2030000",
+            "half": "1",
+            "confidence": "0.7542"
+        },
+        {
+            "gameTime": "1 - 40:45",
+            "label": "",
+            "position": "2445000",
+            "half": "1",
+            "confidence": "0.7733"
+        },
+        {
+            "gameTime": "2 - 09:46",
+            "label": "",
+            "position": "586000",
+            "half": "2",
+            "confidence": "0.7813"
+        },
+        {
+            "gameTime": "2 - 11:29",
+            "label": "y-card",
+            "position": "689000",
+            "half": "2",
+            "confidence": "0.7283"
+        },
+        {
+            "gameTime": "2 - 15:12",
+            "label": "",
+            "position": "912000",
+            "half": "2",
+            "confidence": "0.7585"
+        },
+        {
+            "gameTime": "2 - 17:51",
+            "label": "substitution",
+            "position": "1071000",
+            "half": "2",
+            "confidence": "0.8357"
+        },
+        {
+            "gameTime": "2 - 18:17",
+            "label": "",
+            "position": "1097000",
+            "half": "2",
+            "confidence": "0.7093"
+        },
+        {
+            "gameTime": "2 - 18:57",
+            "label": "substitution",
+            "position": "1137000",
+            "half": "2",
+            "confidence": "0.8793"
+        },
+        {
+            "gameTime": "2 - 29:41",
+            "label": "y-card",
+            "position": "1781000",
+            "half": "2",
+            "confidence": "0.7337"
+        },
+        {
+            "gameTime": "2 - 32:45",
+            "label": "substitution",
+            "position": "1965000",
+            "half": "2",
+            "confidence": "0.7920"
+        },
+        {
+            "gameTime": "2 - 39:38",
+            "label": "y-card",
+            "position": "2378000",
+            "half": "2",
+            "confidence": "0.7378"
+        },
+        {
+            "gameTime": "2 - 40:22",
+            "label": "substitution",
+            "position": "2422000",
+            "half": "2",
+            "confidence": "0.8973"
+        },
+        {
+            "gameTime": "2 - 47:12",
+            "label": "y-card",
+            "position": "2832000",
+            "half": "2",
+            "confidence": "0.7311"
+        }
+    ]
+}

@@ -1,0 +1,152 @@
+{
+    "UrlLocal": "england_epl/2015-2016/2015-11-08 - 19-00 Arsenal 1 - 1 Tottenham",
+    "predictions": [
+        {
+            "gameTime": "1 - 07:52",
+            "label": "",
+            "position": "472000",
+            "half": "1",
+            "confidence": "0.7311"
+        },
+        {
+            "gameTime": "1 - 10:29",
+            "label": "y-card",
+            "position": "629000",
+            "half": "1",
+            "confidence": "0.7264"
+        },
+        {
+            "gameTime": "1 - 15:48",
+            "label": "",
+            "position": "948000",
+            "half": "1",
+            "confidence": "0.7341"
+        },
+        {
+            "gameTime": "1 - 18:50",
+            "label": "",
+            "position": "1130000",
+            "half": "1",
+            "confidence": "0.7511"
+        },
+        {
+            "gameTime": "1 - 44:12",
+            "label": "",
+            "position": "2652000",
+            "half": "1",
+            "confidence": "0.7122"
+        },
+        {
+            "gameTime": "2 - 02:55",
+            "label": "",
+            "position": "175000",
+            "half": "2",
+            "confidence": "0.7696"
+        },
+        {
+            "gameTime": "2 - 06:04",
+            "label": "",
+            "position": "364000",
+            "half": "2",
+            "confidence": "0.7630"
+        },
+        {
+            "gameTime": "2 - 08:48",
+            "label": "",
+            "position": "528000",
+            "half": "2",
+            "confidence": "0.7616"
+        },
+        {
+            "gameTime": "2 - 09:53",
+            "label": "y-card",
+            "position": "593000",
+            "half": "2",
+            "confidence": "0.7235"
+        },
+        {
+            "gameTime": "2 - 12:49",
+            "label": "",
+            "position": "769000",
+            "half": "2",
+            "confidence": "0.7055"
+        },
+        {
+            "gameTime": "2 - 14:12",
+            "label": "",
+            "position": "852000",
+            "half": "2",
+            "confidence": "0.7368"
+        },
+        {
+            "gameTime": "2 - 19:31",
+            "label": "",
+            "position": "1171000",
+            "half": "2",
+            "confidence": "0.7285"
+        },
+        {
+            "gameTime": "2 - 21:39",
+            "label": "",
+            "position": "1299000",
+            "half": "2",
+            "confidence": "0.7016"
+        },
+        {
+            "gameTime": "2 - 23:48",
+            "label": "",
+            "position": "1428000",
+            "half": "2",
+            "confidence": "0.7500"
+        },
+        {
+            "gameTime": "2 - 28:05",
+            "label": "substitution",
+            "position": "1685000",
+            "half": "2",
+            "confidence": "0.8022"
+        },
+        {
+            "gameTime": "2 - 29:40",
+            "label": "substitution",
+            "position": "1780000",
+            "half": "2",
+            "confidence": "0.7662"
+        },
+        {
+            "gameTime": "2 - 33:27",
+            "label": "",
+            "position": "2007000",
+            "half": "2",
+            "confidence": "0.8049"
+        },
+        {
+            "gameTime": "2 - 35:07",
+            "label": "",
+            "position": "2107000",
+            "half": "2",
+            "confidence": "0.7186"
+        },
+        {
+            "gameTime": "2 - 36:19",
+            "label": "substitution",
+            "position": "2179000",
+            "half": "2",
+            "confidence": "0.7661"
+        },
+        {
+            "gameTime": "2 - 37:52",
+            "label": "",
+            "position": "2272000",
+            "half": "2",
+            "confidence": "0.7302"
+        },
+        {
+            "gameTime": "2 - 38:19",
+            "label": "",
+            "position": "2299000",
+            "half": "2",
+            "confidence": "0.7408"
+        }
+    ]
+}

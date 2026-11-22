@@ -1,0 +1,96 @@
+{
+    "UrlLocal": "spain_laliga/2015-2016/2015-12-05 - 18-00 Real Madrid 4 - 1 Getafe",
+    "predictions": [
+        {
+            "gameTime": "1 - 05:14",
+            "label": "",
+            "position": "314000",
+            "half": "1",
+            "confidence": "0.7526"
+        },
+        {
+            "gameTime": "1 - 07:02",
+            "label": "",
+            "position": "422000",
+            "half": "1",
+            "confidence": "0.7031"
+        },
+        {
+            "gameTime": "1 - 08:08",
+            "label": "",
+            "position": "488000",
+            "half": "1",
+            "confidence": "0.7367"
+        },
+        {
+            "gameTime": "1 - 10:40",
+            "label": "",
+            "position": "640000",
+            "half": "1",
+            "confidence": "0.8091"
+        },
+        {
+            "gameTime": "1 - 22:56",
+            "label": "",
+            "position": "1376000",
+            "half": "1",
+            "confidence": "0.8154"
+        },
+        {
+            "gameTime": "1 - 27:24",
+            "label": "",
+            "position": "1644000",
+            "half": "1",
+            "confidence": "0.7002"
+        },
+        {
+            "gameTime": "2 - 16:52",
+            "label": "substitution",
+            "position": "1012000",
+            "half": "2",
+            "confidence": "0.8074"
+        },
+        {
+            "gameTime": "2 - 24:09",
+            "label": "",
+            "position": "1449000",
+            "half": "2",
+            "confidence": "0.7264"
+        },
+        {
+            "gameTime": "2 - 27:37",
+            "label": "",
+            "position": "1657000",
+            "half": "2",
+            "confidence": "0.7872"
+        },
+        {
+            "gameTime": "2 - 34:08",
+            "label": "substitution",
+            "position": "2048000",
+            "half": "2",
+            "confidence": "0.8269"
+        },
+        {
+            "gameTime": "2 - 34:49",
+            "label": "",
+            "position": "2089000",
+            "half": "2",
+            "confidence": "0.7051"
+        },
+        {
+            "gameTime": "2 - 39:52",
+            "label": "",
+            "position": "2392000",
+            "half": "2",
+            "confidence": "0.7307"
+        },
+        {
+            "gameTime": "2 - 41:31",
+            "label": "substitution",
+            "position": "2491000",
+            "half": "2",
+            "confidence": "0.7605"
+        }
+    ]
+}

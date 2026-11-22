@@ -1,0 +1,124 @@
+{
+    "UrlLocal": "germany_bundesliga/2015-2016/2015-11-08 - 17-30 Dortmund 3 - 2 Schalke",
+    "predictions": [
+        {
+            "gameTime": "1 - 01:26",
+            "label": "",
+            "position": "86000",
+            "half": "1",
+            "confidence": "0.7338"
+        },
+        {
+            "gameTime": "1 - 27:17",
+            "label": "",
+            "position": "1637000",
+            "half": "1",
+            "confidence": "0.7460"
+        },
+        {
+            "gameTime": "1 - 34:53",
+            "label": "",
+            "position": "2093000",
+            "half": "1",
+            "confidence": "0.7732"
+        },
+        {
+            "gameTime": "1 - 36:35",
+            "label": "",
+            "position": "2195000",
+            "half": "1",
+            "confidence": "0.7920"
+        },
+        {
+            "gameTime": "1 - 37:36",
+            "label": "y-card",
+            "position": "2256000",
+            "half": "1",
+            "confidence": "0.7064"
+        },
+        {
+            "gameTime": "1 - 42:09",
+            "label": "",
+            "position": "2529000",
+            "half": "1",
+            "confidence": "0.7836"
+        },
+        {
+            "gameTime": "2 - 10:09",
+            "label": "substitution",
+            "position": "609000",
+            "half": "2",
+            "confidence": "0.8438"
+        },
+        {
+            "gameTime": "2 - 13:43",
+            "label": "",
+            "position": "823000",
+            "half": "2",
+            "confidence": "0.7835"
+        },
+        {
+            "gameTime": "2 - 14:56",
+            "label": "y-card",
+            "position": "896000",
+            "half": "2",
+            "confidence": "0.7012"
+        },
+        {
+            "gameTime": "2 - 22:38",
+            "label": "",
+            "position": "1358000",
+            "half": "2",
+            "confidence": "0.8054"
+        },
+        {
+            "gameTime": "2 - 34:08",
+            "label": "",
+            "position": "2048000",
+            "half": "2",
+            "confidence": "0.7555"
+        },
+        {
+            "gameTime": "2 - 36:30",
+            "label": "y-card",
+            "position": "2190000",
+            "half": "2",
+            "confidence": "0.7746"
+        },
+        {
+            "gameTime": "2 - 37:09",
+            "label": "",
+            "position": "2229000",
+            "half": "2",
+            "confidence": "0.7779"
+        },
+        {
+            "gameTime": "2 - 41:08",
+            "label": "substitution",
+            "position": "2468000",
+            "half": "2",
+            "confidence": "0.8964"
+        },
+        {
+            "gameTime": "2 - 41:56",
+            "label": "",
+            "position": "2516000",
+            "half": "2",
+            "confidence": "0.7213"
+        },
+        {
+            "gameTime": "2 - 45:20",
+            "label": "y-card",
+            "position": "2720000",
+            "half": "2",
+            "confidence": "0.7218"
+        },
+        {
+            "gameTime": "2 - 48:07",
+            "label": "substitution",
+            "position": "2887000",
+            "half": "2",
+            "confidence": "0.7021"
+        }
+    ]
+}

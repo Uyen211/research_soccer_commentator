@@ -1,0 +1,131 @@
+{
+    "UrlLocal": "england_epl/2015-2016/2015-09-26 - 19-30 Newcastle Utd 2 - 2 Chelsea",
+    "predictions": [
+        {
+            "gameTime": "1 - 03:48",
+            "label": "",
+            "position": "228000",
+            "half": "1",
+            "confidence": "0.7233"
+        },
+        {
+            "gameTime": "1 - 27:46",
+            "label": "",
+            "position": "1666000",
+            "half": "1",
+            "confidence": "0.7153"
+        },
+        {
+            "gameTime": "1 - 30:27",
+            "label": "",
+            "position": "1827000",
+            "half": "1",
+            "confidence": "0.7235"
+        },
+        {
+            "gameTime": "1 - 33:10",
+            "label": "y-card",
+            "position": "1990000",
+            "half": "1",
+            "confidence": "0.7092"
+        },
+        {
+            "gameTime": "1 - 37:30",
+            "label": "",
+            "position": "2250000",
+            "half": "1",
+            "confidence": "0.7554"
+        },
+        {
+            "gameTime": "1 - 39:07",
+            "label": "",
+            "position": "2347000",
+            "half": "1",
+            "confidence": "0.7715"
+        },
+        {
+            "gameTime": "2 - 04:58",
+            "label": "",
+            "position": "298000",
+            "half": "2",
+            "confidence": "0.7124"
+        },
+        {
+            "gameTime": "2 - 07:57",
+            "label": "",
+            "position": "477000",
+            "half": "2",
+            "confidence": "0.7124"
+        },
+        {
+            "gameTime": "2 - 08:24",
+            "label": "substitution",
+            "position": "504000",
+            "half": "2",
+            "confidence": "0.7105"
+        },
+        {
+            "gameTime": "2 - 09:06",
+            "label": "",
+            "position": "546000",
+            "half": "2",
+            "confidence": "0.7842"
+        },
+        {
+            "gameTime": "2 - 23:32",
+            "label": "",
+            "position": "1412000",
+            "half": "2",
+            "confidence": "0.7375"
+        },
+        {
+            "gameTime": "2 - 25:53",
+            "label": "",
+            "position": "1553000",
+            "half": "2",
+            "confidence": "0.7714"
+        },
+        {
+            "gameTime": "2 - 27:52",
+            "label": "substitution",
+            "position": "1672000",
+            "half": "2",
+            "confidence": "0.8077"
+        },
+        {
+            "gameTime": "2 - 28:32",
+            "label": "",
+            "position": "1712000",
+            "half": "2",
+            "confidence": "0.7319"
+        },
+        {
+            "gameTime": "2 - 36:15",
+            "label": "",
+            "position": "2175000",
+            "half": "2",
+            "confidence": "0.7329"
+        },
+        {
+            "gameTime": "2 - 43:28",
+            "label": "",
+            "position": "2608000",
+            "half": "2",
+            "confidence": "0.7625"
+        },
+        {
+            "gameTime": "2 - 46:39",
+            "label": "substitution",
+            "position": "2799000",
+            "half": "2",
+            "confidence": "0.7174"
+        },
+        {
+            "gameTime": "2 - 51:51",
+            "label": "y-card",
+            "position": "3111000",
+            "half": "2",
+            "confidence": "0.7009"
+        }
+    ]
+}

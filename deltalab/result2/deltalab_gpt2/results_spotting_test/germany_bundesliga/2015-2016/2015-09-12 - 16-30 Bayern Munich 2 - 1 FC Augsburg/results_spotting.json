@@ -1,0 +1,68 @@
+{
+    "UrlLocal": "germany_bundesliga/2015-2016/2015-09-12 - 16-30 Bayern Munich 2 - 1 FC Augsburg",
+    "predictions": [
+        {
+            "gameTime": "1 - 27:42",
+            "label": "",
+            "position": "1662000",
+            "half": "1",
+            "confidence": "0.7394"
+        },
+        {
+            "gameTime": "2 - 06:33",
+            "label": "",
+            "position": "393000",
+            "half": "2",
+            "confidence": "0.7356"
+        },
+        {
+            "gameTime": "2 - 10:26",
+            "label": "substitution",
+            "position": "626000",
+            "half": "2",
+            "confidence": "0.8737"
+        },
+        {
+            "gameTime": "2 - 23:10",
+            "label": "",
+            "position": "1390000",
+            "half": "2",
+            "confidence": "0.7443"
+        },
+        {
+            "gameTime": "2 - 24:55",
+            "label": "substitution",
+            "position": "1495000",
+            "half": "2",
+            "confidence": "0.7487"
+        },
+        {
+            "gameTime": "2 - 30:52",
+            "label": "substitution",
+            "position": "1852000",
+            "half": "2",
+            "confidence": "0.8567"
+        },
+        {
+            "gameTime": "2 - 40:17",
+            "label": "",
+            "position": "2417000",
+            "half": "2",
+            "confidence": "0.7662"
+        },
+        {
+            "gameTime": "2 - 45:09",
+            "label": "substitution",
+            "position": "2709000",
+            "half": "2",
+            "confidence": "0.8724"
+        },
+        {
+            "gameTime": "2 - 46:48",
+            "label": "substitution",
+            "position": "2808000",
+            "half": "2",
+            "confidence": "0.8693"
+        }
+    ]
+}

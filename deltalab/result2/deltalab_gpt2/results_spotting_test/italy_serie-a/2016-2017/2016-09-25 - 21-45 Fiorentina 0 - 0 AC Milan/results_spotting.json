@@ -1,0 +1,138 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2016-09-25 - 21-45 Fiorentina 0 - 0 AC Milan",
+    "predictions": [
+        {
+            "gameTime": "1 - 02:27",
+            "label": "y-card",
+            "position": "147000",
+            "half": "1",
+            "confidence": "0.7617"
+        },
+        {
+            "gameTime": "1 - 04:07",
+            "label": "",
+            "position": "247000",
+            "half": "1",
+            "confidence": "0.7893"
+        },
+        {
+            "gameTime": "1 - 07:30",
+            "label": "",
+            "position": "450000",
+            "half": "1",
+            "confidence": "0.7793"
+        },
+        {
+            "gameTime": "1 - 10:31",
+            "label": "",
+            "position": "631000",
+            "half": "1",
+            "confidence": "0.7299"
+        },
+        {
+            "gameTime": "1 - 15:01",
+            "label": "",
+            "position": "901000",
+            "half": "1",
+            "confidence": "0.7559"
+        },
+        {
+            "gameTime": "1 - 23:02",
+            "label": "",
+            "position": "1382000",
+            "half": "1",
+            "confidence": "0.7481"
+        },
+        {
+            "gameTime": "2 - 08:02",
+            "label": "",
+            "position": "482000",
+            "half": "2",
+            "confidence": "0.7597"
+        },
+        {
+            "gameTime": "2 - 13:21",
+            "label": "substitution",
+            "position": "801000",
+            "half": "2",
+            "confidence": "0.8494"
+        },
+        {
+            "gameTime": "2 - 20:59",
+            "label": "",
+            "position": "1259000",
+            "half": "2",
+            "confidence": "0.7626"
+        },
+        {
+            "gameTime": "2 - 21:58",
+            "label": "substitution",
+            "position": "1318000",
+            "half": "2",
+            "confidence": "0.8602"
+        },
+        {
+            "gameTime": "2 - 26:54",
+            "label": "",
+            "position": "1614000",
+            "half": "2",
+            "confidence": "0.7528"
+        },
+        {
+            "gameTime": "2 - 27:39",
+            "label": "substitution",
+            "position": "1659000",
+            "half": "2",
+            "confidence": "0.8682"
+        },
+        {
+            "gameTime": "2 - 33:13",
+            "label": "substitution",
+            "position": "1993000",
+            "half": "2",
+            "confidence": "0.8700"
+        },
+        {
+            "gameTime": "2 - 34:33",
+            "label": "y-card",
+            "position": "2073000",
+            "half": "2",
+            "confidence": "0.7049"
+        },
+        {
+            "gameTime": "2 - 36:40",
+            "label": "substitution",
+            "position": "2200000",
+            "half": "2",
+            "confidence": "0.8728"
+        },
+        {
+            "gameTime": "2 - 42:21",
+            "label": "substitution",
+            "position": "2541000",
+            "half": "2",
+            "confidence": "0.7964"
+        },
+        {
+            "gameTime": "2 - 45:53",
+            "label": "y-card",
+            "position": "2753000",
+            "half": "2",
+            "confidence": "0.7318"
+        },
+        {
+            "gameTime": "2 - 48:36",
+            "label": "",
+            "position": "2916000",
+            "half": "2",
+            "confidence": "0.7486"
+        },
+        {
+            "gameTime": "2 - 49:49",
+            "label": "y-card",
+            "position": "2989000",
+            "half": "2",
+            "confidence": "0.7285"
+        }
+    ]
+}

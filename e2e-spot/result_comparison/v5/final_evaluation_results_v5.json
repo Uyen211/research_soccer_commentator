@@ -1,0 +1,11 @@
+{
+  "version": "v5_clean_twostage",
+  "spotting_precision_30s": 35.63,
+  "spotting_recall_30s": 55.15,
+  "spotting_f1_30s": 43.29,
+  "bleu_1": 24.15,
+  "bleu_4": 2.97,
+  "rouge_l": 23.7,
+  "meteor": 20.14,
+  "cider": 0.0624
+}

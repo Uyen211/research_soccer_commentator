@@ -1,0 +1,157 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2017-02-25 - 20-00 Napoli 0 - 2 Atalanta",
+    "predictions": [
+        {
+            "gameTime": "1 - 33:23",
+            "label": "",
+            "position": "2003000",
+            "half": "1",
+            "confidence": "0.7222",
+            "comment": "[PLAYER] ([TEAM]) fails to find any of his teammates inside the box as his pass is blocked. [TEAM] have a corner."
+        },
+        {
+            "gameTime": "1 - 40:07",
+            "label": "y-card",
+            "position": "2407000",
+            "half": "1",
+            "confidence": "0.7407",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "1 - 41:23",
+            "label": "",
+            "position": "2483000",
+            "half": "1",
+            "confidence": "0.7945",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 44:28",
+            "label": "",
+            "position": "2668000",
+            "half": "1",
+            "confidence": "0.7839",
+            "comment": "[PLAYER] ([TEAM]) takes the free kick but it is cleared by the first defender. [TEAM] force a corner. Their opponents will face another attacking threat."
+        },
+        {
+            "gameTime": "2 - 07:17",
+            "label": "",
+            "position": "437000",
+            "half": "2",
+            "confidence": "0.7847",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 10:33",
+            "label": "",
+            "position": "633000",
+            "half": "2",
+            "confidence": "0.7875",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared. The referee points to the corner flag and [TEAM] will take a corner."
+        },
+        {
+            "gameTime": "2 - 12:36",
+            "label": "",
+            "position": "756000",
+            "half": "2",
+            "confidence": "0.7898",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "2 - 13:47",
+            "label": "substitution",
+            "position": "827000",
+            "half": "2",
+            "confidence": "0.7850",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 20:41",
+            "label": "",
+            "position": "1241000",
+            "half": "2",
+            "confidence": "0.7541",
+            "comment": "[PLAYER] ([TEAM]) attempts to send over a cross in order to find one of his teammates, but an opposition defender averts the danger by intercepting the effort. The ball is out of play. [TEAM] win a corner kick."
+        },
+        {
+            "gameTime": "2 - 21:41",
+            "label": "y-card",
+            "position": "1301000",
+            "half": "2",
+            "confidence": "0.7377",
+            "comment": "[PLAYER] ([TEAM]) is awarded a yellow card for his tackle. He doesn't seem to agree with the decision, but [REFEREE] ignores the protests."
+        },
+        {
+            "gameTime": "2 - 33:36",
+            "label": "substitution",
+            "position": "2016000",
+            "half": "2",
+            "confidence": "0.7696",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 33:57",
+            "label": "substitution",
+            "position": "2037000",
+            "half": "2",
+            "confidence": "0.7265",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 34:30",
+            "label": "",
+            "position": "2070000",
+            "half": "2",
+            "confidence": "0.7465",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The ball is out of play and the linesman points at the corner flag. Corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 37:07",
+            "label": "substitution",
+            "position": "2227000",
+            "half": "2",
+            "confidence": "0.8843",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 38:17",
+            "label": "",
+            "position": "2297000",
+            "half": "2",
+            "confidence": "0.7382",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 40:43",
+            "label": "substitution",
+            "position": "2443000",
+            "half": "2",
+            "confidence": "0.7309",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 41:23",
+            "label": "",
+            "position": "2483000",
+            "half": "2",
+            "confidence": "0.7694",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag and [TEAM] will take a corner."
+        },
+        {
+            "gameTime": "2 - 45:30",
+            "label": "",
+            "position": "2730000",
+            "half": "2",
+            "confidence": "0.7387",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 45:56",
+            "label": "substitution",
+            "position": "2756000",
+            "half": "2",
+            "confidence": "0.8411",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared."
+        }
+    ]
+}

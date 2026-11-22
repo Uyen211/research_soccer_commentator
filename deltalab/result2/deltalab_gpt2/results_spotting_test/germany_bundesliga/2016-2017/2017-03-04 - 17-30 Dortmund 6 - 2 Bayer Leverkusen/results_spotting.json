@@ -1,0 +1,145 @@
+{
+    "UrlLocal": "germany_bundesliga/2016-2017/2017-03-04 - 17-30 Dortmund 6 - 2 Bayer Leverkusen",
+    "predictions": [
+        {
+            "gameTime": "1 - 13:55",
+            "label": "",
+            "position": "835000",
+            "half": "1",
+            "confidence": "0.7761"
+        },
+        {
+            "gameTime": "1 - 15:29",
+            "label": "y-card",
+            "position": "929000",
+            "half": "1",
+            "confidence": "0.7830"
+        },
+        {
+            "gameTime": "1 - 18:15",
+            "label": "",
+            "position": "1095000",
+            "half": "1",
+            "confidence": "0.7684"
+        },
+        {
+            "gameTime": "1 - 24:58",
+            "label": "",
+            "position": "1498000",
+            "half": "1",
+            "confidence": "0.7198"
+        },
+        {
+            "gameTime": "1 - 29:17",
+            "label": "",
+            "position": "1757000",
+            "half": "1",
+            "confidence": "0.8029"
+        },
+        {
+            "gameTime": "1 - 30:18",
+            "label": "",
+            "position": "1818000",
+            "half": "1",
+            "confidence": "0.7248"
+        },
+        {
+            "gameTime": "1 - 33:13",
+            "label": "",
+            "position": "1993000",
+            "half": "1",
+            "confidence": "0.8010"
+        },
+        {
+            "gameTime": "1 - 35:34",
+            "label": "",
+            "position": "2134000",
+            "half": "1",
+            "confidence": "0.7015"
+        },
+        {
+            "gameTime": "1 - 37:56",
+            "label": "substitution",
+            "position": "2276000",
+            "half": "1",
+            "confidence": "0.8693"
+        },
+        {
+            "gameTime": "1 - 43:41",
+            "label": "substitution",
+            "position": "2621000",
+            "half": "1",
+            "confidence": "0.8416"
+        },
+        {
+            "gameTime": "2 - 10:11",
+            "label": "",
+            "position": "611000",
+            "half": "2",
+            "confidence": "0.7032"
+        },
+        {
+            "gameTime": "2 - 17:41",
+            "label": "y-card",
+            "position": "1061000",
+            "half": "2",
+            "confidence": "0.7629"
+        },
+        {
+            "gameTime": "2 - 20:42",
+            "label": "",
+            "position": "1242000",
+            "half": "2",
+            "confidence": "0.7612"
+        },
+        {
+            "gameTime": "2 - 21:04",
+            "label": "substitution",
+            "position": "1264000",
+            "half": "2",
+            "confidence": "0.7737"
+        },
+        {
+            "gameTime": "2 - 23:14",
+            "label": "y-card",
+            "position": "1394000",
+            "half": "2",
+            "confidence": "0.7439"
+        },
+        {
+            "gameTime": "2 - 27:30",
+            "label": "substitution",
+            "position": "1650000",
+            "half": "2",
+            "confidence": "0.8429"
+        },
+        {
+            "gameTime": "2 - 34:25",
+            "label": "",
+            "position": "2065000",
+            "half": "2",
+            "confidence": "0.7217"
+        },
+        {
+            "gameTime": "2 - 35:39",
+            "label": "substitution",
+            "position": "2139000",
+            "half": "2",
+            "confidence": "0.8459"
+        },
+        {
+            "gameTime": "2 - 38:51",
+            "label": "y-card",
+            "position": "2331000",
+            "half": "2",
+            "confidence": "0.7297"
+        },
+        {
+            "gameTime": "2 - 40:27",
+            "label": "substitution",
+            "position": "2427000",
+            "half": "2",
+            "confidence": "0.8553"
+        }
+    ]
+}

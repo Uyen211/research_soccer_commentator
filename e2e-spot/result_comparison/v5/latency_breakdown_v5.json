@@ -1,0 +1,12 @@
+{
+  "version": "v5_clean_twostage",
+  "M0_Feature_Extraction_E2ESpot_sec": 90.0,
+  "M1_IO_and_Slicing_sec": 0.979,
+  "M2_Spotting_Forward_sec": 1.803,
+  "M3_DeLTA_Greedy_NMS_sec": 0.003,
+  "M5_Beam_Search_Per_Event_sec": 0.4865,
+  "Total_Downstream_Per_Match_sec": 62.9256,
+  "Total_System_Per_Match_sec": 152.9256,
+  "Total_Events_Spotted_Test": 12114,
+  "Avg_Events_Per_Match": 123.6
+}

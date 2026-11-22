@@ -1,0 +1,32 @@
+{
+    "M0_Feature_Extraction": {
+        "name": "E2E-Spot Raw Video -> Vector Feature",
+        "total_seconds": 90.0,
+        "unit_measure": "T\u1ed1i \u0111a 90.0s / tr\u1eadn 90 ph\u00fat (RegNet-Y 200MF GSM th\u1ef1c nghi\u1ec7m)"
+    },
+    "M1_IO_and_Batching": {
+        "name": "Feature I/O & Window Slicing",
+        "total_seconds": 0.0264,
+        "unit_measure": "26.42 ms / tr\u1eadn"
+    },
+    "M2_Spotting_Forward": {
+        "name": "Spotting Forward (Adapter + Q-Former + Two-Stage MLP)",
+        "total_seconds": 1.0754,
+        "unit_measure": "1075.41 ms / tr\u1eadn"
+    },
+    "M3_NMS_Filtering": {
+        "name": "NMS Peak Suppression (Thresh=0.25)",
+        "total_seconds": 0.0009,
+        "unit_measure": "0.89 ms / tr\u1eadn"
+    },
+    "M4_QFormer_Pooling": {
+        "name": "Q-Former Video Pooling (8 visual tokens)",
+        "total_seconds": 0.0192,
+        "unit_measure": "19.17 ms / tr\u1eadn"
+    },
+    "M5_GPT2_Generation": {
+        "name": "GPT-2 Full Finetuned Autoregressive Generation",
+        "total_seconds": 21.6993,
+        "unit_measure": "21699.29 ms / tr\u1eadn"
+    }
+}

@@ -1,0 +1,149 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2017-04-30 - 21-45 Inter 0 - 1 Napoli",
+    "predictions": [
+        {
+            "gameTime": "1 - 01:00",
+            "label": "",
+            "position": "60000",
+            "half": "1",
+            "confidence": "0.7775",
+            "comment": "[PLAYER] ([TEAM]) collects a pass and finds himself in a good position to strike from the edge of the box, but his attempt is blocked. The ball is out of play and the linesman points at the corner flag. Corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 11:33",
+            "label": "",
+            "position": "693000",
+            "half": "1",
+            "confidence": "0.8024",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared. The referee points to the corner flag and [TEAM] will take a corner."
+        },
+        {
+            "gameTime": "1 - 18:17",
+            "label": "",
+            "position": "1097000",
+            "half": "1",
+            "confidence": "0.7352",
+            "comment": "[PLAYER] ([TEAM]) is unlucky with a low drive from the edge of the box. A decent save by [PLAYER] stops the ball from hitting the middle of the net."
+        },
+        {
+            "gameTime": "1 - 28:15",
+            "label": "",
+            "position": "1695000",
+            "half": "1",
+            "confidence": "0.7492",
+            "comment": "[PLAYER] ([TEAM]) fails to find any of his teammates inside the box as his pass is blocked. The ball is out of play. [TEAM] win a corner kick."
+        },
+        {
+            "gameTime": "1 - 38:38",
+            "label": "",
+            "position": "2318000",
+            "half": "1",
+            "confidence": "0.7494",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "1 - 44:44",
+            "label": "",
+            "position": "2684000",
+            "half": "1",
+            "confidence": "0.7225",
+            "comment": "[PLAYER] ([TEAM]) attempts to send a low pass into the box from the edge of the penalty area, but the opposition's defence knocks the ball to safety. The referee signals a corner kick to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 06:52",
+            "label": "y-card",
+            "position": "412000",
+            "half": "2",
+            "confidence": "0.7179",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 08:31",
+            "label": "",
+            "position": "511000",
+            "half": "2",
+            "confidence": "0.7605",
+            "comment": "[PLAYER] ([TEAM]) attempts to send over a cross in order to find one of his teammates, but an opposition defender averts the danger by intercepting the effort. The ball is out of play and [TEAM] manage to earn a corner."
+        },
+        {
+            "gameTime": "2 - 10:25",
+            "label": "y-card",
+            "position": "625000",
+            "half": "2",
+            "confidence": "0.7254",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 11:29",
+            "label": "",
+            "position": "689000",
+            "half": "2",
+            "confidence": "0.7306",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 17:45",
+            "label": "substitution",
+            "position": "1065000",
+            "half": "2",
+            "confidence": "0.7515",
+            "comment": "[PLAYER] ([TEAM]) is moving okay again after that injury scare."
+        },
+        {
+            "gameTime": "2 - 18:58",
+            "label": "",
+            "position": "1138000",
+            "half": "2",
+            "confidence": "0.7742",
+            "comment": "[PLAYER] ([TEAM]) is about to take a corner kick."
+        },
+        {
+            "gameTime": "2 - 19:55",
+            "label": "y-card",
+            "position": "1195000",
+            "half": "2",
+            "confidence": "0.7145",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 23:06",
+            "label": "",
+            "position": "1386000",
+            "half": "2",
+            "confidence": "0.7464",
+            "comment": "[PLAYER] ([TEAM]) is first to the rebound but his shot is blocked. Wow, what an escape there for the opposition. The ball goes behind for a corner. [TEAM] will have an opportunity to threaten the opposition's goal."
+        },
+        {
+            "gameTime": "2 - 25:14",
+            "label": "",
+            "position": "1514000",
+            "half": "2",
+            "confidence": "0.7150",
+            "comment": "[PLAYER] ([TEAM]) is caught offside!"
+        },
+        {
+            "gameTime": "2 - 27:00",
+            "label": "substitution",
+            "position": "1620000",
+            "half": "2",
+            "confidence": "0.8688",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 28:07",
+            "label": "y-card",
+            "position": "1687000",
+            "half": "2",
+            "confidence": "0.7123",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 34:47",
+            "label": "",
+            "position": "2087000",
+            "half": "2",
+            "confidence": "0.7068",
+            "comment": "[PLAYER] ([TEAM]) makes a yard for himself on the edge of the box after picking up a pass, but produces a poor effort that sails high over the bar."
+        }
+    ]
+}

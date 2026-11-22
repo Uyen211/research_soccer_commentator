@@ -1,0 +1,124 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2017-04-01 - 21-45 AS Roma 2 - 0 Empoli",
+    "predictions": [
+        {
+            "gameTime": "1 - 16:22",
+            "label": "",
+            "position": "982000",
+            "half": "1",
+            "confidence": "0.7176"
+        },
+        {
+            "gameTime": "1 - 25:39",
+            "label": "",
+            "position": "1539000",
+            "half": "1",
+            "confidence": "0.7408"
+        },
+        {
+            "gameTime": "1 - 28:16",
+            "label": "",
+            "position": "1696000",
+            "half": "1",
+            "confidence": "0.7259"
+        },
+        {
+            "gameTime": "1 - 33:43",
+            "label": "",
+            "position": "2023000",
+            "half": "1",
+            "confidence": "0.7051"
+        },
+        {
+            "gameTime": "2 - 01:23",
+            "label": "",
+            "position": "83000",
+            "half": "2",
+            "confidence": "0.7008"
+        },
+        {
+            "gameTime": "2 - 05:10",
+            "label": "",
+            "position": "310000",
+            "half": "2",
+            "confidence": "0.7367"
+        },
+        {
+            "gameTime": "2 - 08:38",
+            "label": "",
+            "position": "518000",
+            "half": "2",
+            "confidence": "0.7994"
+        },
+        {
+            "gameTime": "2 - 12:39",
+            "label": "substitution",
+            "position": "759000",
+            "half": "2",
+            "confidence": "0.8226"
+        },
+        {
+            "gameTime": "2 - 15:31",
+            "label": "",
+            "position": "931000",
+            "half": "2",
+            "confidence": "0.7277"
+        },
+        {
+            "gameTime": "2 - 16:35",
+            "label": "substitution",
+            "position": "995000",
+            "half": "2",
+            "confidence": "0.7773"
+        },
+        {
+            "gameTime": "2 - 18:52",
+            "label": "",
+            "position": "1132000",
+            "half": "2",
+            "confidence": "0.7814"
+        },
+        {
+            "gameTime": "2 - 27:44",
+            "label": "substitution",
+            "position": "1664000",
+            "half": "2",
+            "confidence": "0.8529"
+        },
+        {
+            "gameTime": "2 - 30:08",
+            "label": "",
+            "position": "1808000",
+            "half": "2",
+            "confidence": "0.7924"
+        },
+        {
+            "gameTime": "2 - 32:02",
+            "label": "substitution",
+            "position": "1922000",
+            "half": "2",
+            "confidence": "0.8476"
+        },
+        {
+            "gameTime": "2 - 39:43",
+            "label": "substitution",
+            "position": "2383000",
+            "half": "2",
+            "confidence": "0.7971"
+        },
+        {
+            "gameTime": "2 - 41:17",
+            "label": "",
+            "position": "2477000",
+            "half": "2",
+            "confidence": "0.7905"
+        },
+        {
+            "gameTime": "2 - 43:26",
+            "label": "",
+            "position": "2606000",
+            "half": "2",
+            "confidence": "0.7369"
+        }
+    ]
+}

@@ -1,0 +1,964 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2016-11-26 - 22-45 Empoli 1 - 4 AC Milan",
+    "predictions": [
+        {
+            "gameTime": "1 - 33:17",
+            "label": "Corner",
+            "position": "1997000",
+            "half": "1",
+            "confidence": "0.3450"
+        },
+        {
+            "gameTime": "1 - 38:51",
+            "label": "Corner",
+            "position": "2331000",
+            "half": "1",
+            "confidence": "0.3586"
+        },
+        {
+            "gameTime": "1 - 13:43",
+            "label": "Corner",
+            "position": "823000",
+            "half": "1",
+            "confidence": "0.3449"
+        },
+        {
+            "gameTime": "1 - 22:23",
+            "label": "Corner",
+            "position": "1343000",
+            "half": "1",
+            "confidence": "0.3657"
+        },
+        {
+            "gameTime": "1 - 43:31",
+            "label": "Shots on target",
+            "position": "2611000",
+            "half": "1",
+            "confidence": "0.2970"
+        },
+        {
+            "gameTime": "1 - 14:33",
+            "label": "Goal",
+            "position": "873000",
+            "half": "1",
+            "confidence": "0.5365"
+        },
+        {
+            "gameTime": "1 - 16:39",
+            "label": "Goal",
+            "position": "999000",
+            "half": "1",
+            "confidence": "0.3957"
+        },
+        {
+            "gameTime": "1 - 22:55",
+            "label": "Shots on target",
+            "position": "1375000",
+            "half": "1",
+            "confidence": "0.3402"
+        },
+        {
+            "gameTime": "1 - 10:09",
+            "label": "Goal",
+            "position": "609000",
+            "half": "1",
+            "confidence": "0.5599"
+        },
+        {
+            "gameTime": "1 - 36:11",
+            "label": "Shots on target",
+            "position": "2171000",
+            "half": "1",
+            "confidence": "0.3676"
+        },
+        {
+            "gameTime": "1 - 28:41",
+            "label": "Shots on target",
+            "position": "1721000",
+            "half": "1",
+            "confidence": "0.3898"
+        },
+        {
+            "gameTime": "1 - 37:59",
+            "label": "Shots on target",
+            "position": "2279000",
+            "half": "1",
+            "confidence": "0.4251"
+        },
+        {
+            "gameTime": "1 - 15:11",
+            "label": "Goal",
+            "position": "911000",
+            "half": "1",
+            "confidence": "0.5288"
+        },
+        {
+            "gameTime": "1 - 13:15",
+            "label": "Shots on target",
+            "position": "795000",
+            "half": "1",
+            "confidence": "0.3889"
+        },
+        {
+            "gameTime": "1 - 07:09",
+            "label": "Goal",
+            "position": "429000",
+            "half": "1",
+            "confidence": "0.2846"
+        },
+        {
+            "gameTime": "1 - 19:41",
+            "label": "Shots on target",
+            "position": "1181000",
+            "half": "1",
+            "confidence": "0.3421"
+        },
+        {
+            "gameTime": "1 - 01:55",
+            "label": "Shots on target",
+            "position": "115000",
+            "half": "1",
+            "confidence": "0.4275"
+        },
+        {
+            "gameTime": "1 - 03:21",
+            "label": "Shots on target",
+            "position": "201000",
+            "half": "1",
+            "confidence": "0.3510"
+        },
+        {
+            "gameTime": "1 - 04:01",
+            "label": "Shots on target",
+            "position": "241000",
+            "half": "1",
+            "confidence": "0.4711"
+        },
+        {
+            "gameTime": "1 - 40:05",
+            "label": "Shots on target",
+            "position": "2405000",
+            "half": "1",
+            "confidence": "0.3940"
+        },
+        {
+            "gameTime": "1 - 34:29",
+            "label": "Shots on target",
+            "position": "2069000",
+            "half": "1",
+            "confidence": "0.4170"
+        },
+        {
+            "gameTime": "1 - 18:45",
+            "label": "Shots on target",
+            "position": "1125000",
+            "half": "1",
+            "confidence": "0.4522"
+        },
+        {
+            "gameTime": "1 - 40:25",
+            "label": "Shots on target",
+            "position": "2425000",
+            "half": "1",
+            "confidence": "0.4537"
+        },
+        {
+            "gameTime": "1 - 37:29",
+            "label": "Shots on target",
+            "position": "2249000",
+            "half": "1",
+            "confidence": "0.4237"
+        },
+        {
+            "gameTime": "1 - 41:03",
+            "label": "Shots on target",
+            "position": "2463000",
+            "half": "1",
+            "confidence": "0.4093"
+        },
+        {
+            "gameTime": "1 - 39:45",
+            "label": "Shots on target",
+            "position": "2385000",
+            "half": "1",
+            "confidence": "0.3653"
+        },
+        {
+            "gameTime": "1 - 11:13",
+            "label": "Shots on target",
+            "position": "673000",
+            "half": "1",
+            "confidence": "0.4381"
+        },
+        {
+            "gameTime": "1 - 10:47",
+            "label": "Shots on target",
+            "position": "647000",
+            "half": "1",
+            "confidence": "0.4476"
+        },
+        {
+            "gameTime": "1 - 31:35",
+            "label": "Shots on target",
+            "position": "1895000",
+            "half": "1",
+            "confidence": "0.4065"
+        },
+        {
+            "gameTime": "1 - 05:21",
+            "label": "Shots on target",
+            "position": "321000",
+            "half": "1",
+            "confidence": "0.4297"
+        },
+        {
+            "gameTime": "1 - 42:11",
+            "label": "Shots on target",
+            "position": "2531000",
+            "half": "1",
+            "confidence": "0.3617"
+        },
+        {
+            "gameTime": "1 - 04:41",
+            "label": "Shots on target",
+            "position": "281000",
+            "half": "1",
+            "confidence": "0.4663"
+        },
+        {
+            "gameTime": "1 - 40:41",
+            "label": "Shots on target",
+            "position": "2441000",
+            "half": "1",
+            "confidence": "0.4246"
+        },
+        {
+            "gameTime": "1 - 28:09",
+            "label": "Shots on target",
+            "position": "1689000",
+            "half": "1",
+            "confidence": "0.4469"
+        },
+        {
+            "gameTime": "1 - 12:05",
+            "label": "Shots on target",
+            "position": "725000",
+            "half": "1",
+            "confidence": "0.4232"
+        },
+        {
+            "gameTime": "1 - 32:03",
+            "label": "Shots on target",
+            "position": "1923000",
+            "half": "1",
+            "confidence": "0.4374"
+        },
+        {
+            "gameTime": "1 - 18:17",
+            "label": "Shots on target",
+            "position": "1097000",
+            "half": "1",
+            "confidence": "0.4712"
+        },
+        {
+            "gameTime": "1 - 32:37",
+            "label": "Shots on target",
+            "position": "1957000",
+            "half": "1",
+            "confidence": "0.4411"
+        },
+        {
+            "gameTime": "1 - 35:05",
+            "label": "Shots on target",
+            "position": "2105000",
+            "half": "1",
+            "confidence": "0.4269"
+        },
+        {
+            "gameTime": "1 - 30:33",
+            "label": "Shots on target",
+            "position": "1833000",
+            "half": "1",
+            "confidence": "0.4353"
+        },
+        {
+            "gameTime": "1 - 02:15",
+            "label": "Shots on target",
+            "position": "135000",
+            "half": "1",
+            "confidence": "0.4077"
+        },
+        {
+            "gameTime": "1 - 09:09",
+            "label": "Shots on target",
+            "position": "549000",
+            "half": "1",
+            "confidence": "0.4610"
+        },
+        {
+            "gameTime": "1 - 26:15",
+            "label": "Shots on target",
+            "position": "1575000",
+            "half": "1",
+            "confidence": "0.4562"
+        },
+        {
+            "gameTime": "1 - 08:53",
+            "label": "Shots on target",
+            "position": "533000",
+            "half": "1",
+            "confidence": "0.4508"
+        },
+        {
+            "gameTime": "1 - 20:09",
+            "label": "Shots on target",
+            "position": "1209000",
+            "half": "1",
+            "confidence": "0.4139"
+        },
+        {
+            "gameTime": "1 - 35:25",
+            "label": "Shots on target",
+            "position": "2125000",
+            "half": "1",
+            "confidence": "0.4453"
+        },
+        {
+            "gameTime": "1 - 41:41",
+            "label": "Shots on target",
+            "position": "2501000",
+            "half": "1",
+            "confidence": "0.4919"
+        },
+        {
+            "gameTime": "1 - 01:01",
+            "label": "Shots on target",
+            "position": "61000",
+            "half": "1",
+            "confidence": "0.4553"
+        },
+        {
+            "gameTime": "1 - 06:05",
+            "label": "Shots on target",
+            "position": "365000",
+            "half": "1",
+            "confidence": "0.4616"
+        },
+        {
+            "gameTime": "1 - 20:35",
+            "label": "Shots on target",
+            "position": "1235000",
+            "half": "1",
+            "confidence": "0.4389"
+        },
+        {
+            "gameTime": "1 - 08:17",
+            "label": "Shots on target",
+            "position": "497000",
+            "half": "1",
+            "confidence": "0.4485"
+        },
+        {
+            "gameTime": "1 - 45:57",
+            "label": "Shots on target",
+            "position": "2757000",
+            "half": "1",
+            "confidence": "0.4432"
+        },
+        {
+            "gameTime": "1 - 21:21",
+            "label": "Shots on target",
+            "position": "1281000",
+            "half": "1",
+            "confidence": "0.4143"
+        },
+        {
+            "gameTime": "1 - 25:33",
+            "label": "Shots on target",
+            "position": "1533000",
+            "half": "1",
+            "confidence": "0.4553"
+        },
+        {
+            "gameTime": "1 - 44:41",
+            "label": "Shots on target",
+            "position": "2681000",
+            "half": "1",
+            "confidence": "0.4399"
+        },
+        {
+            "gameTime": "1 - 00:31",
+            "label": "Shots on target",
+            "position": "31000",
+            "half": "1",
+            "confidence": "0.4347"
+        },
+        {
+            "gameTime": "1 - 20:55",
+            "label": "Shots on target",
+            "position": "1255000",
+            "half": "1",
+            "confidence": "0.4043"
+        },
+        {
+            "gameTime": "1 - 27:15",
+            "label": "Shots on target",
+            "position": "1635000",
+            "half": "1",
+            "confidence": "0.4386"
+        },
+        {
+            "gameTime": "1 - 26:55",
+            "label": "Shots on target",
+            "position": "1615000",
+            "half": "1",
+            "confidence": "0.4372"
+        },
+        {
+            "gameTime": "1 - 24:43",
+            "label": "Shots on target",
+            "position": "1483000",
+            "half": "1",
+            "confidence": "0.4496"
+        },
+        {
+            "gameTime": "1 - 12:41",
+            "label": "Shots on target",
+            "position": "761000",
+            "half": "1",
+            "confidence": "0.4532"
+        },
+        {
+            "gameTime": "1 - 17:55",
+            "label": "Shots on target",
+            "position": "1075000",
+            "half": "1",
+            "confidence": "0.3908"
+        },
+        {
+            "gameTime": "1 - 23:47",
+            "label": "Shots on target",
+            "position": "1427000",
+            "half": "1",
+            "confidence": "0.4283"
+        },
+        {
+            "gameTime": "1 - 46:19",
+            "label": "Shots on target",
+            "position": "2779000",
+            "half": "1",
+            "confidence": "0.4285"
+        },
+        {
+            "gameTime": "1 - 29:45",
+            "label": "Shots on target",
+            "position": "1785000",
+            "half": "1",
+            "confidence": "0.4455"
+        },
+        {
+            "gameTime": "1 - 45:27",
+            "label": "Shots on target",
+            "position": "2727000",
+            "half": "1",
+            "confidence": "0.4360"
+        },
+        {
+            "gameTime": "1 - 24:21",
+            "label": "Shots on target",
+            "position": "1461000",
+            "half": "1",
+            "confidence": "0.3847"
+        },
+        {
+            "gameTime": "1 - 15:49",
+            "label": "Shots on target",
+            "position": "949000",
+            "half": "1",
+            "confidence": "0.4231"
+        },
+        {
+            "gameTime": "2 - 44:21",
+            "label": "Corner",
+            "position": "2661000",
+            "half": "2",
+            "confidence": "0.3883"
+        },
+        {
+            "gameTime": "2 - 40:03",
+            "label": "Substitution",
+            "position": "2403000",
+            "half": "2",
+            "confidence": "0.5359"
+        },
+        {
+            "gameTime": "2 - 36:07",
+            "label": "Corner",
+            "position": "2167000",
+            "half": "2",
+            "confidence": "0.3476"
+        },
+        {
+            "gameTime": "2 - 35:45",
+            "label": "Corner",
+            "position": "2145000",
+            "half": "2",
+            "confidence": "0.3486"
+        },
+        {
+            "gameTime": "2 - 35:21",
+            "label": "Shots on target",
+            "position": "2121000",
+            "half": "2",
+            "confidence": "0.3238"
+        },
+        {
+            "gameTime": "2 - 22:17",
+            "label": "Shots on target",
+            "position": "1337000",
+            "half": "2",
+            "confidence": "0.2868"
+        },
+        {
+            "gameTime": "2 - 22:35",
+            "label": "Shots on target",
+            "position": "1355000",
+            "half": "2",
+            "confidence": "0.2825"
+        },
+        {
+            "gameTime": "2 - 10:53",
+            "label": "Shots on target",
+            "position": "653000",
+            "half": "2",
+            "confidence": "0.3542"
+        },
+        {
+            "gameTime": "2 - 18:49",
+            "label": "Goal",
+            "position": "1129000",
+            "half": "2",
+            "confidence": "0.5328"
+        },
+        {
+            "gameTime": "2 - 29:33",
+            "label": "Substitution",
+            "position": "1773000",
+            "half": "2",
+            "confidence": "0.4472"
+        },
+        {
+            "gameTime": "2 - 26:57",
+            "label": "Shots on target",
+            "position": "1617000",
+            "half": "2",
+            "confidence": "0.3567"
+        },
+        {
+            "gameTime": "2 - 32:35",
+            "label": "Goal",
+            "position": "1955000",
+            "half": "2",
+            "confidence": "0.3917"
+        },
+        {
+            "gameTime": "2 - 29:03",
+            "label": "Substitution",
+            "position": "1743000",
+            "half": "2",
+            "confidence": "0.3053"
+        },
+        {
+            "gameTime": "2 - 32:57",
+            "label": "Goal",
+            "position": "1977000",
+            "half": "2",
+            "confidence": "0.4676"
+        },
+        {
+            "gameTime": "2 - 44:53",
+            "label": "Yellow card",
+            "position": "2693000",
+            "half": "2",
+            "confidence": "0.3094"
+        },
+        {
+            "gameTime": "2 - 33:19",
+            "label": "Goal",
+            "position": "1999000",
+            "half": "2",
+            "confidence": "0.4797"
+        },
+        {
+            "gameTime": "2 - 11:57",
+            "label": "Shots on target",
+            "position": "717000",
+            "half": "2",
+            "confidence": "0.3892"
+        },
+        {
+            "gameTime": "2 - 23:49",
+            "label": "Shots on target",
+            "position": "1429000",
+            "half": "2",
+            "confidence": "0.3529"
+        },
+        {
+            "gameTime": "2 - 23:07",
+            "label": "Shots on target",
+            "position": "1387000",
+            "half": "2",
+            "confidence": "0.2909"
+        },
+        {
+            "gameTime": "2 - 23:27",
+            "label": "Substitution",
+            "position": "1407000",
+            "half": "2",
+            "confidence": "0.2926"
+        },
+        {
+            "gameTime": "2 - 19:11",
+            "label": "Goal",
+            "position": "1151000",
+            "half": "2",
+            "confidence": "0.4837"
+        },
+        {
+            "gameTime": "2 - 45:21",
+            "label": "Shots on target",
+            "position": "2721000",
+            "half": "2",
+            "confidence": "0.3385"
+        },
+        {
+            "gameTime": "2 - 16:17",
+            "label": "Shots on target",
+            "position": "977000",
+            "half": "2",
+            "confidence": "0.2556"
+        },
+        {
+            "gameTime": "2 - 43:19",
+            "label": "Shots on target",
+            "position": "2599000",
+            "half": "2",
+            "confidence": "0.3621"
+        },
+        {
+            "gameTime": "2 - 12:57",
+            "label": "Shots on target",
+            "position": "777000",
+            "half": "2",
+            "confidence": "0.4168"
+        },
+        {
+            "gameTime": "2 - 42:15",
+            "label": "Shots on target",
+            "position": "2535000",
+            "half": "2",
+            "confidence": "0.4296"
+        },
+        {
+            "gameTime": "2 - 00:15",
+            "label": "Kick-off",
+            "position": "15000",
+            "half": "2",
+            "confidence": "0.5638"
+        },
+        {
+            "gameTime": "2 - 11:39",
+            "label": "Shots on target",
+            "position": "699000",
+            "half": "2",
+            "confidence": "0.4356"
+        },
+        {
+            "gameTime": "2 - 11:21",
+            "label": "Shots on target",
+            "position": "681000",
+            "half": "2",
+            "confidence": "0.3864"
+        },
+        {
+            "gameTime": "2 - 18:07",
+            "label": "Shots on target",
+            "position": "1087000",
+            "half": "2",
+            "confidence": "0.4501"
+        },
+        {
+            "gameTime": "2 - 38:05",
+            "label": "Shots on target",
+            "position": "2285000",
+            "half": "2",
+            "confidence": "0.4354"
+        },
+        {
+            "gameTime": "2 - 14:43",
+            "label": "Shots on target",
+            "position": "883000",
+            "half": "2",
+            "confidence": "0.4448"
+        },
+        {
+            "gameTime": "2 - 42:39",
+            "label": "Shots on target",
+            "position": "2559000",
+            "half": "2",
+            "confidence": "0.4099"
+        },
+        {
+            "gameTime": "2 - 13:35",
+            "label": "Shots on target",
+            "position": "815000",
+            "half": "2",
+            "confidence": "0.4722"
+        },
+        {
+            "gameTime": "2 - 34:15",
+            "label": "Shots on target",
+            "position": "2055000",
+            "half": "2",
+            "confidence": "0.3335"
+        },
+        {
+            "gameTime": "2 - 00:31",
+            "label": "Shots on target",
+            "position": "31000",
+            "half": "2",
+            "confidence": "0.4259"
+        },
+        {
+            "gameTime": "2 - 15:37",
+            "label": "Shots on target",
+            "position": "937000",
+            "half": "2",
+            "confidence": "0.3095"
+        },
+        {
+            "gameTime": "2 - 39:29",
+            "label": "Shots on target",
+            "position": "2369000",
+            "half": "2",
+            "confidence": "0.3894"
+        },
+        {
+            "gameTime": "2 - 08:39",
+            "label": "Shots on target",
+            "position": "519000",
+            "half": "2",
+            "confidence": "0.4422"
+        },
+        {
+            "gameTime": "2 - 01:57",
+            "label": "Shots on target",
+            "position": "117000",
+            "half": "2",
+            "confidence": "0.4565"
+        },
+        {
+            "gameTime": "2 - 41:05",
+            "label": "Shots on target",
+            "position": "2465000",
+            "half": "2",
+            "confidence": "0.4288"
+        },
+        {
+            "gameTime": "2 - 02:13",
+            "label": "Shots on target",
+            "position": "133000",
+            "half": "2",
+            "confidence": "0.4540"
+        },
+        {
+            "gameTime": "2 - 06:55",
+            "label": "Shots on target",
+            "position": "415000",
+            "half": "2",
+            "confidence": "0.4596"
+        },
+        {
+            "gameTime": "2 - 03:37",
+            "label": "Shots on target",
+            "position": "217000",
+            "half": "2",
+            "confidence": "0.4474"
+        },
+        {
+            "gameTime": "2 - 20:27",
+            "label": "Shots on target",
+            "position": "1227000",
+            "half": "2",
+            "confidence": "0.3884"
+        },
+        {
+            "gameTime": "2 - 46:29",
+            "label": "Shots on target",
+            "position": "2789000",
+            "half": "2",
+            "confidence": "0.4446"
+        },
+        {
+            "gameTime": "2 - 07:57",
+            "label": "Shots on target",
+            "position": "477000",
+            "half": "2",
+            "confidence": "0.4707"
+        },
+        {
+            "gameTime": "2 - 01:25",
+            "label": "Shots on target",
+            "position": "85000",
+            "half": "2",
+            "confidence": "0.4341"
+        },
+        {
+            "gameTime": "2 - 26:25",
+            "label": "Shots on target",
+            "position": "1585000",
+            "half": "2",
+            "confidence": "0.4594"
+        },
+        {
+            "gameTime": "2 - 02:55",
+            "label": "Shots on target",
+            "position": "175000",
+            "half": "2",
+            "confidence": "0.4642"
+        },
+        {
+            "gameTime": "2 - 04:45",
+            "label": "Shots on target",
+            "position": "285000",
+            "half": "2",
+            "confidence": "0.4417"
+        },
+        {
+            "gameTime": "2 - 28:01",
+            "label": "Shots on target",
+            "position": "1681000",
+            "half": "2",
+            "confidence": "0.4176"
+        },
+        {
+            "gameTime": "2 - 38:29",
+            "label": "Shots on target",
+            "position": "2309000",
+            "half": "2",
+            "confidence": "0.4757"
+        },
+        {
+            "gameTime": "2 - 08:55",
+            "label": "Shots on target",
+            "position": "535000",
+            "half": "2",
+            "confidence": "0.4588"
+        },
+        {
+            "gameTime": "2 - 21:21",
+            "label": "Shots on target",
+            "position": "1281000",
+            "half": "2",
+            "confidence": "0.4533"
+        },
+        {
+            "gameTime": "2 - 05:35",
+            "label": "Shots on target",
+            "position": "335000",
+            "half": "2",
+            "confidence": "0.4561"
+        },
+        {
+            "gameTime": "2 - 24:17",
+            "label": "Shots on target",
+            "position": "1457000",
+            "half": "2",
+            "confidence": "0.4388"
+        },
+        {
+            "gameTime": "2 - 31:25",
+            "label": "Shots on target",
+            "position": "1885000",
+            "half": "2",
+            "confidence": "0.4349"
+        },
+        {
+            "gameTime": "2 - 46:05",
+            "label": "Shots on target",
+            "position": "2765000",
+            "half": "2",
+            "confidence": "0.4198"
+        },
+        {
+            "gameTime": "2 - 30:55",
+            "label": "Shots on target",
+            "position": "1855000",
+            "half": "2",
+            "confidence": "0.4604"
+        },
+        {
+            "gameTime": "2 - 25:23",
+            "label": "Shots on target",
+            "position": "1523000",
+            "half": "2",
+            "confidence": "0.4602"
+        },
+        {
+            "gameTime": "2 - 26:07",
+            "label": "Shots on target",
+            "position": "1567000",
+            "half": "2",
+            "confidence": "0.4428"
+        },
+        {
+            "gameTime": "2 - 01:01",
+            "label": "Shots on target",
+            "position": "61000",
+            "half": "2",
+            "confidence": "0.4267"
+        },
+        {
+            "gameTime": "2 - 30:33",
+            "label": "Shots on target",
+            "position": "1833000",
+            "half": "2",
+            "confidence": "0.4347"
+        },
+        {
+            "gameTime": "2 - 09:59",
+            "label": "Shots on target",
+            "position": "599000",
+            "half": "2",
+            "confidence": "0.4472"
+        },
+        {
+            "gameTime": "2 - 09:31",
+            "label": "Shots on target",
+            "position": "571000",
+            "half": "2",
+            "confidence": "0.4456"
+        },
+        {
+            "gameTime": "2 - 37:15",
+            "label": "Shots on target",
+            "position": "2235000",
+            "half": "2",
+            "confidence": "0.4478"
+        },
+        {
+            "gameTime": "2 - 05:03",
+            "label": "Shots on target",
+            "position": "303000",
+            "half": "2",
+            "confidence": "0.4434"
+        },
+        {
+            "gameTime": "2 - 25:05",
+            "label": "Shots on target",
+            "position": "1505000",
+            "half": "2",
+            "confidence": "0.4460"
+        }
+    ]
+}

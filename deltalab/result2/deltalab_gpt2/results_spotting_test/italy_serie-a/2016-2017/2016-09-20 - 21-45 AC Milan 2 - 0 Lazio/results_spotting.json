@@ -1,0 +1,145 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2016-09-20 - 21-45 AC Milan 2 - 0 Lazio",
+    "predictions": [
+        {
+            "gameTime": "1 - 02:37",
+            "label": "",
+            "position": "157000",
+            "half": "1",
+            "confidence": "0.7093"
+        },
+        {
+            "gameTime": "1 - 07:08",
+            "label": "",
+            "position": "428000",
+            "half": "1",
+            "confidence": "0.7182"
+        },
+        {
+            "gameTime": "1 - 11:20",
+            "label": "",
+            "position": "680000",
+            "half": "1",
+            "confidence": "0.7389"
+        },
+        {
+            "gameTime": "1 - 23:27",
+            "label": "",
+            "position": "1407000",
+            "half": "1",
+            "confidence": "0.7402"
+        },
+        {
+            "gameTime": "1 - 26:27",
+            "label": "",
+            "position": "1587000",
+            "half": "1",
+            "confidence": "0.7285"
+        },
+        {
+            "gameTime": "1 - 33:53",
+            "label": "",
+            "position": "2033000",
+            "half": "1",
+            "confidence": "0.7151"
+        },
+        {
+            "gameTime": "1 - 42:23",
+            "label": "",
+            "position": "2543000",
+            "half": "1",
+            "confidence": "0.7199"
+        },
+        {
+            "gameTime": "1 - 44:20",
+            "label": "",
+            "position": "2660000",
+            "half": "1",
+            "confidence": "0.7518"
+        },
+        {
+            "gameTime": "1 - 45:14",
+            "label": "y-card",
+            "position": "2714000",
+            "half": "1",
+            "confidence": "0.7374"
+        },
+        {
+            "gameTime": "1 - 45:54",
+            "label": "",
+            "position": "2754000",
+            "half": "1",
+            "confidence": "0.7497"
+        },
+        {
+            "gameTime": "2 - 02:04",
+            "label": "",
+            "position": "124000",
+            "half": "2",
+            "confidence": "0.7176"
+        },
+        {
+            "gameTime": "2 - 10:39",
+            "label": "",
+            "position": "639000",
+            "half": "2",
+            "confidence": "0.7348"
+        },
+        {
+            "gameTime": "2 - 16:37",
+            "label": "y-card",
+            "position": "997000",
+            "half": "2",
+            "confidence": "0.7167"
+        },
+        {
+            "gameTime": "2 - 19:56",
+            "label": "",
+            "position": "1196000",
+            "half": "2",
+            "confidence": "0.7111"
+        },
+        {
+            "gameTime": "2 - 22:54",
+            "label": "substitution",
+            "position": "1374000",
+            "half": "2",
+            "confidence": "0.7413"
+        },
+        {
+            "gameTime": "2 - 24:51",
+            "label": "",
+            "position": "1491000",
+            "half": "2",
+            "confidence": "0.7254"
+        },
+        {
+            "gameTime": "2 - 27:34",
+            "label": "y-card",
+            "position": "1654000",
+            "half": "2",
+            "confidence": "0.7313"
+        },
+        {
+            "gameTime": "2 - 31:23",
+            "label": "substitution",
+            "position": "1883000",
+            "half": "2",
+            "confidence": "0.7164"
+        },
+        {
+            "gameTime": "2 - 34:51",
+            "label": "",
+            "position": "2091000",
+            "half": "2",
+            "confidence": "0.8108"
+        },
+        {
+            "gameTime": "2 - 36:42",
+            "label": "substitution",
+            "position": "2202000",
+            "half": "2",
+            "confidence": "0.7721"
+        }
+    ]
+}

@@ -1,0 +1,149 @@
+{
+    "UrlLocal": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+    "predictions": [
+        {
+            "gameTime": "1 - 07:15",
+            "label": "",
+            "position": "435000",
+            "half": "1",
+            "confidence": "0.7564",
+            "comment": "[PLAYER] ([TEAM]) is adjudged to have been offside when making his run."
+        },
+        {
+            "gameTime": "1 - 09:07",
+            "label": "",
+            "position": "547000",
+            "half": "1",
+            "confidence": "0.7157",
+            "comment": "[PLAYER] ([TEAM]) is offside and the linesman raises his flag."
+        },
+        {
+            "gameTime": "1 - 12:48",
+            "label": "",
+            "position": "768000",
+            "half": "1",
+            "confidence": "0.7309",
+            "comment": "[PLAYER] ([TEAM]) is first to the rebound but his shot is blocked. Wow, what an escape there for the opposition. The ball goes behind for a corner. [TEAM] will have an opportunity to threaten the opposition's goal."
+        },
+        {
+            "gameTime": "1 - 14:48",
+            "label": "",
+            "position": "888000",
+            "half": "1",
+            "confidence": "0.7052",
+            "comment": "[PLAYER] ([TEAM]) commits a rough challenge and [REFEREE] blows his whistle for an infringement. [TEAM] earn a free kick."
+        },
+        {
+            "gameTime": "1 - 29:14",
+            "label": "",
+            "position": "1754000",
+            "half": "1",
+            "confidence": "0.7243",
+            "comment": "[PLAYER] ([TEAM]) is caught offside!"
+        },
+        {
+            "gameTime": "2 - 07:00",
+            "label": "",
+            "position": "420000",
+            "half": "2",
+            "confidence": "0.7447",
+            "comment": "[PLAYER] ([TEAM]) takes the ball to the corner flag and sends it into the box."
+        },
+        {
+            "gameTime": "2 - 16:08",
+            "label": "y-card",
+            "position": "968000",
+            "half": "2",
+            "confidence": "0.7156",
+            "comment": "[PLAYER] ([TEAM]) is shown a yellow card by the referee for a bad sliding tackle on an opponent."
+        },
+        {
+            "gameTime": "2 - 18:44",
+            "label": "",
+            "position": "1124000",
+            "half": "2",
+            "confidence": "0.7872",
+            "comment": "[PLAYER] ([TEAM]) fails to send a pass into the box as his effort is cut out. The ball is out of play. [TEAM] will have a chance to score from a corner."
+        },
+        {
+            "gameTime": "2 - 29:46",
+            "label": "substitution",
+            "position": "1786000",
+            "half": "2",
+            "confidence": "0.8252",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 30:34",
+            "label": "",
+            "position": "1834000",
+            "half": "2",
+            "confidence": "0.7133",
+            "comment": "[PLAYER] ([TEAM]) is penalised for a foul. [REFEREE] had a clear view and blows his whistle."
+        },
+        {
+            "gameTime": "2 - 31:19",
+            "label": "y-card",
+            "position": "1879000",
+            "half": "2",
+            "confidence": "0.7104",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 32:32",
+            "label": "",
+            "position": "1952000",
+            "half": "2",
+            "confidence": "0.7760",
+            "comment": "[PLAYER] ([TEAM]) is caught offside!"
+        },
+        {
+            "gameTime": "2 - 34:39",
+            "label": "",
+            "position": "2079000",
+            "half": "2",
+            "confidence": "0.7844",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 35:29",
+            "label": "",
+            "position": "2129000",
+            "half": "2",
+            "confidence": "0.7433",
+            "comment": "[PLAYER] ([TEAM]) is penalised for holding. [REFEREE] signals a set piece. [TEAM] are awarded a free kick."
+        },
+        {
+            "gameTime": "2 - 35:56",
+            "label": "substitution",
+            "position": "2156000",
+            "half": "2",
+            "confidence": "0.7606",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 37:18",
+            "label": "",
+            "position": "2238000",
+            "half": "2",
+            "confidence": "0.7904",
+            "comment": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack. The referee points to the corner flag. It's a corner to [TEAM]."
+        },
+        {
+            "gameTime": "2 - 41:26",
+            "label": "y-card",
+            "position": "2486000",
+            "half": "2",
+            "confidence": "0.7437",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "2 - 44:36",
+            "label": "",
+            "position": "2676000",
+            "half": "2",
+            "confidence": "0.7247",
+            "comment": "[PLAYER] ([TEAM]) is unlucky with a low drive from the edge of the box. A decent save by [PLAYER] stops the ball from hitting the middle of the net."
+        }
+    ]
+}

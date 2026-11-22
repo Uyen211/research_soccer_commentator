@@ -1,0 +1,152 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2016-08-27 - 21-45 Napoli 4 - 2 AC Milan",
+    "predictions": [
+        {
+            "gameTime": "1 - 01:33",
+            "label": "",
+            "position": "93000",
+            "half": "1",
+            "confidence": "0.7678"
+        },
+        {
+            "gameTime": "1 - 13:13",
+            "label": "",
+            "position": "793000",
+            "half": "1",
+            "confidence": "0.7261"
+        },
+        {
+            "gameTime": "1 - 26:22",
+            "label": "",
+            "position": "1582000",
+            "half": "1",
+            "confidence": "0.7357"
+        },
+        {
+            "gameTime": "1 - 28:40",
+            "label": "",
+            "position": "1720000",
+            "half": "1",
+            "confidence": "0.7280"
+        },
+        {
+            "gameTime": "1 - 31:54",
+            "label": "",
+            "position": "1914000",
+            "half": "1",
+            "confidence": "0.7807"
+        },
+        {
+            "gameTime": "2 - 06:48",
+            "label": "substitution",
+            "position": "408000",
+            "half": "2",
+            "confidence": "0.7087"
+        },
+        {
+            "gameTime": "2 - 07:38",
+            "label": "y-card",
+            "position": "458000",
+            "half": "2",
+            "confidence": "0.7334"
+        },
+        {
+            "gameTime": "2 - 12:39",
+            "label": "",
+            "position": "759000",
+            "half": "2",
+            "confidence": "0.7007"
+        },
+        {
+            "gameTime": "2 - 13:36",
+            "label": "",
+            "position": "816000",
+            "half": "2",
+            "confidence": "0.7672"
+        },
+        {
+            "gameTime": "2 - 14:36",
+            "label": "",
+            "position": "876000",
+            "half": "2",
+            "confidence": "0.7190"
+        },
+        {
+            "gameTime": "2 - 15:29",
+            "label": "y-card",
+            "position": "929000",
+            "half": "2",
+            "confidence": "0.7174"
+        },
+        {
+            "gameTime": "2 - 19:22",
+            "label": "",
+            "position": "1162000",
+            "half": "2",
+            "confidence": "0.7782"
+        },
+        {
+            "gameTime": "2 - 20:27",
+            "label": "y-card",
+            "position": "1227000",
+            "half": "2",
+            "confidence": "0.7023"
+        },
+        {
+            "gameTime": "2 - 24:31",
+            "label": "y-card",
+            "position": "1471000",
+            "half": "2",
+            "confidence": "0.7227"
+        },
+        {
+            "gameTime": "2 - 25:44",
+            "label": "",
+            "position": "1544000",
+            "half": "2",
+            "confidence": "0.7606"
+        },
+        {
+            "gameTime": "2 - 32:13",
+            "label": "substitution",
+            "position": "1933000",
+            "half": "2",
+            "confidence": "0.8491"
+        },
+        {
+            "gameTime": "2 - 33:42",
+            "label": "",
+            "position": "2022000",
+            "half": "2",
+            "confidence": "0.7345"
+        },
+        {
+            "gameTime": "2 - 34:41",
+            "label": "substitution",
+            "position": "2081000",
+            "half": "2",
+            "confidence": "0.7348"
+        },
+        {
+            "gameTime": "2 - 38:32",
+            "label": "",
+            "position": "2312000",
+            "half": "2",
+            "confidence": "0.7230"
+        },
+        {
+            "gameTime": "2 - 40:02",
+            "label": "y-card",
+            "position": "2402000",
+            "half": "2",
+            "confidence": "0.7585"
+        },
+        {
+            "gameTime": "2 - 40:56",
+            "label": "y-card",
+            "position": "2456000",
+            "half": "2",
+            "confidence": "0.7278"
+        }
+    ]
+}

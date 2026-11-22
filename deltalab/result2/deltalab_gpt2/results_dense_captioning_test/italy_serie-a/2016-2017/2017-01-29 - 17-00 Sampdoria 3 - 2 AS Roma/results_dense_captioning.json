@@ -1,0 +1,85 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2017-01-29 - 17-00 Sampdoria 3 - 2 AS Roma",
+    "predictions": [
+        {
+            "gameTime": "1 - 13:15",
+            "label": "",
+            "position": "795000",
+            "half": "1",
+            "confidence": "0.7005",
+            "comment": "[PLAYER] ([TEAM]) fails to find any of his teammates inside the box as his pass is blocked. The ball is out of play. [TEAM] win a corner kick."
+        },
+        {
+            "gameTime": "1 - 28:59",
+            "label": "y-card",
+            "position": "1739000",
+            "half": "1",
+            "confidence": "0.7260",
+            "comment": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make."
+        },
+        {
+            "gameTime": "1 - 38:25",
+            "label": "",
+            "position": "2305000",
+            "half": "1",
+            "confidence": "0.7382",
+            "comment": "[PLAYER] ([TEAM]) is first to the rebound but his shot is blocked. Wow, what an escape there for the opposition. The ball goes behind for a corner. [TEAM] will have an opportunity to threaten the opposition's goal."
+        },
+        {
+            "gameTime": "2 - 03:04",
+            "label": "",
+            "position": "184000",
+            "half": "2",
+            "confidence": "0.7183",
+            "comment": "[PLAYER] ([TEAM]) takes the corner but it's cleared."
+        },
+        {
+            "gameTime": "2 - 12:46",
+            "label": "",
+            "position": "766000",
+            "half": "2",
+            "confidence": "0.7684",
+            "comment": "[PLAYER] ([TEAM]) is penalised for a foul. [REFEREE] had a clear view and blows his whistle. [TEAM] win a free kick. It's a promising situation for a direct shot."
+        },
+        {
+            "gameTime": "2 - 16:40",
+            "label": "substitution",
+            "position": "1000000",
+            "half": "2",
+            "confidence": "0.7964",
+            "comment": "Substitution. [PLAYER] walks off the pitch and [PLAYER] ([TEAM]) comes on as a substitute."
+        },
+        {
+            "gameTime": "2 - 23:50",
+            "label": "substitution",
+            "position": "1430000",
+            "half": "2",
+            "confidence": "0.8066",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 26:21",
+            "label": "",
+            "position": "1581000",
+            "half": "2",
+            "confidence": "0.7501",
+            "comment": "[PLAYER] ([TEAM]) is about to take a corner kick."
+        },
+        {
+            "gameTime": "2 - 32:15",
+            "label": "substitution",
+            "position": "1935000",
+            "half": "2",
+            "confidence": "0.8006",
+            "comment": "[COACH] has decided to substitute [PLAYER] and he is replaced by [PLAYER] ([TEAM])."
+        },
+        {
+            "gameTime": "2 - 38:29",
+            "label": "substitution",
+            "position": "2309000",
+            "half": "2",
+            "confidence": "0.8421",
+            "comment": "[COACH] has decided to introduce fresh legs, with [PLAYER] ([TEAM]) replacing [PLAYER]."
+        }
+    ]
+}

@@ -1,0 +1,869 @@
+{
+    "UrlLocal": "spain_laliga/2015-2016/2015-12-05 - 18-00 Real Madrid 4 - 1 Getafe",
+    "predictions": [
+        {
+            "gameTime": "1 - 00:58",
+            "label": "",
+            "position": "58000",
+            "half": "1",
+            "confidence": "0.4828",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 01:17",
+            "label": "",
+            "position": "77000",
+            "half": "1",
+            "confidence": "0.4783",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 01:45",
+            "label": "",
+            "position": "105000",
+            "half": "1",
+            "confidence": "0.4897",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the"
+        },
+        {
+            "gameTime": "1 - 02:10",
+            "label": "",
+            "position": "130500",
+            "half": "1",
+            "confidence": "0.4871",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 02:31",
+            "label": "",
+            "position": "151000",
+            "half": "1",
+            "confidence": "0.4843",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 02:58",
+            "label": "",
+            "position": "178500",
+            "half": "1",
+            "confidence": "0.4776",
+            "commentary": "[PLAYER] ([TEAM]) is clearly asking for some medical attention with his painful gestures. The extent of his injury is yet to be discovered."
+        },
+        {
+            "gameTime": "1 - 03:27",
+            "label": "soccer-ball",
+            "position": "207500",
+            "half": "1",
+            "confidence": "0.5213",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 08:55",
+            "label": "",
+            "position": "535500",
+            "half": "1",
+            "confidence": "0.4818",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 09:16",
+            "label": "",
+            "position": "556500",
+            "half": "1",
+            "confidence": "0.4867",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 09:35",
+            "label": "",
+            "position": "575500",
+            "half": "1",
+            "confidence": "0.4770",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 10:07",
+            "label": "",
+            "position": "607000",
+            "half": "1",
+            "confidence": "0.4847",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 10:24",
+            "label": "",
+            "position": "624500",
+            "half": "1",
+            "confidence": "0.4920",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 11:46",
+            "label": "",
+            "position": "706000",
+            "half": "1",
+            "confidence": "0.4895",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends the ball among a huddle of players inside the penalty area, but one of them is prepared and clears it"
+        },
+        {
+            "gameTime": "1 - 12:02",
+            "label": "",
+            "position": "722000",
+            "half": "1",
+            "confidence": "0.4730",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 12:34",
+            "label": "",
+            "position": "754000",
+            "half": "1",
+            "confidence": "0.4849",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 13:13",
+            "label": "",
+            "position": "793500",
+            "half": "1",
+            "confidence": "0.4826",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the"
+        },
+        {
+            "gameTime": "1 - 14:03",
+            "label": "",
+            "position": "843000",
+            "half": "1",
+            "confidence": "0.4740",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends the ball among a huddle of players inside the penalty area, but one of them is prepared and clears it"
+        },
+        {
+            "gameTime": "1 - 14:53",
+            "label": "",
+            "position": "893500",
+            "half": "1",
+            "confidence": "0.4804",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 15:17",
+            "label": "",
+            "position": "917000",
+            "half": "1",
+            "confidence": "0.4741",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 18:17",
+            "label": "",
+            "position": "1097000",
+            "half": "1",
+            "confidence": "0.4820",
+            "commentary": "[PLAYER] ([TEAM]) is clearly asking for some medical attention with his painful gestures. The extent of his injury is yet to be discovered."
+        },
+        {
+            "gameTime": "1 - 18:35",
+            "label": "",
+            "position": "1115500",
+            "half": "1",
+            "confidence": "0.4727",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the"
+        },
+        {
+            "gameTime": "1 - 19:17",
+            "label": "",
+            "position": "1157500",
+            "half": "1",
+            "confidence": "0.4723",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 19:53",
+            "label": "",
+            "position": "1193500",
+            "half": "1",
+            "confidence": "0.4803",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 20:26",
+            "label": "",
+            "position": "1226000",
+            "half": "1",
+            "confidence": "0.4740",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 20:49",
+            "label": "",
+            "position": "1249000",
+            "half": "1",
+            "confidence": "0.4910",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends the ball among a huddle of players inside the penalty area, but one of them is prepared and clears it"
+        },
+        {
+            "gameTime": "1 - 21:34",
+            "label": "",
+            "position": "1294500",
+            "half": "1",
+            "confidence": "0.4851",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 22:26",
+            "label": "",
+            "position": "1346000",
+            "half": "1",
+            "confidence": "0.4893",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 22:57",
+            "label": "",
+            "position": "1377000",
+            "half": "1",
+            "confidence": "0.4824",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 24:01",
+            "label": "",
+            "position": "1441500",
+            "half": "1",
+            "confidence": "0.4739",
+            "commentary": "[PLAYER] ([TEAM]) is clearly asking for some medical attention with his painful gestures. The extent of his injury is yet to be discovered."
+        },
+        {
+            "gameTime": "1 - 25:00",
+            "label": "",
+            "position": "1500500",
+            "half": "1",
+            "confidence": "0.4824",
+            "commentary": "[PLAYER] ([TEAM]) sends a teasing cross into the area, but [PLAYER], rebuffed it. The ball is out of play and ["
+        },
+        {
+            "gameTime": "1 - 25:16",
+            "label": "",
+            "position": "1516000",
+            "half": "1",
+            "confidence": "0.4754",
+            "commentary": "[PLAYER] ([TEAM]) sends a teasing cross into the area, but [PLAYER], rebuffed it. The ball is out of play and ["
+        },
+        {
+            "gameTime": "1 - 25:45",
+            "label": "",
+            "position": "1545000",
+            "half": "1",
+            "confidence": "0.4949",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 26:48",
+            "label": "",
+            "position": "1608000",
+            "half": "1",
+            "confidence": "0.4866",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 27:04",
+            "label": "",
+            "position": "1624500",
+            "half": "1",
+            "confidence": "0.4704",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 27:25",
+            "label": "",
+            "position": "1645000",
+            "half": "1",
+            "confidence": "0.4831",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 27:54",
+            "label": "",
+            "position": "1674000",
+            "half": "1",
+            "confidence": "0.4878",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 28:20",
+            "label": "",
+            "position": "1700500",
+            "half": "1",
+            "confidence": "0.4900",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends the ball among a huddle of players inside the penalty area, but one of them is prepared and clears it"
+        },
+        {
+            "gameTime": "1 - 28:42",
+            "label": "",
+            "position": "1722000",
+            "half": "1",
+            "confidence": "0.4886",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 29:53",
+            "label": "",
+            "position": "1793500",
+            "half": "1",
+            "confidence": "0.4915",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 32:15",
+            "label": "",
+            "position": "1935000",
+            "half": "1",
+            "confidence": "0.4825",
+            "commentary": "[PLAYER] ([TEAM]) is clearly asking for some medical attention with his painful gestures. The extent of his injury is yet to be discovered."
+        },
+        {
+            "gameTime": "1 - 34:21",
+            "label": "",
+            "position": "2061500",
+            "half": "1",
+            "confidence": "0.4762",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 34:54",
+            "label": "",
+            "position": "2094500",
+            "half": "1",
+            "confidence": "0.4846",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 35:45",
+            "label": "soccer-ball",
+            "position": "2145500",
+            "half": "1",
+            "confidence": "0.4991",
+            "commentary": "[COACH] has decided to make a change. [PLAYER] ([TEAM]) replaces [PLAYer]."
+        },
+        {
+            "gameTime": "1 - 37:25",
+            "label": "",
+            "position": "2245500",
+            "half": "1",
+            "confidence": "0.4819",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 39:04",
+            "label": "soccer-ball",
+            "position": "2344500",
+            "half": "1",
+            "confidence": "0.5032",
+            "commentary": "[COACH] has decided to make a change. [PLAYER] ([TEAM]) replaces [PLAYer]."
+        },
+        {
+            "gameTime": "1 - 40:48",
+            "label": "",
+            "position": "2448000",
+            "half": "1",
+            "confidence": "0.4905",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 41:05",
+            "label": "",
+            "position": "2465000",
+            "half": "1",
+            "confidence": "0.4762",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 41:32",
+            "label": "",
+            "position": "2492000",
+            "half": "1",
+            "confidence": "0.4852",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 41:48",
+            "label": "",
+            "position": "2508000",
+            "half": "1",
+            "confidence": "0.4855",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 42:22",
+            "label": "",
+            "position": "2542500",
+            "half": "1",
+            "confidence": "0.4860",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 43:12",
+            "label": "",
+            "position": "2592500",
+            "half": "1",
+            "confidence": "0.4818",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "1 - 43:28",
+            "label": "",
+            "position": "2608000",
+            "half": "1",
+            "confidence": "0.4765",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 44:06",
+            "label": "",
+            "position": "2646000",
+            "half": "1",
+            "confidence": "0.4796",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "1 - 45:41",
+            "label": "",
+            "position": "2741500",
+            "half": "1",
+            "confidence": "0.4731",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends the ball among a huddle of players inside the penalty area, but one of them is prepared and clears it"
+        },
+        {
+            "gameTime": "2 - 00:58",
+            "label": "",
+            "position": "58000",
+            "half": "2",
+            "confidence": "0.4859",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 01:25",
+            "label": "",
+            "position": "85500",
+            "half": "2",
+            "confidence": "0.4750",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 01:44",
+            "label": "",
+            "position": "104500",
+            "half": "2",
+            "confidence": "0.4879",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends the ball among a huddle of players inside the penalty area, but one of them is prepared and clears it"
+        },
+        {
+            "gameTime": "2 - 02:37",
+            "label": "",
+            "position": "157000",
+            "half": "2",
+            "confidence": "0.4840",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 03:10",
+            "label": "",
+            "position": "190000",
+            "half": "2",
+            "confidence": "0.4765",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 03:26",
+            "label": "",
+            "position": "206500",
+            "half": "2",
+            "confidence": "0.4872",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 03:41",
+            "label": "",
+            "position": "221500",
+            "half": "2",
+            "confidence": "0.4701",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 04:00",
+            "label": "",
+            "position": "240000",
+            "half": "2",
+            "confidence": "0.4794",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 04:16",
+            "label": "",
+            "position": "256500",
+            "half": "2",
+            "confidence": "0.4896",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 04:32",
+            "label": "",
+            "position": "272500",
+            "half": "2",
+            "confidence": "0.4774",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 06:33",
+            "label": "",
+            "position": "393500",
+            "half": "2",
+            "confidence": "0.4745",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 07:15",
+            "label": "",
+            "position": "435500",
+            "half": "2",
+            "confidence": "0.4726",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 07:37",
+            "label": "",
+            "position": "457000",
+            "half": "2",
+            "confidence": "0.4852",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 08:14",
+            "label": "",
+            "position": "494000",
+            "half": "2",
+            "confidence": "0.4860",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 08:39",
+            "label": "",
+            "position": "519500",
+            "half": "2",
+            "confidence": "0.4761",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 08:55",
+            "label": "",
+            "position": "535500",
+            "half": "2",
+            "confidence": "0.4861",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 09:13",
+            "label": "",
+            "position": "553500",
+            "half": "2",
+            "confidence": "0.4824",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 10:04",
+            "label": "",
+            "position": "604500",
+            "half": "2",
+            "confidence": "0.4832",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 10:20",
+            "label": "",
+            "position": "620500",
+            "half": "2",
+            "confidence": "0.4846",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 10:38",
+            "label": "",
+            "position": "638500",
+            "half": "2",
+            "confidence": "0.4802",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 10:56",
+            "label": "",
+            "position": "656500",
+            "half": "2",
+            "confidence": "0.4896",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 11:31",
+            "label": "",
+            "position": "691000",
+            "half": "2",
+            "confidence": "0.4728",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but [PLAYER], alert to his shot are two teammates inside it"
+        },
+        {
+            "gameTime": "2 - 11:47",
+            "label": "",
+            "position": "707000",
+            "half": "2",
+            "confidence": "0.4838",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 12:26",
+            "label": "",
+            "position": "746000",
+            "half": "2",
+            "confidence": "0.4717",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends the ball among a huddle of players inside the penalty area, but one of them is prepared and clears it"
+        },
+        {
+            "gameTime": "2 - 13:13",
+            "label": "",
+            "position": "793000",
+            "half": "2",
+            "confidence": "0.4824",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 14:14",
+            "label": "",
+            "position": "854000",
+            "half": "2",
+            "confidence": "0.4788",
+            "commentary": "[PLAYER] ([TEAM]) is clearly asking for some medical attention with his painful gestures. The extent of his injury is yet to be discovered."
+        },
+        {
+            "gameTime": "2 - 15:07",
+            "label": "",
+            "position": "907000",
+            "half": "2",
+            "confidence": "0.4876",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 15:44",
+            "label": "",
+            "position": "944000",
+            "half": "2",
+            "confidence": "0.4889",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 19:06",
+            "label": "",
+            "position": "1146000",
+            "half": "2",
+            "confidence": "0.4915",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends the ball among a huddle of players inside the penalty area, but one of them is prepared and clears it"
+        },
+        {
+            "gameTime": "2 - 19:22",
+            "label": "",
+            "position": "1162000",
+            "half": "2",
+            "confidence": "0.4888",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends the ball among a huddle of players inside the penalty area, but one of them is prepared and clears it"
+        },
+        {
+            "gameTime": "2 - 19:44",
+            "label": "",
+            "position": "1184500",
+            "half": "2",
+            "confidence": "0.4767",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends the ball among a huddle of players inside the penalty area, but one of them is prepared and clears it"
+        },
+        {
+            "gameTime": "2 - 20:07",
+            "label": "",
+            "position": "1207000",
+            "half": "2",
+            "confidence": "0.4868",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 20:27",
+            "label": "",
+            "position": "1227500",
+            "half": "2",
+            "confidence": "0.4764",
+            "commentary": "[PLAYER] ([TEAM]) sends a teasing cross into the area, but [PLAYER], rebuffed it. The ball is out of play and ["
+        },
+        {
+            "gameTime": "2 - 20:43",
+            "label": "",
+            "position": "1243500",
+            "half": "2",
+            "confidence": "0.4864",
+            "commentary": "[PLAYER] ([TEAM]) sends a teasing cross into the area, but [PLAYER], rebuffed it. The ball is out of play and ["
+        },
+        {
+            "gameTime": "2 - 21:16",
+            "label": "",
+            "position": "1276500",
+            "half": "2",
+            "confidence": "0.4771",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 21:37",
+            "label": "",
+            "position": "1297500",
+            "half": "2",
+            "confidence": "0.4828",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 22:25",
+            "label": "",
+            "position": "1345000",
+            "half": "2",
+            "confidence": "0.4747",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 23:15",
+            "label": "",
+            "position": "1395000",
+            "half": "2",
+            "confidence": "0.4749",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 27:32",
+            "label": "",
+            "position": "1652500",
+            "half": "2",
+            "confidence": "0.4839",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 30:08",
+            "label": "",
+            "position": "1808000",
+            "half": "2",
+            "confidence": "0.4784",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 36:59",
+            "label": "",
+            "position": "2219000",
+            "half": "2",
+            "confidence": "0.4724",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 37:15",
+            "label": "",
+            "position": "2235500",
+            "half": "2",
+            "confidence": "0.4723",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 37:31",
+            "label": "",
+            "position": "2251500",
+            "half": "2",
+            "confidence": "0.4884",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 38:27",
+            "label": "",
+            "position": "2307000",
+            "half": "2",
+            "confidence": "0.4871",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 39:03",
+            "label": "",
+            "position": "2343500",
+            "half": "2",
+            "confidence": "0.4830",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 39:56",
+            "label": "",
+            "position": "2396000",
+            "half": "2",
+            "confidence": "0.4868",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 40:13",
+            "label": "",
+            "position": "2413000",
+            "half": "2",
+            "confidence": "0.4729",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 40:45",
+            "label": "",
+            "position": "2445000",
+            "half": "2",
+            "confidence": "0.4729",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 41:35",
+            "label": "",
+            "position": "2495500",
+            "half": "2",
+            "confidence": "0.4820",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 44:04",
+            "label": "",
+            "position": "2644000",
+            "half": "2",
+            "confidence": "0.4879",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the"
+        },
+        {
+            "gameTime": "2 - 44:23",
+            "label": "",
+            "position": "2663500",
+            "half": "2",
+            "confidence": "0.4830",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        },
+        {
+            "gameTime": "2 - 44:38",
+            "label": "",
+            "position": "2678500",
+            "half": "2",
+            "confidence": "0.4806",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 44:58",
+            "label": "",
+            "position": "2698000",
+            "half": "2",
+            "confidence": "0.4772",
+            "commentary": "[PLAYER] ([TEAM]) takes the corner kick and sends a lovely ball into the penalty area, but his effort is blocked by one of the defenders."
+        },
+        {
+            "gameTime": "2 - 46:43",
+            "label": "",
+            "position": "2803000",
+            "half": "2",
+            "confidence": "0.4780",
+            "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick and comes forward and intercepts"
+        }
+    ]
+}

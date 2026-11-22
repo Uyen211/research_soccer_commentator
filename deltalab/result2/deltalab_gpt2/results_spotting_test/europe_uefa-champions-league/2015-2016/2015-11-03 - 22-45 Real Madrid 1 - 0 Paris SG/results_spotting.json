@@ -1,0 +1,124 @@
+{
+    "UrlLocal": "europe_uefa-champions-league/2015-2016/2015-11-03 - 22-45 Real Madrid 1 - 0 Paris SG",
+    "predictions": [
+        {
+            "gameTime": "1 - 08:22",
+            "label": "",
+            "position": "502000",
+            "half": "1",
+            "confidence": "0.7699"
+        },
+        {
+            "gameTime": "1 - 16:34",
+            "label": "substitution",
+            "position": "994000",
+            "half": "1",
+            "confidence": "0.8000"
+        },
+        {
+            "gameTime": "1 - 21:57",
+            "label": "",
+            "position": "1317000",
+            "half": "1",
+            "confidence": "0.7135"
+        },
+        {
+            "gameTime": "1 - 23:59",
+            "label": "",
+            "position": "1439000",
+            "half": "1",
+            "confidence": "0.7664"
+        },
+        {
+            "gameTime": "1 - 28:45",
+            "label": "",
+            "position": "1725000",
+            "half": "1",
+            "confidence": "0.7298"
+        },
+        {
+            "gameTime": "1 - 30:18",
+            "label": "",
+            "position": "1818000",
+            "half": "1",
+            "confidence": "0.7085"
+        },
+        {
+            "gameTime": "1 - 39:49",
+            "label": "",
+            "position": "2389000",
+            "half": "1",
+            "confidence": "0.7242"
+        },
+        {
+            "gameTime": "1 - 42:55",
+            "label": "",
+            "position": "2575000",
+            "half": "1",
+            "confidence": "0.7086"
+        },
+        {
+            "gameTime": "2 - 10:36",
+            "label": "",
+            "position": "636000",
+            "half": "2",
+            "confidence": "0.7414"
+        },
+        {
+            "gameTime": "2 - 17:24",
+            "label": "substitution",
+            "position": "1044000",
+            "half": "2",
+            "confidence": "0.8317"
+        },
+        {
+            "gameTime": "2 - 19:49",
+            "label": "",
+            "position": "1189000",
+            "half": "2",
+            "confidence": "0.7536"
+        },
+        {
+            "gameTime": "2 - 21:14",
+            "label": "y-card",
+            "position": "1274000",
+            "half": "2",
+            "confidence": "0.7689"
+        },
+        {
+            "gameTime": "2 - 28:13",
+            "label": "",
+            "position": "1693000",
+            "half": "2",
+            "confidence": "0.7451"
+        },
+        {
+            "gameTime": "2 - 29:19",
+            "label": "substitution",
+            "position": "1759000",
+            "half": "2",
+            "confidence": "0.8107"
+        },
+        {
+            "gameTime": "2 - 32:08",
+            "label": "",
+            "position": "1928000",
+            "half": "2",
+            "confidence": "0.7499"
+        },
+        {
+            "gameTime": "2 - 35:48",
+            "label": "",
+            "position": "2148000",
+            "half": "2",
+            "confidence": "0.7286"
+        },
+        {
+            "gameTime": "2 - 36:13",
+            "label": "substitution",
+            "position": "2173000",
+            "half": "2",
+            "confidence": "0.8227"
+        }
+    ]
+}

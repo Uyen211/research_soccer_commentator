@@ -1,0 +1,96 @@
+{
+    "UrlLocal": "italy_serie-a/2016-2017/2017-01-08 - 17-00 Genoa 0 - 1 AS Roma",
+    "predictions": [
+        {
+            "gameTime": "1 - 00:58",
+            "label": "",
+            "position": "58000",
+            "half": "1",
+            "confidence": "0.7353"
+        },
+        {
+            "gameTime": "1 - 08:47",
+            "label": "substitution",
+            "position": "527000",
+            "half": "1",
+            "confidence": "0.7368"
+        },
+        {
+            "gameTime": "1 - 11:29",
+            "label": "",
+            "position": "689000",
+            "half": "1",
+            "confidence": "0.7081"
+        },
+        {
+            "gameTime": "1 - 13:41",
+            "label": "",
+            "position": "821000",
+            "half": "1",
+            "confidence": "0.7020"
+        },
+        {
+            "gameTime": "1 - 26:59",
+            "label": "y-card",
+            "position": "1619000",
+            "half": "1",
+            "confidence": "0.7301"
+        },
+        {
+            "gameTime": "1 - 37:25",
+            "label": "y-card",
+            "position": "2245000",
+            "half": "1",
+            "confidence": "0.7266"
+        },
+        {
+            "gameTime": "2 - 02:24",
+            "label": "",
+            "position": "144000",
+            "half": "2",
+            "confidence": "0.7093"
+        },
+        {
+            "gameTime": "2 - 17:01",
+            "label": "substitution",
+            "position": "1021000",
+            "half": "2",
+            "confidence": "0.7346"
+        },
+        {
+            "gameTime": "2 - 17:59",
+            "label": "",
+            "position": "1079000",
+            "half": "2",
+            "confidence": "0.7860"
+        },
+        {
+            "gameTime": "2 - 20:12",
+            "label": "y-card",
+            "position": "1212000",
+            "half": "2",
+            "confidence": "0.7202"
+        },
+        {
+            "gameTime": "2 - 26:23",
+            "label": "",
+            "position": "1583000",
+            "half": "2",
+            "confidence": "0.7323"
+        },
+        {
+            "gameTime": "2 - 32:40",
+            "label": "substitution",
+            "position": "1960000",
+            "half": "2",
+            "confidence": "0.8218"
+        },
+        {
+            "gameTime": "2 - 38:46",
+            "label": "y-card",
+            "position": "2326000",
+            "half": "2",
+            "confidence": "0.7642"
+        }
+    ]
+}

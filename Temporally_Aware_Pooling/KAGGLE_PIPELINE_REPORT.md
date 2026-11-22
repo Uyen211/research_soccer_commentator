@@ -16,13 +16,15 @@
    - 1.3. Mô hình mẫu "Zero-Byte Symbolic Link Pattern"
    - 1.4. Quản trị chứng thực bảo mật: Kaggle Secrets (`HF_TOKEN`, `WANDB_API_KEY`)
    - 1.5. Khắc phục xung đột môi trường (Python 3.13 Multiprocessing & Java SPICE)
-2. [PHONG CÁCH VIẾT CODE CHUẨN MỰC TRÊN KAGGLE (KAGGLE CLEAN CODE)](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/Temporally_Aware_Pooling/KAGGLE_PIPELINE_REPORT.md#2-phong-cách-viết-code-chuẩn-mực-trên-kaggle-kaggle-clean-code)
+   - 1.6. Quy Tắc "Zero-Disk Footprint": Lưu Trữ & Đồng Bộ Output Lên Hugging Face Hub
+2. [PHONG CÁCH VIẾT CODE CHUẨN MỰC TRÊN KAGGLE (KAGGLE CLEAN CODE)](#2-phong-cách-viết-code-chuẩn-mực-trên-kaggle-kaggle-clean-code)
    - 2.1. Thanh tiến trình `tqdm` không nền đỏ, không spam dòng
    - 2.2. Kiểm soát luồng Log & Tắt thông báo HTTP rác
    - 2.3. Quản lý bộ nhớ RAM: Lazy Loading với Memory Mapping (`mmap_mode='r'`)
    - 2.4. Quản lý GPU VRAM & Chống phân mảnh bộ nhớ
    - 2.5. Phòng vệ đa tầng chống lỗi sụp đổ CUDA (`device-side assert`)
    - 2.6. Khởi tạo tái lập (Deterministic Seeds & PyTorch Backend)
+   - 2.7. Tối Ưu Hóa Thời Gian & Hiệu Năng Với Dual GPU (2x Tesla T4) Không Tràn VRAM
 3. [KIẾN TRÚC TỔ CHỨC NOTEBOOK (.IPYNB) CHUẨN CÔNG NGHIỆP](#3-kiến-trúc-tổ-chức-notebook-ipynb-chuẩn-công-nghiệp)
    - 3.1. Triết lý thiết kế: "One Notebook, Zero-Touch, Fully Fault-Tolerant"
    - 3.2. Kiến Trúc Pipeline N-Cell Module Hóa Linh Hoạt (Modular N-Cell Architecture)
@@ -163,6 +165,121 @@ try:
 except Exception as e:
     pass
 ```
+
+---
+
+### 1.6. Quy Tắc "Zero-Disk Footprint": Lưu Trữ & Đồng Bộ Output Lên Hugging Face Hub
+
+#### A. Tại sao `/kaggle/working/` (19.6 GB) là cái bẫy lớn nhất?
+1. **Nguy cơ cạn kiệt ổ đĩa:** Khi huấn luyện các mô hình học sâu kết hợp LLM (như GPT-2, LLaMA) hoặc trích xuất đặc trưng video (hàng trăm file `.npy`), dung lượng mỗi checkpoint có thể từ vài trăm MB đến vài GB. Nếu lưu dồn nhiều epoch hoặc xuất artifact lớn, ổ đĩa `/kaggle/working/` nhanh chóng đạt ngưỡng 19.6 GB $\implies$ Kernel bị dừng đột ngột, toàn bộ phiên chạy sập hoàn toàn.
+2. **Mất trắng dữ liệu khi timeout hoặc ngắt kết nối:** Kaggle giới hạn 12 giờ chạy liên tục hoặc tự ngắt nếu mất mạng. Nếu toàn bộ output chỉ nằm trong `/kaggle/working/` của instance đó và chưa kịp bấm "Save Version", toàn bộ kết quả của 11 giờ trước đó sẽ biến mất khi phiên làm việc bị hủy.
+3. **Không thể kế thừa giữa các phiên (Ephemeral Storage):** Khi mở một phiên mới để chạy Stage tiếp theo, `/kaggle/working/` được khởi tạo trống rỗng, buộc bạn phải tải lại từ đầu nếu không lưu trữ trên Cloud Storage.
+
+#### B. Chiến lược "Upload & Purge" (Tải Lên Tức Thì & Dọn Sạch Đĩa)
+Thay vì gom toàn bộ output chờ đến cuối phiên, ta áp dụng mô hình **Tải lên Hugging Face Hub ngay khi vừa hoàn thành $\rightarrow$ Xóa ngay file cục bộ $\implies$ Giữ ổ đĩa ở mức 0 Bytes cố định**:
+
+```text
+    [ Tiến Trình Huấn Luyện / Trích Xuất ]
+                      │
+                      ▼
+        [ Sinh Checkpoint / Feature File ]
+         Lưu tạm tại /tmp/output_temp/
+                      │
+                      ▼
+         [ UPLOAD LÊN HUGGING FACE HUB ]
+         Repo: Elysia211/SoccerNet-Caption-Artifacts
+                      │
+                      ▼
+             [ os.remove(file) ]
+          (XÓA NGAY LẬP TỨC TRÊN ĐĨA)
+                      │
+                      ▼
+       Ổ ĐĨA KAGGLE WORKING LUÔN = 0 BYTES!
+```
+
+#### C. Triển Khai Code Mẫu Chuẩn Sản Xuất (Production-Ready Code):
+
+```python
+import os
+import shutil
+from huggingface_hub import HfApi, create_repo, hf_hub_download
+from kaggle_secrets import UserSecretsClient
+
+# 1. Khởi tạo kết nối an toàn với Hugging Face qua Kaggle Secrets
+try:
+    user_secrets = UserSecretsClient()
+    HF_TOKEN = user_secrets.get_secret("HF_TOKEN")
+    os.environ["HF_TOKEN"] = HF_TOKEN
+    api = HfApi(token=HF_TOKEN)
+    print("✅ Đã kết nối HfApi thành công.")
+except Exception as e:
+    api = None
+    print(f"⚠️ Chưa cấu hình HF_TOKEN trong Kaggle Secrets: {e}")
+
+class CloudArtifactManager:
+    """Quản trị viên lưu trữ đám mây Zero-Disk Footprint lên Hugging Face Hub."""
+    def __init__(self, repo_id, repo_type="dataset", token=None):
+        self.repo_id = repo_id
+        self.repo_type = repo_type
+        self.token = token or os.environ.get("HF_TOKEN")
+        self.api = HfApi(token=self.token)
+        
+        # Tự động tạo repo nếu chưa tồn tại
+        if self.token:
+            try:
+                create_repo(repo_id=self.repo_id, repo_type=self.repo_type, 
+                            private=True, exist_ok=True, token=self.token)
+                print(f"🚀 Hugging Face Repo sẵn sàng: {self.repo_id} ({self.repo_type})")
+            except Exception as err:
+                print(f"⚠️ Thông báo khởi tạo repo: {err}")
+
+    def upload_and_purge(self, local_path, path_in_repo):
+        """Đẩy tệp lên Hugging Face và xóa ngay lập tức khỏi ổ đĩa cục bộ."""
+        if not os.path.exists(local_path):
+            return False
+        
+        file_size_mb = os.path.getsize(local_path) / (1024 * 1024)
+        print(f"☁️ Đang đồng bộ lên HF: {path_in_repo} ({file_size_mb:.2f} MB)...")
+        
+        self.api.upload_file(
+            path_or_fileobj=local_path,
+            path_in_repo=path_in_repo,
+            repo_id=self.repo_id,
+            repo_type=self.repo_type,
+            token=self.token
+        )
+        # Xóa file cục bộ ngay lập tức để bảo vệ ổ đĩa
+        os.remove(local_path)
+        print(f"🗑️ Đã xóa file cục bộ: {local_path} (Giải phóng {file_size_mb:.2f} MB)")
+        return True
+
+    def get_existing_remote_files(self):
+        """Lấy danh sách tệp đã tồn tại trên Hub để phục vụ Zero-Overlap Resume."""
+        try:
+            return set(self.api.list_repo_files(repo_id=self.repo_id, repo_type=self.repo_type, token=self.token))
+        except Exception:
+            return set()
+
+    def download_checkpoint_to_tmp(self, filename, local_dir="/tmp/checkpoints"):
+        """Tải đúng tệp checkpoint cần thiết về /tmp/ khi cần Resume hoặc Inference."""
+        os.makedirs(local_dir, exist_ok=True)
+        cached_path = hf_hub_download(
+            repo_id=self.repo_id,
+            filename=filename,
+            repo_type=self.repo_type,
+            local_dir=local_dir,
+            token=self.token
+        )
+        print(f"📥 Đã tải checkpoint từ HF về: {cached_path}")
+        return cached_path
+```
+
+#### D. Lợi Ích Vượt Trội Thực Chiến:
+1. **Kháng lỗi tuyệt đối (Fault-Tolerant Persistence):** Dù notebook bị ngắt giữa chừng ở epoch 9/10, thì 8 epoch trước và best model đã nằm an toàn 100% trên Hugging Face.
+2. **Khôi phục không trùng lặp (Zero-Overlap Resume):** Khi chạy lại, hàm `get_existing_remote_files()` kiểm tra file nào đã có trên cloud thì `continue/skip` ngay, không tốn GPU tính lại.
+3. **Phân tách module linh hoạt (Decoupled Pipelines):** Notebook trích xuất feature (như [`e2e-spot`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/E2E_SPOT_FEATURE_EXTRACTION_PLAN.md)) chỉ cần đẩy feature lên HF Dataset; Notebook huấn luyện mô hình ngôn ngữ (DeLTA Lab / Baseline) chỉ cần stream hoặc tải đúng file về `/tmp/` để train mà không phụ thuộc vào nhau.
+
+---
 
 ---
 
@@ -374,6 +491,165 @@ set_deterministic_seed(0)
 
 ---
 
+### 2.7. Tối Ưu Hóa Thời Gian & Hiệu Năng Với Dual GPU (2x Tesla T4) Không Tràn VRAM
+
+Kaggle cung cấp tùy chọn phần cứng **GPU T4 x 2** miễn phí (30 giờ/tuần), mang lại tổng cộng **~31.8 GB VRAM** ($2 \times 15.9\text{ GB}$). Tuy nhiên, 90% người dùng khi bật tùy chọn này đều gặp phải 2 thảm họa:
+1. **GPU 0 bị Out-of-Memory (OOM) trong khi GPU 1 hoàn toàn nhàn rỗi (50% VRAM trống).**
+2. **Hệ thống bị crash CPU RAM (`Kernel died, Code 137`) do cả 2 GPU chia sẻ chung 13 GB RAM vật lý.**
+
+Dưới đây là các quy tắc vàng và kỹ thuật xử lý để khai thác tối đa sức mạnh của 2 card T4 mà không bao giờ bị tràn bộ nhớ.
+
+---
+
+#### A. Bản Chất Vấn Đề "Lệch Tải GPU 0" (GPU 0 Bottleneck Trong `nn.DataParallel`)
+Khi dùng `model = nn.DataParallel(model)` mặc định của PyTorch:
+* **Cơ chế Scatter-Gather:** GPU 0 đóng vai trò là "chủ tọa" (Master). Nó phải:
+  1. Giữ bản sao trọng số chính.
+  2. Cắt nhỏ batch và phân phát (Scatter) sang GPU 1.
+  3. Thu nhận toàn bộ output tensors từ GPU 1 về chính nó (Gather).
+  4. **Tính Loss tập trung trên GPU 0**, tính đạo hàm và đồng bộ lại.
+* **Hậu quả:** GPU 0 phải gánh toàn bộ tensor đầu ra và gradient của cả 2 GPU $\implies$ **GPU 0 sập VRAM ngay lập tức**, trong khi GPU 1 chỉ chạy 40-50% công suất!
+* Hơn nữa, `nn.DataParallel` sử dụng đa luồng (Multi-threading) trong một tiến trình Python duy nhất, bị nghẽn bởi khóa **GIL (Global Interpreter Lock)** của Python.
+
+---
+
+#### B. 5 Kỹ Thuật Đột Phá Khai Thác 2x T4 Đỉnh Cao
+
+##### 1. Kỹ Thuật Tính Loss Cân Bằng (Balanced Loss with DataParallel)
+Nếu vẫn dùng `nn.DataParallel` cho đơn giản trong Jupyter Notebook, **hãy để từng GPU tự tính loss trên phần batch của mình**, chỉ gom về 1 con số vô hướng duy nhất về GPU 0:
+
+```python
+import torch
+import torch.nn as nn
+
+class BalancedDataParallelModel(nn.Module):
+    """Bọc mô hình và hàm loss để tự tính loss trên từng GPU, loại bỏ nghẽn VRAM ở GPU 0."""
+    def __init__(self, backbone, criterion):
+        super().__init__()
+        self.backbone = backbone
+        self.criterion = criterion
+
+    def forward(self, inputs, targets=None):
+        outputs = self.backbone(inputs)
+        if targets is not None:
+            # Loss được tính trực tiếp trên từng GPU (GPU 0 tính nửa, GPU 1 tính nửa)
+            loss = self.criterion(outputs, targets)
+            # Chỉ trả về số vô hướng (1 phần tử) về GPU 0 thay vì cả ma trận tensor lớn
+            return loss.unsqueeze(0), outputs
+        return outputs
+
+# Khởi tạo mô hình trên 2 GPU
+device_ids = [0, 1]
+criterion = nn.CrossEntropyLoss()
+parallel_model = BalancedDataParallelModel(my_model, criterion)
+parallel_model = nn.DataParallel(parallel_model, device_ids=device_ids)
+```
+
+##### 2. Tự Động Hóa DDP Đỉnh Cao Với Hugging Face `Accelerate` (Khuyên Dùng)
+Thư viện `accelerate` giải quyết triệt để hạn chế của `DataParallel` bằng cách triển khai Distributed Data Parallel (DDP) đa tiến trình thực thụ với **độ cân bằng VRAM 50/50 hoàn hảo trên cả 2 card T4**:
+
+```python
+from accelerate import Accelerator
+import torch
+
+# 1. Khởi tạo accelerator (tự động phát hiện 2x T4 và kích hoạt mixed precision fp16)
+accelerator = Accelerator(mixed_precision="fp16", gradient_accumulation_steps=2)
+device = accelerator.device
+
+# 2. Đưa toàn bộ thành phần qua hàm chuẩn bị của accelerator
+model, optimizer, train_loader, scheduler = accelerator.prepare(
+    model, optimizer, train_loader, scheduler
+)
+
+# 3. Vòng lặp huấn luyện sạch, không lo lắng về device hay multi-GPU
+for batch_idx, (inputs, targets) in enumerate(train_loader):
+    with accelerator.accumulate(model):
+        outputs = model(inputs)
+        loss = criterion(outputs, targets)
+        
+        # Tự động backward và scale gradient theo FP16
+        accelerator.backward(loss)
+        
+        optimizer.step()
+        scheduler.step()
+        optimizer.zero_grad()
+```
+
+##### 3. Kích Hoạt Tự Động Mixed Precision (AMP FP16)
+Card Tesla T4 được trang bị phần cứng **Tensor Cores (Kiến trúc Turing)**. Khi chạy số thực chính xác đơn (FP32), Tensor Cores không được kích hoạt. Chuyển sang **FP16** giúp:
+* **Giảm ngay 50% VRAM** cho cả tham số, activations và gradients.
+* **Tăng tốc độ tính toán gấp 2.0x – 2.8x**.
+* Bảo vệ độ chính xác số học thông qua `torch.cuda.amp.GradScaler()`:
+
+```python
+from torch.cuda.amp import autocast, GradScaler
+
+scaler = GradScaler()
+
+for inputs, targets in train_loader:
+    inputs, targets = inputs.to(device), targets.to(device)
+    optimizer.zero_grad()
+
+    # Tự động ép kiểu FP16 trong ngữ cảnh an toàn
+    with autocast(dtype=torch.float16):
+        outputs = model(inputs)
+        loss = criterion(outputs, targets)
+
+    # Scale loss chống underflow gradient trước khi backward
+    scaler.scale(loss).backward()
+    scaler.step(optimizer)
+    scaler.update()
+```
+
+##### 4. Gradient Accumulation (Mô Phỏng Batch Size Lớn Với VRAM Nhỏ)
+Nếu mô hình lớn (như Q-Former + GPT-2) không thể chứa batch size 64 vào 15 GB VRAM của T4:
+* Đặt `batch_size_per_gpu = 16` (an toàn, chiếm ~7 GB VRAM).
+* Đặt `accumulation_steps = 4`.
+* **Kích thước Batch tương đương thực tế:**
+  $$\text{Effective Batch Size} = \text{Batch Per GPU} \times \text{Số GPU} \times \text{Accumulation Steps} = 16 \times 2 \times 4 = 128$$
+
+```python
+accumulation_steps = 4
+optimizer.zero_grad()
+
+for step, (inputs, targets) in enumerate(train_loader):
+    with autocast(dtype=torch.float16):
+        outputs = model(inputs)
+        loss = criterion(outputs, targets) / accumulation_steps
+
+    scaler.scale(loss).backward()
+
+    if (step + 1) % accumulation_steps == 0 or (step + 1) == len(train_loader):
+        scaler.step(optimizer)
+        scaler.update()
+        optimizer.zero_grad()
+```
+
+##### 5. Quản Lý DataLoader: Memory Pinning & Async DMA Transfer
+Để dữ liệu từ CPU RAM (13 GB) truyền thẳng vào 2 GPU mà không chặn CPU:
+* Đặt `pin_memory=True` trong DataLoader.
+* Sử dụng cờ `non_blocking=True` khi gọi `.to(device)`.
+* **Quy tắc CPU RAM:** Tuyệt đối không đặt `num_workers > 2` trên máy ảo 2x T4. Mỗi worker tiêu tốn ~500 MB RAM cho shared memory IPC; đặt 4 hoặc 8 workers sẽ làm sập ngay 13 GB CPU RAM!
+
+```python
+train_loader = DataLoader(
+    dataset,
+    batch_size=32, # Chia đều cho 2 GPU mỗi card nhận 16
+    shuffle=True,
+    num_workers=2, # Tối ưu: 1 worker cho mỗi GPU
+    pin_memory=True, # Khóa trang bộ nhớ cho truyền DMA siêu tốc
+    drop_last=True
+)
+
+# Trong vòng lặp:
+inputs = inputs.to(device, non_blocking=True)
+targets = targets.to(device, non_blocking=True)
+```
+
+---
+
+---
+
 # 3. KIẾN TRÚC TỔ CHỨC NOTEBOOK (.IPYNB) CHUẨN CÔNG NGHIỆP
 
 Một notebook chuyên nghiệp chạy trên Kaggle không phải là một tập hợp các cell viết ngẫu hứng. Nó phải được thiết kế như một **cỗ máy tự động hóa hoàn chỉnh (Production Pipeline)**.
@@ -582,6 +858,10 @@ Bảng tra cứu phản xạ nhanh giúp kỹ sư AI giải quyết sự cố ng
 | **`OutOfMemoryError: CUDA out of memory`** khi chạy lại cell | Tensors và gradient graph từ lần chạy trước vẫn bị chiếm giữ trong GPU VRAM. | Thêm `gc.collect(); torch.cuda.empty_cache()` ở đầu cell hoặc hàm train. |
 | **`KeyError: "param 'initial_lr' is not specified"`** | Truyền `last_epoch >= 0` vào Scheduler khi resume mà optimizer chưa có state. | Khởi tạo scheduler với mặc định `last_epoch=-1` rồi lặp `scheduler.step()` tới epoch hiện tại. |
 | **`Kernel died, code 137` (OOM RAM CPU)** | Dùng `np.load` đọc trực tiếp toàn bộ mảng dữ liệu video lớn vào RAM cùng một lúc. | Luôn mở file với tham số Memory Mapping: **`np.load(path, mmap_mode='r')`**. |
+| **GPU 0 dính OOM VRAM trong khi GPU 1 còn trống 50%** | Dùng `nn.DataParallel` gom toàn bộ output và tính Loss tập trung trên GPU 0. | Tự tính Loss trên từng GPU (**Balanced Loss**) hoặc chuyển sang thư viện **`accelerate`**. |
+| **Tràn 13 GB CPU RAM khi dùng 2x GPU T4** | Đặt `num_workers` lớn (4 hoặc 8) làm cạn kiệt Shared Memory (`/dev/shm`). | Đặt tối đa **`num_workers=2`** (1 worker/GPU) hoặc `num_workers=0` khi dùng `mmap`. |
+| **`No space left on device` do nhiều checkpoint** | Lưu dồn hàng chục checkpoint `.pth.tar` hoặc feature `.npy` vào `/kaggle/working/`. | Áp dụng quy tắc **Zero-Disk Footprint**: upload ngay lên Hugging Face Hub rồi gọi `os.remove()`. |
+| **Hugging Face `401 Unauthorized` hoặc `HfHubHTTPError`** | Hardcode token sai hoặc gọi API upload quá dồn dập trong vòng lặp nhỏ. | Lấy token chuẩn từ **Kaggle Secrets (`HF_TOKEN`)**, chỉ upload ở cuối epoch hoặc sau mỗi chunk lớn. |
 | **`NoClassDefFoundError` Java Stanford NLP** | Máy ảo Kaggle thiếu môi trường Java JRE khi gọi thư viện NLP cũ (`nlg-eval`). | Monkey-patch `nlg-eval` để loại trừ chỉ số SPICE Java, giữ lại BLEU, METEOR, CIDEr. |
 | **Điểm BLEU / CIDEr thấp bất thường dù Loss giảm** | Thứ tự từ điển Vocabulary bị xáo trộn do dùng hàm `sorted()` thay vì giữ Insertion Order. | Giữ nguyên thứ tự xuất hiện gốc của `Counter` khi tạo từ điển (bảo toàn trọng số Embedding). |
 | **`ValueError: dict contains fields not in fieldnames`** | Một số epoch có thêm metric đánh giá mà epoch 1 không có khi ghi file CSV. | Dùng `set().union(*(d.keys() for d in history))` để lấy hợp tất cả keys và thêm `extrasaction='ignore'`. |

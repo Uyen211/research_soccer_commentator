@@ -1,0 +1,89 @@
+{
+    "UrlLocal": "england_epl/2016-2017/2016-10-15 - 14-30 Chelsea 3 - 0 Leicester",
+    "predictions": [
+        {
+            "gameTime": "1 - 12:12",
+            "label": "",
+            "position": "732000",
+            "half": "1",
+            "confidence": "0.7407"
+        },
+        {
+            "gameTime": "1 - 26:23",
+            "label": "y-card",
+            "position": "1583000",
+            "half": "1",
+            "confidence": "0.7434"
+        },
+        {
+            "gameTime": "1 - 27:24",
+            "label": "",
+            "position": "1644000",
+            "half": "1",
+            "confidence": "0.7458"
+        },
+        {
+            "gameTime": "1 - 38:02",
+            "label": "",
+            "position": "2282000",
+            "half": "1",
+            "confidence": "0.7701"
+        },
+        {
+            "gameTime": "2 - 05:48",
+            "label": "y-card",
+            "position": "348000",
+            "half": "2",
+            "confidence": "0.7625"
+        },
+        {
+            "gameTime": "2 - 22:47",
+            "label": "substitution",
+            "position": "1367000",
+            "half": "2",
+            "confidence": "0.7091"
+        },
+        {
+            "gameTime": "2 - 28:09",
+            "label": "",
+            "position": "1689000",
+            "half": "2",
+            "confidence": "0.7229"
+        },
+        {
+            "gameTime": "2 - 28:38",
+            "label": "substitution",
+            "position": "1718000",
+            "half": "2",
+            "confidence": "0.7257"
+        },
+        {
+            "gameTime": "2 - 32:53",
+            "label": "",
+            "position": "1973000",
+            "half": "2",
+            "confidence": "0.7784"
+        },
+        {
+            "gameTime": "2 - 35:49",
+            "label": "substitution",
+            "position": "2149000",
+            "half": "2",
+            "confidence": "0.7364"
+        },
+        {
+            "gameTime": "2 - 36:16",
+            "label": "substitution",
+            "position": "2176000",
+            "half": "2",
+            "confidence": "0.8210"
+        },
+        {
+            "gameTime": "2 - 39:22",
+            "label": "",
+            "position": "2362000",
+            "half": "2",
+            "confidence": "0.7631"
+        }
+    ]
+}

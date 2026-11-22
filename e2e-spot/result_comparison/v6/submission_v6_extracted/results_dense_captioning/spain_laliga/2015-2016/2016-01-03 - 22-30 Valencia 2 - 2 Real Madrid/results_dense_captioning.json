@@ -1,0 +1,661 @@
+{
+  "UrlLocal": "spain_laliga/2015-2016/2016-01-03 - 22-30 Valencia 2 - 2 Real Madrid",
+  "predictions": [
+    {
+      "gameTime": "1 - 46:30",
+      "label": "",
+      "position": "2790000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) is booked after bringing down an opponent. [REFEREE] had an easy-decision to make. [TEAM] win"
+    },
+    {
+      "gameTime": "1 - 46:20",
+      "label": "whistle",
+      "position": "2780000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) whips the ball into the penalty area, but one of the defenders is alert and spanks it away. The referee blows his whistle"
+    },
+    {
+      "gameTime": "1 - 45:28",
+      "label": "soccer-ball",
+      "position": "2728000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) receives a precise pass on the edge of the box and shoots. His poorly placed shot flies well wide of the left post. The ball"
+    },
+    {
+      "gameTime": "1 - 45:23",
+      "label": "",
+      "position": "2723000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "1 - 44:55",
+      "label": "y-card",
+      "position": "2695000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to send over a cross in order to find one of his teammates, but an opposition defender averts the danger by intercepting the"
+    },
+    {
+      "gameTime": "1 - 44:52",
+      "label": "penalty",
+      "position": "2692000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) commits a foul after unfairly battling his opponent for the ball. [TEAM] have a free kick. Let's see what they create"
+    },
+    {
+      "gameTime": "1 - 44:07",
+      "label": "",
+      "position": "2647000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "1 - 42:22",
+      "label": "",
+      "position": "2542000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "1 - 41:57",
+      "label": "",
+      "position": "2517000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a cross into the box, but the opposition's defence quickly intercepts the ball. The ball goes out of play and [TE"
+    },
+    {
+      "gameTime": "1 - 41:09",
+      "label": "",
+      "position": "2469000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "1 - 40:23",
+      "label": "corner",
+      "position": "2423000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "1 - 38:57",
+      "label": "",
+      "position": "2337000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) launches the ball from the resulting corner, but one of the defenders is first to the ball and deals with the threat. Corner kick."
+    },
+    {
+      "gameTime": "1 - 38:32",
+      "label": "corner",
+      "position": "2312000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) whips the ball in, but it fails to reach any of his teammates as the opposition's defence averts the threat. The lines"
+    },
+    {
+      "gameTime": "1 - 37:49",
+      "label": "",
+      "position": "2269000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to send over a cross in order to find one of his teammates, but an opposition defender averts the danger by intercepting the"
+    },
+    {
+      "gameTime": "1 - 36:23",
+      "label": "",
+      "position": "2183000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a cross into the box, but the opposition's defence quickly intercepts the ball. The ball goes out of play and [TE"
+    },
+    {
+      "gameTime": "1 - 36:09",
+      "label": "corner",
+      "position": "2169000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) gets on the end of a pass on the edge of the penalty area and shoots towards the middle of the goal. He didn't put"
+    },
+    {
+      "gameTime": "1 - 35:27",
+      "label": "",
+      "position": "2127000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack"
+    },
+    {
+      "gameTime": "1 - 34:05",
+      "label": "",
+      "position": "2045000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) races towards goal but the defender gets back well to make a challenge. The referee and one of his assistants signal for a corner kick to"
+    },
+    {
+      "gameTime": "1 - 32:54",
+      "label": "",
+      "position": "1974000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack"
+    },
+    {
+      "gameTime": "1 - 30:43",
+      "label": "",
+      "position": "1843000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "1 - 28:55",
+      "label": "",
+      "position": "1735000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "1 - 25:48",
+      "label": "",
+      "position": "1548000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "1 - 25:36",
+      "label": "",
+      "position": "1536000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find one of his teammates inside the box with a chip pass, but one of the defending players reacts superbly and intercepts"
+    },
+    {
+      "gameTime": "1 - 24:55",
+      "label": "",
+      "position": "1495000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) crosses into the box from near the side line, but he doesn't connect as he wanted and it's cleared by the well-organized"
+    },
+    {
+      "gameTime": "1 - 23:29",
+      "label": "",
+      "position": "1409000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find one of his teammates inside the box with a chip pass, but one of the defending players reacts superbly and intercepts"
+    },
+    {
+      "gameTime": "1 - 23:02",
+      "label": "",
+      "position": "1382000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a cross into the box, but the opposition's defence quickly intercepts the ball. The ball goes out of play and [TE"
+    },
+    {
+      "gameTime": "1 - 20:38",
+      "label": "",
+      "position": "1238000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) fails to find any of his teammates inside the box as his pass is blocked. The referee signals a corner kick to [TEAM]."
+    },
+    {
+      "gameTime": "1 - 18:56",
+      "label": "",
+      "position": "1136000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "1 - 15:25",
+      "label": "soccer-ball",
+      "position": "925000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack"
+    },
+    {
+      "gameTime": "1 - 14:51",
+      "label": "",
+      "position": "891000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find one of his teammates, but puts far too much on the pass and the chance is gone. The ball is off of"
+    },
+    {
+      "gameTime": "1 - 14:18",
+      "label": "",
+      "position": "858000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) commits a foul after unfairly battling his opponent for the ball. [TEAM] have a free kick. Let's see what they create"
+    },
+    {
+      "gameTime": "1 - 13:34",
+      "label": "",
+      "position": "814000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) takes the free kick but it is cleared by the first defender. The ball goes out of play and [TEAM] will have a"
+    },
+    {
+      "gameTime": "1 - 12:49",
+      "label": "corner",
+      "position": "769000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack"
+    },
+    {
+      "gameTime": "1 - 11:32",
+      "label": "",
+      "position": "692000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) commits a foul after unfairly battling his opponent for the ball. [TEAM] have a free kick. Let's see what they create"
+    },
+    {
+      "gameTime": "1 - 10:39",
+      "label": "",
+      "position": "639000",
+      "half": "1",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) picks up a lofted cross inside the box and fires a quick shot to the middle of the goal. His promising effort is kept out"
+    },
+    {
+      "gameTime": "2 - 48:30",
+      "label": "",
+      "position": "2910000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) brings his opponent down with a tackle and [REFEREE] blows his whistle for a foul. [TEAM] have a free"
+    },
+    {
+      "gameTime": "2 - 48:11",
+      "label": "whistle",
+      "position": "2891000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) brings his opponent down with a tackle and [REFEREE] blows his whistle for a foul. [TEAM] have a free"
+    },
+    {
+      "gameTime": "2 - 47:45",
+      "label": "",
+      "position": "2865000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) brings his opponent down with a tackle and [REFEREE] blows his whistle for a foul. [TEAM] have a free"
+    },
+    {
+      "gameTime": "2 - 47:40",
+      "label": "",
+      "position": "2860000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) brings his opponent down with a tackle and [REFEREE] blows his whistle for a foul. [TEAM] have a free"
+    },
+    {
+      "gameTime": "2 - 47:27",
+      "label": "attendance",
+      "position": "2847000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) brings his opponent down with a tackle and [REFEREE] blows his whistle for a foul. [TEAM] have a free"
+    },
+    {
+      "gameTime": "2 - 47:15",
+      "label": "corner",
+      "position": "2835000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) brings his opponent down with a tackle and [REFEREE] blows his whistle for a foul. [TEAM] have a free"
+    },
+    {
+      "gameTime": "2 - 46:51",
+      "label": "corner",
+      "position": "2811000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "2 - 46:30",
+      "label": "corner",
+      "position": "2790000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "2 - 45:58",
+      "label": "",
+      "position": "2758000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack"
+    },
+    {
+      "gameTime": "2 - 43:39",
+      "label": "",
+      "position": "2619000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack"
+    },
+    {
+      "gameTime": "2 - 43:16",
+      "label": "",
+      "position": "2596000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) commits a foul after unfairly battling his opponent for the ball. [TEAM] have a free kick. Let's see what they create"
+    },
+    {
+      "gameTime": "2 - 43:00",
+      "label": "corner",
+      "position": "2580000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) goes on a solo run, but he fails to create a chance as an opposition player blocks him. The referee signals a corner kick to"
+    },
+    {
+      "gameTime": "2 - 42:27",
+      "label": "",
+      "position": "2547000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "2 - 41:58",
+      "label": "substitution",
+      "position": "2518000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a pass into the penalty area, but the opponent manages to cut it out. The referee and one of his assistants signal for a"
+    },
+    {
+      "gameTime": "2 - 39:56",
+      "label": "",
+      "position": "2396000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a pass into the box, but his attempt is thwarted and cleared. The referee and one of his assistants signal for a corner kick"
+    },
+    {
+      "gameTime": "2 - 38:49",
+      "label": "substitution",
+      "position": "2329000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) finds himself beyond the last defender, but the game is stopped by the referee after the linesman signals for offside. [TEAM"
+    },
+    {
+      "gameTime": "2 - 37:55",
+      "label": "soccer-ball",
+      "position": "2275000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) is cautioned by the referee for a foul that he committed a little earlier. [TEAM] win a free kick and will be able"
+    },
+    {
+      "gameTime": "2 - 36:30",
+      "label": "soccer-ball",
+      "position": "2190000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) fires a shot at goal from a very promising position outside the penalty area, but it is blocked by a self-sacrificing"
+    },
+    {
+      "gameTime": "2 - 35:37",
+      "label": "",
+      "position": "2137000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) darts into the penalty area to latch on to a pass, and he unleashes a shot towards the middle of the net, but ["
+    },
+    {
+      "gameTime": "2 - 34:20",
+      "label": "substitution",
+      "position": "2060000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "2 - 33:10",
+      "label": "",
+      "position": "1990000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack"
+    },
+    {
+      "gameTime": "2 - 32:19",
+      "label": "corner",
+      "position": "1939000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a cross into the box, but the opposition's defence quickly intercepts the ball. The referee and one of his assistants signal for"
+    },
+    {
+      "gameTime": "2 - 32:01",
+      "label": "",
+      "position": "1921000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack"
+    },
+    {
+      "gameTime": "2 - 30:17",
+      "label": "",
+      "position": "1817000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "2 - 29:24",
+      "label": "",
+      "position": "1764000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) darts into the penalty area to latch on to a pass, and he unleashes a shot towards the middle of the net, but ["
+    },
+    {
+      "gameTime": "2 - 28:34",
+      "label": "",
+      "position": "1714000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a cross into the box, but the opposition's defence quickly intercepts the ball. [TEAM] have been awarded a corner"
+    },
+    {
+      "gameTime": "2 - 28:27",
+      "label": "",
+      "position": "1707000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack"
+    },
+    {
+      "gameTime": "2 - 24:56",
+      "label": "",
+      "position": "1496000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) takes the resulting corner which is well defended. The referee points to the corner flag. It's a corner to [TEAM]. They"
+    },
+    {
+      "gameTime": "2 - 22:40",
+      "label": "r-card",
+      "position": "1360000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) races towards goal but the defender gets back well to make a challenge. The referee and one of his assistants signal for a corner kick to"
+    },
+    {
+      "gameTime": "2 - 22:10",
+      "label": "",
+      "position": "1330000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) jumps into a tackle and [REFEREE] blows his whistle for a foul. It's a free kick to [TEAM],"
+    },
+    {
+      "gameTime": "2 - 21:35",
+      "label": "substitution",
+      "position": "1295000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find one of his teammates inside the box with a chip pass, but one of the defending players reacts superbly and intercepts"
+    },
+    {
+      "gameTime": "2 - 20:39",
+      "label": "",
+      "position": "1239000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack"
+    },
+    {
+      "gameTime": "2 - 19:22",
+      "label": "",
+      "position": "1162000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "2 - 18:56",
+      "label": "corner",
+      "position": "1136000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) takes the corner but fails to find any of his teammates. The ball is easily cleared out of danger. [TEAM] will have"
+    },
+    {
+      "gameTime": "2 - 17:50",
+      "label": "",
+      "position": "1070000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find his teammate with a pass from outside the box, but the opposition's defence is quick to react and thwarts the attack"
+    },
+    {
+      "gameTime": "2 - 15:30",
+      "label": "",
+      "position": "930000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "2 - 13:31",
+      "label": "",
+      "position": "811000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find one of his teammates inside the box with a chip pass, but one of the defending players reacts superbly and intercepts"
+    },
+    {
+      "gameTime": "2 - 11:31",
+      "label": "y-card",
+      "position": "691000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a cross into the box, but the opposition's defence quickly intercepts the ball. The referee and one of his assistants signal for"
+    },
+    {
+      "gameTime": "2 - 11:30",
+      "label": "",
+      "position": "690000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a cross into the box, but the opposition's defence quickly intercepts the ball. [TEAM] have been awarded a corner"
+    },
+    {
+      "gameTime": "2 - 09:41",
+      "label": "",
+      "position": "581000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a cross into the box, but the opposition's defence quickly intercepts the ball. The ball goes out of play and [TE"
+    },
+    {
+      "gameTime": "2 - 08:46",
+      "label": "",
+      "position": "526000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a lofted cross into the penalty area. Unfortunately for him, the opponent's defence deals with his cross comfortably and intercepts it"
+    },
+    {
+      "gameTime": "2 - 07:33",
+      "label": "",
+      "position": "453000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find one of his teammates inside the box with a chip pass, but one of the defending players reacts superbly and intercepts"
+    },
+    {
+      "gameTime": "2 - 06:07",
+      "label": "",
+      "position": "367000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) sends a cross into the box, but the opposition's defence quickly intercepts the ball. The referee and one of his assistants signal for"
+    },
+    {
+      "gameTime": "2 - 04:30",
+      "label": "",
+      "position": "270000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) attempts to find one of his teammates inside the box with a chip pass, but one of the defending players reacts superbly and intercepts"
+    },
+    {
+      "gameTime": "2 - 02:09",
+      "label": "",
+      "position": "129000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) launches a powerful cross from the corner into the box, but the ball is intercepted by the defender. The referee points to the corner flag"
+    },
+    {
+      "gameTime": "2 - 01:23",
+      "label": "",
+      "position": "83000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[PLAYER] ([TEAM]) darts into the penalty area to latch on to a pass, and he unleashes a shot towards the middle of the net, but ["
+    },
+    {
+      "gameTime": "2 - 00:01",
+      "label": "whistle",
+      "position": "1000",
+      "half": "2",
+      "confidence": "1.0",
+      "commentary": "[REFEREE] blows his whistle and the second half starts. [PLAYER] ([TEAM]) takes the corner kick. He will not only send the ball into"
+    }
+  ]
+}

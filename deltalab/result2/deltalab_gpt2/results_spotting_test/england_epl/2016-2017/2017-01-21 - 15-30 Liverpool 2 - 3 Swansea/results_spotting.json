@@ -1,0 +1,110 @@
+{
+    "UrlLocal": "england_epl/2016-2017/2017-01-21 - 15-30 Liverpool 2 - 3 Swansea",
+    "predictions": [
+        {
+            "gameTime": "1 - 13:07",
+            "label": "",
+            "position": "787000",
+            "half": "1",
+            "confidence": "0.7328"
+        },
+        {
+            "gameTime": "1 - 18:56",
+            "label": "",
+            "position": "1136000",
+            "half": "1",
+            "confidence": "0.7410"
+        },
+        {
+            "gameTime": "1 - 32:27",
+            "label": "",
+            "position": "1947000",
+            "half": "1",
+            "confidence": "0.7277"
+        },
+        {
+            "gameTime": "1 - 35:35",
+            "label": "y-card",
+            "position": "2135000",
+            "half": "1",
+            "confidence": "0.7431"
+        },
+        {
+            "gameTime": "1 - 38:40",
+            "label": "",
+            "position": "2320000",
+            "half": "1",
+            "confidence": "0.7022"
+        },
+        {
+            "gameTime": "2 - 01:43",
+            "label": "",
+            "position": "103000",
+            "half": "2",
+            "confidence": "0.7570"
+        },
+        {
+            "gameTime": "2 - 11:05",
+            "label": "substitution",
+            "position": "665000",
+            "half": "2",
+            "confidence": "0.8252"
+        },
+        {
+            "gameTime": "2 - 13:02",
+            "label": "",
+            "position": "782000",
+            "half": "2",
+            "confidence": "0.7165"
+        },
+        {
+            "gameTime": "2 - 20:04",
+            "label": "",
+            "position": "1204000",
+            "half": "2",
+            "confidence": "0.7189"
+        },
+        {
+            "gameTime": "2 - 31:01",
+            "label": "",
+            "position": "1861000",
+            "half": "2",
+            "confidence": "0.7303"
+        },
+        {
+            "gameTime": "2 - 31:33",
+            "label": "",
+            "position": "1893000",
+            "half": "2",
+            "confidence": "0.7337"
+        },
+        {
+            "gameTime": "2 - 35:59",
+            "label": "",
+            "position": "2159000",
+            "half": "2",
+            "confidence": "0.7570"
+        },
+        {
+            "gameTime": "2 - 39:58",
+            "label": "substitution",
+            "position": "2398000",
+            "half": "2",
+            "confidence": "0.7342"
+        },
+        {
+            "gameTime": "2 - 42:53",
+            "label": "",
+            "position": "2573000",
+            "half": "2",
+            "confidence": "0.7271"
+        },
+        {
+            "gameTime": "2 - 44:20",
+            "label": "y-card",
+            "position": "2660000",
+            "half": "2",
+            "confidence": "0.7222"
+        }
+    ]
+}

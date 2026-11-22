@@ -1,0 +1,89 @@
+{
+    "UrlLocal": "spain_laliga/2014-2015/2015-04-25 - 17-00 Espanyol 0 - 2 Barcelona",
+    "predictions": [
+        {
+            "gameTime": "1 - 05:15",
+            "label": "",
+            "position": "315000",
+            "half": "1",
+            "confidence": "0.7168"
+        },
+        {
+            "gameTime": "1 - 40:14",
+            "label": "",
+            "position": "2414000",
+            "half": "1",
+            "confidence": "0.7309"
+        },
+        {
+            "gameTime": "2 - 02:08",
+            "label": "",
+            "position": "128000",
+            "half": "2",
+            "confidence": "0.7412"
+        },
+        {
+            "gameTime": "2 - 11:24",
+            "label": "",
+            "position": "684000",
+            "half": "2",
+            "confidence": "0.7300"
+        },
+        {
+            "gameTime": "2 - 13:13",
+            "label": "y-card",
+            "position": "793000",
+            "half": "2",
+            "confidence": "0.7011"
+        },
+        {
+            "gameTime": "2 - 14:56",
+            "label": "y-card",
+            "position": "896000",
+            "half": "2",
+            "confidence": "0.7237"
+        },
+        {
+            "gameTime": "2 - 19:49",
+            "label": "",
+            "position": "1189000",
+            "half": "2",
+            "confidence": "0.7504"
+        },
+        {
+            "gameTime": "2 - 23:49",
+            "label": "",
+            "position": "1429000",
+            "half": "2",
+            "confidence": "0.7168"
+        },
+        {
+            "gameTime": "2 - 27:02",
+            "label": "y-card",
+            "position": "1622000",
+            "half": "2",
+            "confidence": "0.7653"
+        },
+        {
+            "gameTime": "2 - 32:06",
+            "label": "",
+            "position": "1926000",
+            "half": "2",
+            "confidence": "0.7211"
+        },
+        {
+            "gameTime": "2 - 32:57",
+            "label": "",
+            "position": "1977000",
+            "half": "2",
+            "confidence": "0.7145"
+        },
+        {
+            "gameTime": "2 - 34:39",
+            "label": "y-card",
+            "position": "2079000",
+            "half": "2",
+            "confidence": "0.7614"
+        }
+    ]
+}

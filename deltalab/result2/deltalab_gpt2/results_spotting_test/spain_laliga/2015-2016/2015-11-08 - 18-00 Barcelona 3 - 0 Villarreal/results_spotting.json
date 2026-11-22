@@ -1,0 +1,117 @@
+{
+    "UrlLocal": "spain_laliga/2015-2016/2015-11-08 - 18-00 Barcelona 3 - 0 Villarreal",
+    "predictions": [
+        {
+            "gameTime": "1 - 15:45",
+            "label": "",
+            "position": "945000",
+            "half": "1",
+            "confidence": "0.7426"
+        },
+        {
+            "gameTime": "1 - 18:28",
+            "label": "",
+            "position": "1108000",
+            "half": "1",
+            "confidence": "0.7871"
+        },
+        {
+            "gameTime": "1 - 20:14",
+            "label": "",
+            "position": "1214000",
+            "half": "1",
+            "confidence": "0.7298"
+        },
+        {
+            "gameTime": "1 - 21:16",
+            "label": "",
+            "position": "1276000",
+            "half": "1",
+            "confidence": "0.7347"
+        },
+        {
+            "gameTime": "1 - 23:58",
+            "label": "",
+            "position": "1438000",
+            "half": "1",
+            "confidence": "0.7386"
+        },
+        {
+            "gameTime": "1 - 25:41",
+            "label": "",
+            "position": "1541000",
+            "half": "1",
+            "confidence": "0.7489"
+        },
+        {
+            "gameTime": "1 - 26:52",
+            "label": "y-card",
+            "position": "1612000",
+            "half": "1",
+            "confidence": "0.7791"
+        },
+        {
+            "gameTime": "1 - 36:06",
+            "label": "",
+            "position": "2166000",
+            "half": "1",
+            "confidence": "0.7147"
+        },
+        {
+            "gameTime": "1 - 38:52",
+            "label": "y-card",
+            "position": "2332000",
+            "half": "1",
+            "confidence": "0.7011"
+        },
+        {
+            "gameTime": "2 - 02:53",
+            "label": "",
+            "position": "173000",
+            "half": "2",
+            "confidence": "0.7839"
+        },
+        {
+            "gameTime": "2 - 12:07",
+            "label": "",
+            "position": "727000",
+            "half": "2",
+            "confidence": "0.7622"
+        },
+        {
+            "gameTime": "2 - 20:18",
+            "label": "substitution",
+            "position": "1218000",
+            "half": "2",
+            "confidence": "0.8032"
+        },
+        {
+            "gameTime": "2 - 24:04",
+            "label": "y-card",
+            "position": "1444000",
+            "half": "2",
+            "confidence": "0.7483"
+        },
+        {
+            "gameTime": "2 - 30:52",
+            "label": "",
+            "position": "1852000",
+            "half": "2",
+            "confidence": "0.7720"
+        },
+        {
+            "gameTime": "2 - 33:35",
+            "label": "substitution",
+            "position": "2015000",
+            "half": "2",
+            "confidence": "0.7295"
+        },
+        {
+            "gameTime": "2 - 36:08",
+            "label": "substitution",
+            "position": "2168000",
+            "half": "2",
+            "confidence": "0.7384"
+        }
+    ]
+}

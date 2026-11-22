@@ -1,0 +1,75 @@
+{
+    "UrlLocal": "england_epl/2014-2015/2015-05-17 - 18-00 Manchester United 1 - 1 Arsenal",
+    "predictions": [
+        {
+            "gameTime": "1 - 09:01",
+            "label": "",
+            "position": "541000",
+            "half": "1",
+            "confidence": "0.7684"
+        },
+        {
+            "gameTime": "1 - 09:42",
+            "label": "",
+            "position": "582000",
+            "half": "1",
+            "confidence": "0.7447"
+        },
+        {
+            "gameTime": "2 - 05:36",
+            "label": "",
+            "position": "336000",
+            "half": "2",
+            "confidence": "0.7380"
+        },
+        {
+            "gameTime": "2 - 09:57",
+            "label": "",
+            "position": "597000",
+            "half": "2",
+            "confidence": "0.7559"
+        },
+        {
+            "gameTime": "2 - 15:45",
+            "label": "substitution",
+            "position": "945000",
+            "half": "2",
+            "confidence": "0.8040"
+        },
+        {
+            "gameTime": "2 - 19:09",
+            "label": "",
+            "position": "1149000",
+            "half": "2",
+            "confidence": "0.7586"
+        },
+        {
+            "gameTime": "2 - 24:59",
+            "label": "",
+            "position": "1499000",
+            "half": "2",
+            "confidence": "0.7018"
+        },
+        {
+            "gameTime": "2 - 34:50",
+            "label": "",
+            "position": "2090000",
+            "half": "2",
+            "confidence": "0.7470"
+        },
+        {
+            "gameTime": "2 - 42:38",
+            "label": "",
+            "position": "2558000",
+            "half": "2",
+            "confidence": "0.7121"
+        },
+        {
+            "gameTime": "2 - 50:03",
+            "label": "y-card",
+            "position": "3003000",
+            "half": "2",
+            "confidence": "0.7292"
+        }
+    ]
+}

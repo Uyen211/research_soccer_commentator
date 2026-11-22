@@ -1,0 +1,1149 @@
+{
+    "UrlLocal": "spain_laliga/2014-2015/2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+    "predictions": [
+        {
+            "gameTime": "1 - 02:37",
+            "label": "Foul",
+            "position": "157000",
+            "half": "1",
+            "confidence": "0.2289",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 16:39",
+            "label": "Corner",
+            "position": "999000",
+            "half": "1",
+            "confidence": "0.3634",
+            "comment": "The resulting corner from [PLAYER] ([TEAM]) is cleared."
+        },
+        {
+            "gameTime": "1 - 13:33",
+            "label": "Corner",
+            "position": "813000",
+            "half": "1",
+            "confidence": "0.3703",
+            "comment": "The resulting corner from [PLAYER] ([TEAM]) is cleared."
+        },
+        {
+            "gameTime": "1 - 13:17",
+            "label": "Corner",
+            "position": "797000",
+            "half": "1",
+            "confidence": "0.3738",
+            "comment": "The resulting corner from [PLAYER] ([TEAM]) is cleared."
+        },
+        {
+            "gameTime": "1 - 24:15",
+            "label": "Shots on target",
+            "position": "1455000",
+            "half": "1",
+            "confidence": "0.3209",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 14:57",
+            "label": "Shots on target",
+            "position": "897000",
+            "half": "1",
+            "confidence": "0.3426",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 36:19",
+            "label": "Corner",
+            "position": "2179000",
+            "half": "1",
+            "confidence": "0.3475",
+            "comment": "The resulting corner from [PLAYER] ([TEAM]) is cleared by the opposition's defence."
+        },
+        {
+            "gameTime": "1 - 35:49",
+            "label": "Shots on target",
+            "position": "2149000",
+            "half": "1",
+            "confidence": "0.3577",
+            "comment": "The resulting corner from [PLAYER] ([TEAM]) is cleared."
+        },
+        {
+            "gameTime": "1 - 37:07",
+            "label": "Substitution",
+            "position": "2227000",
+            "half": "1",
+            "confidence": "0.3104",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 14:11",
+            "label": "Corner",
+            "position": "851000",
+            "half": "1",
+            "confidence": "0.3502",
+            "comment": "The resulting corner from [PLAYER] ([TEAM]) is cleared."
+        },
+        {
+            "gameTime": "1 - 30:01",
+            "label": "Shots on target",
+            "position": "1801000",
+            "half": "1",
+            "confidence": "0.3670",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 15:27",
+            "label": "Shots on target",
+            "position": "927000",
+            "half": "1",
+            "confidence": "0.3716",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 03:07",
+            "label": "Shots on target",
+            "position": "187000",
+            "half": "1",
+            "confidence": "0.2867",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 12:49",
+            "label": "Shots on target",
+            "position": "769000",
+            "half": "1",
+            "confidence": "0.3587",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 41:15",
+            "label": "Shots on target",
+            "position": "2475000",
+            "half": "1",
+            "confidence": "0.3192",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 23:27",
+            "label": "Shots on target",
+            "position": "1407000",
+            "half": "1",
+            "confidence": "0.3987",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 06:09",
+            "label": "Shots on target",
+            "position": "369000",
+            "half": "1",
+            "confidence": "0.3742",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 03:33",
+            "label": "Shots on target",
+            "position": "213000",
+            "half": "1",
+            "confidence": "0.2539",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 17:09",
+            "label": "Shots on target",
+            "position": "1029000",
+            "half": "1",
+            "confidence": "0.3447",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 28:45",
+            "label": "Shots on target",
+            "position": "1725000",
+            "half": "1",
+            "confidence": "0.4112",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 34:05",
+            "label": "Shots on target",
+            "position": "2045000",
+            "half": "1",
+            "confidence": "0.4208",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 19:35",
+            "label": "Shots on target",
+            "position": "1175000",
+            "half": "1",
+            "confidence": "0.3327",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 27:47",
+            "label": "Shots on target",
+            "position": "1667000",
+            "half": "1",
+            "confidence": "0.4478",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 21:31",
+            "label": "Shots on target",
+            "position": "1291000",
+            "half": "1",
+            "confidence": "0.4202",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 27:03",
+            "label": "Shots on target",
+            "position": "1623000",
+            "half": "1",
+            "confidence": "0.4666",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 42:53",
+            "label": "Shots on target",
+            "position": "2573000",
+            "half": "1",
+            "confidence": "0.4264",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 22:59",
+            "label": "Shots on target",
+            "position": "1379000",
+            "half": "1",
+            "confidence": "0.4079",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 27:27",
+            "label": "Shots on target",
+            "position": "1647000",
+            "half": "1",
+            "confidence": "0.4886",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 05:15",
+            "label": "Shots on target",
+            "position": "315000",
+            "half": "1",
+            "confidence": "0.4110",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 20:47",
+            "label": "Shots on target",
+            "position": "1247000",
+            "half": "1",
+            "confidence": "0.4541",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 33:11",
+            "label": "Shots on target",
+            "position": "1991000",
+            "half": "1",
+            "confidence": "0.4685",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 31:23",
+            "label": "Shots on target",
+            "position": "1883000",
+            "half": "1",
+            "confidence": "0.4615",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 42:31",
+            "label": "Shots on target",
+            "position": "2551000",
+            "half": "1",
+            "confidence": "0.4730",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 33:43",
+            "label": "Shots on target",
+            "position": "2023000",
+            "half": "1",
+            "confidence": "0.4627",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 45:35",
+            "label": "Shots on target",
+            "position": "2735000",
+            "half": "1",
+            "confidence": "0.4141",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 40:15",
+            "label": "Shots on target",
+            "position": "2415000",
+            "half": "1",
+            "confidence": "0.4726",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 45:03",
+            "label": "Shots on target",
+            "position": "2703000",
+            "half": "1",
+            "confidence": "0.4256",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 31:45",
+            "label": "Shots on target",
+            "position": "1905000",
+            "half": "1",
+            "confidence": "0.4393",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 40:47",
+            "label": "Shots on target",
+            "position": "2447000",
+            "half": "1",
+            "confidence": "0.4336",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 07:15",
+            "label": "Shots on target",
+            "position": "435000",
+            "half": "1",
+            "confidence": "0.4417",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 38:01",
+            "label": "Shots on target",
+            "position": "2281000",
+            "half": "1",
+            "confidence": "0.4247",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 44:39",
+            "label": "Shots on target",
+            "position": "2679000",
+            "half": "1",
+            "confidence": "0.4456",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 39:05",
+            "label": "Shots on target",
+            "position": "2345000",
+            "half": "1",
+            "confidence": "0.4645",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 09:43",
+            "label": "Shots on target",
+            "position": "583000",
+            "half": "1",
+            "confidence": "0.3413",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 04:17",
+            "label": "Shots on target",
+            "position": "257000",
+            "half": "1",
+            "confidence": "0.4403",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 35:15",
+            "label": "Shots on target",
+            "position": "2115000",
+            "half": "1",
+            "confidence": "0.4259",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 11:43",
+            "label": "Shots on target",
+            "position": "703000",
+            "half": "1",
+            "confidence": "0.4453",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 12:09",
+            "label": "Shots on target",
+            "position": "729000",
+            "half": "1",
+            "confidence": "0.4402",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 11:15",
+            "label": "Shots on target",
+            "position": "675000",
+            "half": "1",
+            "confidence": "0.4305",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 26:15",
+            "label": "Shots on target",
+            "position": "1575000",
+            "half": "1",
+            "confidence": "0.4411",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 42:07",
+            "label": "Shots on target",
+            "position": "2527000",
+            "half": "1",
+            "confidence": "0.4360",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 43:47",
+            "label": "Shots on target",
+            "position": "2627000",
+            "half": "1",
+            "confidence": "0.4606",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 29:11",
+            "label": "Shots on target",
+            "position": "1751000",
+            "half": "1",
+            "confidence": "0.4375",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 20:19",
+            "label": "Shots on target",
+            "position": "1219000",
+            "half": "1",
+            "confidence": "0.4614",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 46:15",
+            "label": "Shots on target",
+            "position": "2775000",
+            "half": "1",
+            "confidence": "0.4484",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 32:15",
+            "label": "Shots on target",
+            "position": "1935000",
+            "half": "1",
+            "confidence": "0.4226",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 06:53",
+            "label": "Shots on target",
+            "position": "413000",
+            "half": "1",
+            "confidence": "0.4268",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 10:27",
+            "label": "Shots on target",
+            "position": "627000",
+            "half": "1",
+            "confidence": "0.4200",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 25:29",
+            "label": "Goal",
+            "position": "1529000",
+            "half": "1",
+            "confidence": "0.2560",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 09:23",
+            "label": "Shots on target",
+            "position": "563000",
+            "half": "1",
+            "confidence": "0.4367",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 01:25",
+            "label": "Shots on target",
+            "position": "85000",
+            "half": "1",
+            "confidence": "0.3953",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 41:47",
+            "label": "Shots on target",
+            "position": "2507000",
+            "half": "1",
+            "confidence": "0.4494",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 00:45",
+            "label": "Shots on target",
+            "position": "45000",
+            "half": "1",
+            "confidence": "0.4763",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 21:05",
+            "label": "Shots on target",
+            "position": "1265000",
+            "half": "1",
+            "confidence": "0.4433",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 04:43",
+            "label": "Shots on target",
+            "position": "283000",
+            "half": "1",
+            "confidence": "0.4326",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 34:43",
+            "label": "Shots on target",
+            "position": "2083000",
+            "half": "1",
+            "confidence": "0.3850",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 08:33",
+            "label": "Shots on target",
+            "position": "513000",
+            "half": "1",
+            "confidence": "0.4498",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 00:15",
+            "label": "Shots on target",
+            "position": "15000",
+            "half": "1",
+            "confidence": "0.3585",
+            "comment": "The whistle blows and [REFEREE] starts the second half."
+        },
+        {
+            "gameTime": "1 - 08:55",
+            "label": "Shots on target",
+            "position": "535000",
+            "half": "1",
+            "confidence": "0.4337",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "1 - 38:29",
+            "label": "Shots on target",
+            "position": "2309000",
+            "half": "1",
+            "confidence": "0.4532",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 17:31",
+            "label": "Shots on target",
+            "position": "1051000",
+            "half": "1",
+            "confidence": "0.4489",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 18:19",
+            "label": "Shots on target",
+            "position": "1099000",
+            "half": "1",
+            "confidence": "0.4389",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "1 - 18:35",
+            "label": "Shots on target",
+            "position": "1115000",
+            "half": "1",
+            "confidence": "0.4571",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 36:53",
+            "label": "Substitution",
+            "position": "2213000",
+            "half": "2",
+            "confidence": "0.4863",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 19:25",
+            "label": "Shots on target",
+            "position": "1165000",
+            "half": "2",
+            "confidence": "0.3234",
+            "comment": "The resulting corner from [PLAYER] ([TEAM]) is cleared by the opposition's defence."
+        },
+        {
+            "gameTime": "2 - 36:29",
+            "label": "Substitution",
+            "position": "2189000",
+            "half": "2",
+            "confidence": "0.3294",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 19:05",
+            "label": "Shots on target",
+            "position": "1145000",
+            "half": "2",
+            "confidence": "0.3331",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 35:53",
+            "label": "Corner",
+            "position": "2153000",
+            "half": "2",
+            "confidence": "0.3513",
+            "comment": "The resulting corner from [PLAYER] ([TEAM]) is cleared."
+        },
+        {
+            "gameTime": "2 - 38:27",
+            "label": "Shots on target",
+            "position": "2307000",
+            "half": "2",
+            "confidence": "0.3352",
+            "comment": "The resulting corner from [PLAYER] ([TEAM]) is cleared by the opposition's defence."
+        },
+        {
+            "gameTime": "2 - 31:31",
+            "label": "Shots on target",
+            "position": "1891000",
+            "half": "2",
+            "confidence": "0.3196",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 47:41",
+            "label": "Goal",
+            "position": "2861000",
+            "half": "2",
+            "confidence": "0.5610",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 47:19",
+            "label": "Goal",
+            "position": "2839000",
+            "half": "2",
+            "confidence": "0.5335",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 24:01",
+            "label": "Goal",
+            "position": "1441000",
+            "half": "2",
+            "confidence": "0.5363",
+            "comment": "Goal! [PLAYER] ([TEAM]) was in the right place at the right time to pounce on the rebound"
+        },
+        {
+            "gameTime": "2 - 30:03",
+            "label": "Substitution",
+            "position": "1803000",
+            "half": "2",
+            "confidence": "0.2890",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 25:55",
+            "label": "Goal",
+            "position": "1555000",
+            "half": "2",
+            "confidence": "0.5311",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 29:47",
+            "label": "Goal",
+            "position": "1787000",
+            "half": "2",
+            "confidence": "0.4485",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 48:07",
+            "label": "Goal",
+            "position": "2887000",
+            "half": "2",
+            "confidence": "0.5004",
+            "comment": "Goal! [PLAYER] ([TEAM]) was in the right place at the right time to pounce on the rebound"
+        },
+        {
+            "gameTime": "2 - 13:01",
+            "label": "Shots on target",
+            "position": "781000",
+            "half": "2",
+            "confidence": "0.3532",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 22:51",
+            "label": "Shots on target",
+            "position": "1371000",
+            "half": "2",
+            "confidence": "0.3450",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 45:41",
+            "label": "Goal",
+            "position": "2741000",
+            "half": "2",
+            "confidence": "0.3485",
+            "comment": "The resulting corner from [PLAYER] ([TEAM]) is cleared by the opposition's defence."
+        },
+        {
+            "gameTime": "2 - 42:45",
+            "label": "Shots on target",
+            "position": "2565000",
+            "half": "2",
+            "confidence": "0.3395",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 32:49",
+            "label": "Shots on target",
+            "position": "1969000",
+            "half": "2",
+            "confidence": "0.4300",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 06:03",
+            "label": "Shots on target",
+            "position": "363000",
+            "half": "2",
+            "confidence": "0.3850",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 32:33",
+            "label": "Shots on target",
+            "position": "1953000",
+            "half": "2",
+            "confidence": "0.4119",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 21:57",
+            "label": "Shots on target",
+            "position": "1317000",
+            "half": "2",
+            "confidence": "0.4329",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 16:15",
+            "label": "Shots on target",
+            "position": "975000",
+            "half": "2",
+            "confidence": "0.3557",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 46:09",
+            "label": "Shots on target",
+            "position": "2769000",
+            "half": "2",
+            "confidence": "0.3565",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 02:19",
+            "label": "Shots on target",
+            "position": "139000",
+            "half": "2",
+            "confidence": "0.4073",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 38:01",
+            "label": "Shots on target",
+            "position": "2281000",
+            "half": "2",
+            "confidence": "0.4467",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 10:21",
+            "label": "Shots on target",
+            "position": "621000",
+            "half": "2",
+            "confidence": "0.3790",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 10:03",
+            "label": "Shots on target",
+            "position": "603000",
+            "half": "2",
+            "confidence": "0.4335",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 02:47",
+            "label": "Shots on target",
+            "position": "167000",
+            "half": "2",
+            "confidence": "0.4345",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 21:03",
+            "label": "Shots on target",
+            "position": "1263000",
+            "half": "2",
+            "confidence": "0.4182",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 06:57",
+            "label": "Shots on target",
+            "position": "417000",
+            "half": "2",
+            "confidence": "0.3989",
+            "comment": "The resulting corner from [PLAYER] ([TEAM]) is cleared by the opposition's defence."
+        },
+        {
+            "gameTime": "2 - 30:57",
+            "label": "Shots on target",
+            "position": "1857000",
+            "half": "2",
+            "confidence": "0.2982",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 12:29",
+            "label": "Shots on target",
+            "position": "749000",
+            "half": "2",
+            "confidence": "0.4237",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 04:27",
+            "label": "Shots on target",
+            "position": "267000",
+            "half": "2",
+            "confidence": "0.4123",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 43:53",
+            "label": "Shots on target",
+            "position": "2633000",
+            "half": "2",
+            "confidence": "0.3584",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 08:03",
+            "label": "Shots on target",
+            "position": "483000",
+            "half": "2",
+            "confidence": "0.3430",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 32:11",
+            "label": "Shots on target",
+            "position": "1931000",
+            "half": "2",
+            "confidence": "0.3835",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 03:37",
+            "label": "Shots on target",
+            "position": "217000",
+            "half": "2",
+            "confidence": "0.3440",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 14:27",
+            "label": "Shots on target",
+            "position": "867000",
+            "half": "2",
+            "confidence": "0.3861",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 05:27",
+            "label": "Shots on target",
+            "position": "327000",
+            "half": "2",
+            "confidence": "0.4205",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 01:25",
+            "label": "Shots on target",
+            "position": "85000",
+            "half": "2",
+            "confidence": "0.3801",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 11:47",
+            "label": "Shots on target",
+            "position": "707000",
+            "half": "2",
+            "confidence": "0.4636",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 15:05",
+            "label": "Shots on target",
+            "position": "905000",
+            "half": "2",
+            "confidence": "0.2467",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 16:45",
+            "label": "Shots on target",
+            "position": "1005000",
+            "half": "2",
+            "confidence": "0.3070",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 13:43",
+            "label": "Shots on target",
+            "position": "823000",
+            "half": "2",
+            "confidence": "0.4029",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 43:33",
+            "label": "Shots on target",
+            "position": "2613000",
+            "half": "2",
+            "confidence": "0.4044",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 00:47",
+            "label": "Shots on target",
+            "position": "47000",
+            "half": "2",
+            "confidence": "0.4081",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 17:47",
+            "label": "Shots on target",
+            "position": "1067000",
+            "half": "2",
+            "confidence": "0.4458",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 11:25",
+            "label": "Shots on target",
+            "position": "685000",
+            "half": "2",
+            "confidence": "0.4468",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 40:31",
+            "label": "Shots on target",
+            "position": "2431000",
+            "half": "2",
+            "confidence": "0.4370",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 33:43",
+            "label": "Shots on target",
+            "position": "2023000",
+            "half": "2",
+            "confidence": "0.4521",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 35:15",
+            "label": "Shots on target",
+            "position": "2115000",
+            "half": "2",
+            "confidence": "0.4562",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 41:25",
+            "label": "Shots on target",
+            "position": "2485000",
+            "half": "2",
+            "confidence": "0.4249",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 46:55",
+            "label": "Shots on target",
+            "position": "2815000",
+            "half": "2",
+            "confidence": "0.4070",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 08:43",
+            "label": "Shots on target",
+            "position": "523000",
+            "half": "2",
+            "confidence": "0.4432",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 14:45",
+            "label": "Shots on target",
+            "position": "885000",
+            "half": "2",
+            "confidence": "0.4313",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 09:11",
+            "label": "Shots on target",
+            "position": "551000",
+            "half": "2",
+            "confidence": "0.4908",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 00:15",
+            "label": "Kick-off",
+            "position": "15000",
+            "half": "2",
+            "confidence": "0.4071",
+            "comment": "The whistle blows and [REFEREE] starts the second half."
+        },
+        {
+            "gameTime": "2 - 39:39",
+            "label": "Shots on target",
+            "position": "2379000",
+            "half": "2",
+            "confidence": "0.4528",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 34:29",
+            "label": "Shots on target",
+            "position": "2069000",
+            "half": "2",
+            "confidence": "0.4541",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 28:19",
+            "label": "Shots on target",
+            "position": "1699000",
+            "half": "2",
+            "confidence": "0.4723",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 28:39",
+            "label": "Shots on target",
+            "position": "1719000",
+            "half": "2",
+            "confidence": "0.4539",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 15:27",
+            "label": "Shots on target",
+            "position": "927000",
+            "half": "2",
+            "confidence": "0.4379",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 41:07",
+            "label": "Shots on target",
+            "position": "2467000",
+            "half": "2",
+            "confidence": "0.4619",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        },
+        {
+            "gameTime": "2 - 27:19",
+            "label": "Shots on target",
+            "position": "1639000",
+            "half": "2",
+            "confidence": "0.4379",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 45:07",
+            "label": "Shots on target",
+            "position": "2707000",
+            "half": "2",
+            "confidence": "0.4454",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 44:19",
+            "label": "Shots on target",
+            "position": "2659000",
+            "half": "2",
+            "confidence": "0.4171",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 25:23",
+            "label": "Shots on target",
+            "position": "1523000",
+            "half": "2",
+            "confidence": "0.3967",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 27:01",
+            "label": "Shots on target",
+            "position": "1621000",
+            "half": "2",
+            "confidence": "0.2461",
+            "comment": "The referee stops play so that a substitution can be made and [PLAYER] ([TEAM]) replaces [PLAYER]."
+        },
+        {
+            "gameTime": "2 - 27:47",
+            "label": "Shots on target",
+            "position": "1667000",
+            "half": "2",
+            "confidence": "0.4382",
+            "comment": "The referee blows his whistle for half-time, bringing to a close the first 45 minutes of the match."
+        }
+    ]
+}
