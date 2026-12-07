@@ -62,8 +62,10 @@ SoccerCommentator/
     │   ├── 📄 PHAN_TICH_SO_SANH_BAIDU_VS_E2ESPOT_FEATURES.md # Báo cáo chuyên sâu đối sánh đặc trưng Baidu vs E2E-Spot
     │   └── 📄 E2E_SPOT_FEATURE_EXTRACTION_PLAN.md          # Kế hoạch & nguyên lý trích xuất Zero-Disk Footprint
     │
-    ├── 📁 notebooks/                      # Jupyter Notebooks thực nghiệm theo từng phiên bản (v1 -> v6)
-    │   ├── 📓 06_Colab_E2ESpot_Module2_ChannelResampler_Captioning.ipynb # [PHIÊN BẢN CHÍNH THỨC v6 - Colab] Channel-Resampler + GPT-2
+    ├── 📁 notebooks/                      # Jupyter Notebooks thực nghiệm theo từng phiên bản (v1 -> v6, NB1-NB2)
+    │   ├── 📓 09_NB1_E2ESpot_Baseline_and_BranchA.ipynb # [THỰC NGHIỆM MỚI] Baseline B0_full + Nhánh A Action Spotting (9 models)
+    │   ├── 📓 10_NB2_E2ESpot_BranchB_and_CrossDVC.ipynb # [THỰC NGHIỆM MỚI] Nhánh B Captioning + Cross-DVC Integration
+    │   ├── 📓 06_Colab_E2ESpot_Module2_ChannelResampler_Captioning.ipynb # [PHIÊN BẢN CŨ v6 - Colab] Channel-Resampler + GPT-2
     │   ├── 📓 06_E2ESpot_Module2_ChannelResampler_Captioning.ipynb       # [PHIÊN BẢN CHÍNH THỨC v6 - Kaggle Dual-GPU]
     │   ├── 📓 06_Check_SoccerNet_Label_Distribution.ipynb                # Kiểm tra phân phối nhãn sự kiện SoccerNet
     │   ├── 📓 05_DeLTA_E2ESpot_Clean_TwoStage_v5.ipynb     # [Bản thử nghiệm v5] Two-Stage From Scratch, Gaussian NMS

@@ -2,77 +2,76 @@
 # -*- coding: utf-8 -*-
 """
 Script tự động biên dịch Kaggle Notebook:
-08_Optimal_E2E_Temporal_Context_Window.ipynb
+08_Optimal_E2E_Temporal_Context_Window.ipynb (Phiên bản Đã Sửa Lỗi — v2)
 
-Mục tiêu khoa học:
-Khảo sát định lượng cửa sổ ngữ cảnh thời gian tối ưu cho E2E-Spot (2.0833 FPS)
-nhằm tái tạo đầy đủ thông tin ngữ cảnh tương đương Baidu 30s (1.0 FPS, 30 frames)
-phục vụ bài toán Dense Soccer Video Captioning (Module 2).
-
-Kiến trúc tối ưu hóa hiệu năng cao trên Kaggle:
-1. Hỗ trợ song song Dual GPU T4 x2: Tự động phân chia tải trận đấu cho GPU 0 và GPU 1.
-2. Lấy mẫu gom cụm (Clustered Stratified Sampling): 400 sự kiện gom trong ~35 trận đa dạng.
-3. Trích xuất cuốn chiếu & Tự động xóa file (Streaming Slice Extraction & Immediate Disk Cleanup):
-   Dung lượng đĩa tại /tmp luôn giữ ở mức < 300 MB!
-4. GPU-Accelerated CKA & Normalization: Tính toán nghiệm đóng siêu tốc trên CUDA Tensor Cores.
+Khắc phục triệt để các lỗi toán học & thực nghiệm ở bản v1:
+1. Sửa lỗi sai nhóm nhãn ('penalty-missed' & 'soccer-ball-own' thuộc 'high_impact', không phải 'contextual');
+   tách riêng 'contextual' (attendance/funfact) khỏi phân tích động lực học hành động sân cỏ.
+2. Sửa lỗi tràn biên ngầm định gây 99.88% ở T=30s: Kiểm tra chặt center_k ± half_win nằm trọn trong độ dài hiệp thực tế.
+3. Sửa lỗi Min-Max stretching & FWHM lấy đầu-cuối (từng thổi phồng 6.8% thành 'active duration = 28.32s'):
+   Bổ sung 200 mẫu Non-Event Background thật cùng trận để đo % vượt nền thật và FWHM liên tục quanh đỉnh chính.
+4. Sửa lỗi 'Energy Ratio' tầm thường (vốn tỷ lệ tuyến tính với L_T/63) -> thay bằng:
+   (a) Excess Velocity Energy trên nền Non-Event BG, và (b) Match-Demeaned Deviation Energy.
+5. Sửa lỗi 'Trajectory CKA' bị nhiễm tương đồng tĩnh cấp trận đấu (match identity leakage):
+   Trừ vector trung bình của chính hiệp đấu (Match-Mean Subtraction) trước khi tính Self-CKA & Cross-CKA.
+6. Bổ sung Trục 3B quyết định: Đo trực tiếp đường cong Context-Window Probing (5-fold Match-Level GroupKFold Macro-F1)
+   trên toàn dải T in {1, 2, 4, 6, 8, 10, 16, 20, 30}s và so sánh Symmetric vs Pre-biased vs Post-biased.
+7. Sửa lỗi ghi chú Cell 1 ('32 visual tokens' -> '8 visual tokens' đúng chuẩn DeLTA Lab netvlad.py).
 """
 
 import os
 import json
 import ast
 
+
 def build_optimal_context_notebook():
     cells = []
 
     # ==============================================================================
-    # Cell 1: Markdown - Header, Research Scope & Mathematical Foundations
+    # Cell 1: Markdown - Header, Research Scope & Corrected Foundations
     # ==============================================================================
-    c1_md = """# ⏱️ OPTIMAL TEMPORAL CONTEXT WINDOW: E2E-SPOT (2.083 FPS) VS BAIDU (1.0 FPS)
-## Khảo Sát Định Lượng Cửa Sổ Thời Gian & Số Lượng Frame Tối Ưu Cho Soccer Dense Video Captioning
+    c1_md = """# ⏱️ OPTIMAL TEMPORAL CONTEXT WINDOW (V2 CORRECTED): E2E-SPOT (2.0833 FPS) VS BAIDU (1.0 FPS)
+## Khảo Sát Định Lượng Cửa Sổ Thời Gian Tối Ưu Cho Soccer Dense Video Captioning
 
-> **Vấn đề cốt lõi đặt ra từ thực nghiệm v1 -> v6**:
-> * **Baidu Baseline (DeLTA Lab)**: Dùng cửa sổ cố định **30 giây** ($[-15\\text{s}, +15\\text{s}]$ tại 1.0 FPS = **30 frames** $\\times 8576\\text{d}$) đưa vào Q-Former + GPT-2, đạt BLEU-4 $\\approx 25\\%$.
-> * **E2E-Spot v3 - v5**: Lấy 30 giây của E2E-Spot ($63\\text{ frames} \\times 736\\text{d}$), gặp hiện tượng loãng thông tin và tăng chi phí token lên gấp đôi.
-> * **E2E-Spot v6 (Module 2)**: Thu gọn cực đoan về duy nhất **1 anchor frame tại $t^*$** ($1 \\times 736\\text{d}$), dẫn đến sụp đổ thảm họa BLEU-4 còn **2.86%** vì mất toàn bộ ngữ cảnh động lực học (buildup, tranh chấp, hậu quả).
->
-> 🎯 **CÂU HỎI KHOA HỌC THEN CHỐT**:
-> **Baidu cần 30 giây (30 frames), vậy E2E-Spot (2.0833 FPS) thực sự cần bao nhiêu giây ($T$) và bao nhiêu frame liên tục ($L_T$) để nắm trọn vẹn ngữ cảnh hành động mà không bị loãng nhiễu?**
+> **Bối cảnh thực nghiệm:**
+> * **Baidu Baseline (DeLTA Lab):** Dùng cửa sổ cố định **30 giây** ($[-15\\text{s}, +15\\text{s}]$ @ $1.0\\text{ FPS} = 30\\text{ frames} \\times 8576\\text{d}$) qua `QFormerVideoPooling` nén thành **8 visual tokens** (`num_tokens=8` trong `netvlad.py`) rồi đưa vào GPT-2.
+> * **Bài toán đặt ra cho E2E-Spot ($25/12 \\approx 2.0833\\text{ FPS}, 736\\text{d}$):** Nếu cắt quá ngắn ($1\\text{ frame}$) sẽ mất toàn bộ ngữ cảnh pha bóng; nếu lấy quá dài ($30\\text{s} = 63\\text{ frames}$) liệu có bị loãng nhiễu hay dư thừa token?
+> * **Các lỗi của bản v1 đã được sửa triệt để trong v2:**
+>   1. Loại bỏ `contextual` (`attendance`/`funfact`) khỏi đường cong hành động, đối chiếu trực tiếp với **200 đoạn Non-Event Background thật** và sửa lỗi tràn biên (`99.88%`).
+>   2. Bỏ Min-Max stretching phóng đại nhiễu (`28.32s`), dùng **% Excess Velocity trên nền BG** và **FWHM liên tục quanh đỉnh**.
+>   3. Trừ **trung bình hiệp đấu (Match-Mean Demeaning)** trước khi tính **Self-CKA & Cross-CKA**, triệt tiêu rò rỉ nhận diện trận đấu.
+>   4. Bổ sung **Trục 3B: Direct Context-Window Probing (5-fold Match-Level GroupKFold)** để đo trực tiếp ở cửa sổ $T$ nào khả năng phân biệt hành động đạt đỉnh và bắt đầu bão hòa/loãng.
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
-│               5 TRỤC ĐO LƯỜNG ĐỊNH LƯỢNG CỬA SỔ THỜI GIAN TỐI ƯU                       │
+│               5 TRỤC ĐO LƯỜNG CHUẨN HÓA (V2 CORRECTED — E2E-SPOT CONTEXT)              │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
-│ 1. BẢNG BIẾN THIÊN VẬN TỐC THEO THỜI GIAN (Temporal Velocity Profile Delta_t):         │
-│    • Delta_t = ||v_t - v_{t-1}||_2 đo tốc độ chuyển động đặc trưng quanh mốc t*.      │
-│    • So sánh trực quan: Baidu (1 FPS, 29 bước) vs E2E-Spot (2.083 FPS, 62 bước).      │
-│    • Xác định ranh giới bắt đầu (t_start) và kết thúc (t_end) khi vượt ngưỡng nhiễu nền│
+│ 1. EXCESS VELOCITY PROFILE SO VỚI NON-EVENT BACKGROUND:                                │
+│    • Delta_t = ||v_hat_t - v_hat_{t-1}||_2 (L2-normalized), tách riêng từng nhóm.      │
+│    • So trực tiếp với đường nền Non-Event BG (±SEM) & đo FWHM liên tục quanh đỉnh.     │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
-│ 2. TỶ LỆ NĂNG LƯỢNG ĐỘNG TÍCH LŨY (Cumulative Dynamic Energy Saturation):              │
-│    • Năng lượng trong cửa sổ T giây: Energy(T) / Energy(30s) * 100%.                   │
-│    • Quét T in {1s, 2s, 4s, 6s, 8s, 10s, 16s, 20s, 30s} liên tục (L_T frames).        │
-│    • Tìm mốc T đạt 80%, 90%, 95% tổng thông tin biến thiên của sự kiện.                │
+│ 2. NĂNG LƯỢNG BIẾN ĐỘNG & BẤT ĐỐI XỨNG QUANH t* (MATCH-DEMEANED & EXCESS ENERGY):      │
+│    • Excess Velocity Energy & Match-Demeaned Deviation Energy theo dải T in [1..30]s.  │
+│    • Phân tích bất đối xứng Pre vs Post alpha tách riêng từng nhóm hành động.          │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
-│ 3. ĐỘ TƯƠNG ĐỒNG QUỸ ĐẠO HÌNH HỌC (Temporal Trajectory Linear CKA):                   │
-│    • Đo CKA(Baidu_30s, E2E_T) giữa chuỗi gốc Baidu 30s và chuỗi E2E trong T giây.      │
-│    • Tỷ lệ bảo toàn cấu trúc liên kết: CKA(T) / CKA(30s) * 100%.                       │
+│ 3. MATCH-DEMEANED TRAJECTORY CKA (SELF-CKA & CROSS-CKA):                               │
+│    • Đo CKA(E2E_T_res, E2E_30s_res) và CKA(Baidu_30s_res, E2E_T_res) sau khi trừ mean. │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
-│ 4. PHÂN TÍCH BẤT ĐỐI XỨNG THỜI GIAN (Pre-Event vs Post-Event Asymmetry):               │
-│    • So sánh pha dàn xếp (t < t*) vs pha hậu quả (t > t*).                             │
-│    • Tỷ lệ năng lượng: Buildup vs Reaction cho từng nhóm hành động (Goal, Card,...).   │
+│ 3B. CONTEXT-WINDOW ACTION PROBING CURVE (5-FOLD MATCH-LEVEL GROUPKFOLD):               │
+│    • Quét T in {1, 2, 4, 6, 8, 10, 16, 20, 30}s (Symmetric vs Pre-biased vs Post-biased)│
+│    • Đo Macro-F1 & Balanced Acc phân loại nhóm hành động theo độ rộng cửa sổ T.        │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
-│ 5. ĐIỂM UỐN BÃO HÒA (ELBOW POINT) & ĐÁNH ĐỔI TOKEN BUDGET CHO CAPTIONING:              │
-│    • Đồ thị 2 trục: % Thông tin nắm giữ vs Chi phí Token nạp vào Decoder (GPT-2).     │
-│    • Xác định "Sweet Spot" T* và L_T* tối ưu tuyệt đối cho kiến trúc v7 Module 2.      │
+│ 4. ĐIỂM BÃO HÒA & KHUYẾN NGHỊ DẢI T* CHO ABLATION TRÊN GPT-2:                          │
+│    • Tổng hợp bằng chứng CKA + Context Probing + Token Budget -> gợi ý vùng T*.        │
 └────────────────────────────────────────────────────────────────────────────────────────┘
-```
-"""
+```"""
     cells.append({"cell_type": "markdown", "metadata": {}, "source": [c1_md]})
 
     # ==============================================================================
     # Cell 2: Code - Environment Setup, Logging, Kaggle Secrets & Dual GPU Check
     # ==============================================================================
     c2_code = """# ==============================================================================
-# Cell 2: THIẾT LẬP MÔI TRƯỜNG, NẠP HF_TOKEN TỪ SECRETS & CẤU HÌNH DUAL GPU T4 x2
+# Cell 2: THIẾT LẬP MÔI TRƯỜNG, NẠP HF_TOKEN & CẤU HÌNH TÍNH TOÁN
 # ==============================================================================
 import os
 import sys
@@ -80,9 +79,9 @@ import gc
 import json
 import time
 import random
+import shutil
 import logging
 import warnings
-import shutil
 import subprocess
 import numpy as np
 import pandas as pd
@@ -94,13 +93,12 @@ from tqdm.auto import tqdm
 warnings.filterwarnings("ignore")
 os.environ["PYTHONWARNINGS"] = "ignore"
 
-# Điều hướng toàn bộ Cache sang /tmp/ để giữ /kaggle/working = 0 MB
 os.environ["TORCH_HOME"] = "/tmp/torch_cache"
 os.environ["HF_HOME"] = "/tmp/hf_cache"
 os.environ["TRANSFORMERS_CACHE"] = "/tmp/hf_cache"
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 
-WORKSPACE_DIR = "/tmp/analysis_workspace"
+WORKSPACE_DIR = "/tmp/analysis_workspace_context_v2"
 PLOTS_DIR = os.path.join(WORKSPACE_DIR, "plots")
 DATA_DIR = os.path.join(WORKSPACE_DIR, "data")
 os.makedirs(PLOTS_DIR, exist_ok=True)
@@ -111,7 +109,7 @@ class CleanLogFilter(logging.Filter):
         msg = record.getMessage()
         return not any(k in msg for k in ["HTTP Request:", "huggingface.co", "urllib3", "connection"])
 
-logger = logging.getLogger("OptimalContext")
+logger = logging.getLogger("OptimalContextV2")
 logger.setLevel(logging.INFO)
 for h in list(logger.handlers):
     logger.removeHandler(h)
@@ -120,16 +118,15 @@ sh.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s", dat
 sh.addFilter(CleanLogFilter())
 logger.addHandler(sh)
 
-logger.info("📦 Đang kiểm tra và cài đặt các thư viện chuyên dụng...")
+logger.info("📦 Đang kiểm tra và cài đặt thư viện...")
 subprocess.run([
     sys.executable, "-m", "pip", "install", "-q",
     "SoccerNet", "huggingface_hub", "scikit-learn", "scipy", "seaborn", "matplotlib"
 ], check=True)
 
 from kaggle_secrets import UserSecretsClient
-from huggingface_hub import HfApi, hf_hub_download, snapshot_download, login
+from huggingface_hub import hf_hub_download, snapshot_download, login
 from huggingface_hub.utils import disable_progress_bars
-
 disable_progress_bars()
 
 HF_TOKEN = None
@@ -139,11 +136,9 @@ try:
     if HF_TOKEN:
         os.environ["HF_TOKEN"] = HF_TOKEN
         login(token=HF_TOKEN, add_to_git_credential=False)
-        logger.info("🔑 [Kaggle Secrets] Đã kết nối và xác thực thành công Hugging Face Token!")
-    else:
-        logger.warning("⚠️ [Kaggle Secrets] Secret 'HF_TOKEN' rỗng. Nếu repo E2E là Private thì cần cấp quyền.")
+        logger.info("🔑 [Kaggle Secrets] Đã xác thực HF_TOKEN!")
 except Exception as e:
-    logger.info(f"ℹ️ [Kaggle Secrets] Không tìm thấy secret 'HF_TOKEN' ({e}).")
+    logger.info(f"ℹ️ [Kaggle Secrets] Không tìm thấy HF_TOKEN ({e}).")
 
 def set_deterministic_seed(seed=42):
     random.seed(seed)
@@ -153,229 +148,185 @@ def set_deterministic_seed(seed=42):
         torch.cuda.manual_seed_all(seed)
         torch.backends.cudnn.deterministic = True
         torch.backends.cudnn.benchmark = False
-    logger.info(f"🔒 Đã thiết lập Deterministic Seed = {seed}")
 
 set_deterministic_seed(42)
 
-# Nhận diện cấu hình Dual GPU T4 x2
 num_gpus = torch.cuda.device_count()
-logger.info(f"🚀 Môi trường tăng tốc phần cứng: {num_gpus} GPU khả dụng")
-for idx in range(num_gpus):
-    vram = torch.cuda.get_device_properties(idx).total_memory / (1024**3)
-    logger.info(f"   • GPU {idx}: {torch.cuda.get_device_name(idx)} ({vram:.1f} GB VRAM)")
-
 device_main = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-
 FPS_BAIDU = 1.0
-FPS_E2E = 25.0 / 12.0  # 2.0833333333333335 FPS (Stride 12 chuẩn ECCV 2022)
-WINDOW_TOTAL_SEC = 30.0  # [-15s, +15s]
-logger.info(f"📐 Thông số video: Baidu FPS={FPS_BAIDU:.4f} | E2E-Spot FPS={FPS_E2E:.4f} (Stride 12/25)")
+FPS_E2E = 25.0 / 12.0  # 2.0833333333333335 FPS
+logger.info(f"🚀 Thiết bị: {device_main} ({num_gpus} GPU) | Baidu FPS={FPS_BAIDU:.4f} | E2E FPS={FPS_E2E:.4f}")
 """
     cells.append({"cell_type": "code", "metadata": {}, "source": [c2_code]})
 
     # ==============================================================================
-    # Cell 3: Code - Load 400 Stratified Sampled Events (Clustered Sampling ~35 Games)
+    # Cell 3: Code - Labels Download, Clean Taxonomy & Clustered Stratified Sampling
     # ==============================================================================
     c3_code = """# ==============================================================================
-# Cell 3: LẤY MẪU PHÂN TẦNG GOM CỤM (CLUSTERED STRATIFIED SAMPLING: 400 SỰ KIỆN / ~35 TRẬN)
+# Cell 3: TẢI NHÃN & LẤY MẪU PHÂN TẦNG GOM CỤM (~36-45 TRẬN ĐA DẠNG)
 # ==============================================================================
-# Giải quyết triệt để lỗi tràn bộ nhớ (Disk Overflow): Thay vì lấy mẫu ngẫu nhiên dàn trải ra 279 trận
-# (khiến việc tải Baidu + E2E ngốn tới 54 GB), ta gom 400 mẫu vào ~35 trận đa dạng nhất.
-# Tổng dung lượng tải giảm từ 54 GB xuống ~7 GB, kết hợp cơ chế xóa cuốn chiếu ở Cell 4!
-
 import glob
+from collections import defaultdict
 from SoccerNet.Downloader import SoccerNetDownloader
 
-SOCCERNET_DIR = "/tmp/SoccerNet"
+SOCCERNET_DIR = "/tmp/SoccerNet_Labels"
 os.makedirs(SOCCERNET_DIR, exist_ok=True)
+cached_meta_path = os.path.join(DATA_DIR, "sampled_events_v2.csv")
 
-cached_meta_path = os.path.join(DATA_DIR, "sampled_events.csv")
-alt_cached_path = "/tmp/analysis_workspace/data/sampled_events.csv"
-
-need_new_sampling = True
-if os.path.exists(cached_meta_path):
-    df_check = pd.read_csv(cached_meta_path)
-    if len(df_check) == 400 and df_check["game"].nunique() <= 45:
-        df_sampled = df_check
-        need_new_sampling = False
-        logger.info(f"📂 Đã nạp file metadata mẫu có sẵn (Gom cụm tối ưu: {df_sampled['game'].nunique()} trận).")
-
-if need_new_sampling:
-    logger.info("📥 Đang tự động tải Labels-caption.json để lấy mẫu phân tầng gom cụm...")
+all_label_files = glob.glob(f"{SOCCERNET_DIR}/**/Labels-caption.json", recursive=True)
+if len(all_label_files) == 0:
+    try:
+        snapshot_download(
+            repo_id="SoccerNet/SN-Labels",
+            repo_type="dataset",
+            allow_patterns="*Labels-caption.json",
+            local_dir=SOCCERNET_DIR
+        )
+    except Exception:
+        SoccerNetDownloader(LocalDirectory=SOCCERNET_DIR).downloadGames(
+            files=["Labels-caption.json"], task="caption", split=["train", "valid", "test"], verbose=False
+        )
     all_label_files = glob.glob(f"{SOCCERNET_DIR}/**/Labels-caption.json", recursive=True)
-    if len(all_label_files) == 0:
-        try:
-            snapshot_download(
-                repo_id="SoccerNet/SN-Labels",
-                repo_type="dataset",
-                allow_patterns="*Labels-caption.json",
-                local_dir=SOCCERNET_DIR
-            )
-            logger.info("✅ Đã tải Labels-caption.json từ Hugging Face.")
-        except Exception as e_hf:
-            logger.warning(f"⚠️ Hugging Face tải nhãn gặp lỗi: {e_hf}. Dùng SoccerNetDownloader...")
-            downloader = SoccerNetDownloader(LocalDirectory=SOCCERNET_DIR)
-            downloader.downloadGames(files=["Labels-caption.json"], task="caption", split=["train", "valid", "test"], verbose=False)
-        all_label_files = glob.glob(f"{SOCCERNET_DIR}/**/Labels-caption.json", recursive=True)
 
-    all_annotations = []
-    for fpath in all_label_files:
-        parts = fpath.replace("\\\\", "/").split("/")
-        if len(parts) >= 4:
-            canonical_game = f"{parts[-4]}/{parts[-3]}/{parts[-2]}"
-        else:
-            continue
-        try:
-            with open(fpath, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                for a in data.get("annotations", []):
-                    game_time_str = str(a.get("gameTime", "1 - 00:00")).strip()
-                    lbl = str(a.get("label", "")).strip().lower()
-                    caption_text = a.get("commentary", "") or a.get("description", "") or a.get("anonymized", "") or ""
-                    
-                    if " - " in game_time_str:
-                        try:
-                            game_half = int(game_time_str.split(" - ")[0].strip())
-                        except Exception:
-                            game_half = int(a.get("half", 1))
-                    else:
-                        game_half = int(a.get("half", 1))
-                    if game_half not in [1, 2]:
-                        continue
-                        
-                    pos_val = a.get("position")
-                    if pos_val is not None and str(pos_val).isdigit():
-                        t_sec = float(pos_val) / 1000.0
-                    else:
-                        try:
-                            m_str, s_str = game_time_str.split(" - ")[-1].split(":")
-                            t_sec = float(m_str) * 60.0 + float(s_str)
-                        except Exception:
-                            t_sec = 0.0
-                            
-                    all_annotations.append({
-                        "game": canonical_game,
-                        "half": game_half,
-                        "time_sec": t_sec,
-                        "label": lbl,
-                        "caption": caption_text
-                    })
-        except Exception:
-            continue
+all_annotations = []
+ann_lookup = defaultdict(list)
 
-    df_all = pd.DataFrame(all_annotations)
-    # Giới hạn <= 2680s để cửa sổ [-15s, +15s] nằm trọn trong hiệp 45 phút (2700s), tránh lặp frame biên do np.clip
-    df_all = df_all[(df_all["time_sec"] >= 16.0) & (df_all["time_sec"] <= 2680.0)].reset_index(drop=True)
+for fpath in all_label_files:
+    parts = fpath.replace("\\\\", "/").split("/")
+    if len(parts) < 4:
+        continue
+    canonical_game = f"{parts[-4]}/{parts[-3]}/{parts[-2]}"
+    try:
+        with open(fpath, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        for a in data.get("annotations", []):
+            game_time_str = str(a.get("gameTime", "1 - 00:00")).strip()
+            lbl = str(a.get("label", "")).strip().lower()
+            caption_text = a.get("anonymized", "") or a.get("commentary", "") or a.get("description", "") or ""
+            if " - " in game_time_str:
+                try:
+                    game_half = int(game_time_str.split(" - ")[0].strip())
+                except Exception:
+                    game_half = int(a.get("half", 1))
+            else:
+                game_half = int(a.get("half", 1))
+            if game_half not in [1, 2]:
+                continue
+            pos_val = a.get("position")
+            if pos_val is not None and str(pos_val).isdigit():
+                t_sec = float(pos_val) / 1000.0
+            else:
+                try:
+                    m_str, s_str = game_time_str.split(" - ")[-1].split(":")
+                    t_sec = float(m_str) * 60.0 + float(s_str)
+                except Exception:
+                    continue
+            ann_lookup[(canonical_game, game_half)].append(t_sec)
+            all_annotations.append({
+                "game": canonical_game,
+                "half": game_half,
+                "time_sec": t_sec,
+                "label": lbl,
+                "caption": caption_text
+            })
+    except Exception:
+        continue
 
-    def assign_action_group(lbl):
-        if lbl == "" or lbl == "open-play":
-            return "open_play"
-        elif lbl in ["soccer-ball", "penalty", "y-card", "r-card", "yr-card"]:
-            return "high_impact"
-        elif lbl in ["corner", "whistle", "substitution", "injury", "time"]:
-            return "set_piece"
-        else:
-            return "contextual"
+for k in ann_lookup:
+    ann_lookup[k].sort()
 
-    df_all["group"] = df_all["label"].apply(assign_action_group)
+df_all = pd.DataFrame(all_annotations)
+df_all = df_all[(df_all["time_sec"] >= 16.0) & (df_all["time_sec"] <= 2660.0)].reset_index(drop=True)
 
-    # Đếm số lượng sự kiện từng nhóm trong mỗi trận
-    game_counts = df_all.groupby(["game", "group"]).size().unstack(fill_value=0)
-    for col in ["high_impact", "set_piece", "contextual", "open_play"]:
-        if col not in game_counts.columns:
-            game_counts[col] = 0
+def assign_action_group(lbl):
+    if lbl == "" or lbl == "open-play":
+        return "open_play"
+    elif lbl in ["soccer-ball", "soccer-ball-own", "penalty", "penalty-missed", "y-card", "r-card", "yr-card"]:
+        return "high_impact"
+    elif lbl in ["corner", "whistle", "substitution", "injury", "time"]:
+        return "set_piece"
+    else:
+        return "contextual"
 
-    # Ưu tiên các trận phong phú (nhiều bàn thắng, thẻ, phạt góc)
-    game_scores = (
-        game_counts["high_impact"] * 4 +
-        game_counts["set_piece"] * 2 +
-        game_counts["contextual"] * 2 +
-        game_counts["open_play"] * 1
-    )
-    sorted_candidate_games = game_scores.sort_values(ascending=False).index.tolist()
+df_all["group"] = df_all["label"].apply(assign_action_group)
 
-    selected_games_pool = sorted_candidate_games[:35]
-    df_pool = df_all[df_all["game"].isin(selected_games_pool)].reset_index(drop=True)
+game_counts = df_all.groupby(["game", "group"]).size().unstack(fill_value=0)
+for col in ["high_impact", "set_piece", "contextual", "open_play"]:
+    if col not in game_counts.columns:
+        game_counts[col] = 0
 
-    SAMPLES_PER_GROUP = {"open_play": 150, "high_impact": 100, "set_piece": 100, "contextual": 50}
-    sampled_subsets = []
-    for grp, target_n in SAMPLES_PER_GROUP.items():
+game_scores = (
+    game_counts["contextual"] * 4 +
+    game_counts["high_impact"] * 3 +
+    game_counts["set_piece"] * 2 +
+    game_counts["open_play"] * 1
+)
+sorted_candidate_games = game_scores.sort_values(ascending=False).index.tolist()
+
+selected_games_pool = sorted_candidate_games[:36]
+df_pool = df_all[df_all["game"].isin(selected_games_pool)].reset_index(drop=True)
+
+SAMPLES_PER_GROUP = {"open_play": 150, "high_impact": 100, "set_piece": 100, "contextual": 50}
+sampled_subsets = []
+for grp, target_n in SAMPLES_PER_GROUP.items():
+    sub = df_pool[df_pool["group"] == grp]
+    cur_idx = 36
+    while len(sub) < target_n and cur_idx < len(sorted_candidate_games):
+        selected_games_pool.append(sorted_candidate_games[cur_idx])
+        df_pool = df_all[df_all["game"].isin(selected_games_pool)].reset_index(drop=True)
         sub = df_pool[df_pool["group"] == grp]
-        cur_idx = 35
-        while len(sub) < target_n and cur_idx < len(sorted_candidate_games):
-            next_g = sorted_candidate_games[cur_idx]
-            selected_games_pool.append(next_g)
-            df_pool = df_all[df_all["game"].isin(selected_games_pool)].reset_index(drop=True)
-            sub = df_pool[df_pool["group"] == grp]
-            cur_idx += 1
-            
-        sampled_subsets.append(sub.sample(n=target_n, random_state=42))
+        cur_idx += 1
+    sampled_subsets.append(sub.sample(n=min(len(sub), target_n), random_state=42))
 
-    df_sampled = pd.concat(sampled_subsets, ignore_index=True).reset_index(drop=True)
-    unique_games = df_sampled["game"].unique()
-    random.shuffle(unique_games)
-    n_train_games = int(len(unique_games) * 0.70)
-    train_games_set = set(unique_games[:n_train_games])
-    df_sampled["split"] = df_sampled["game"].apply(lambda g: "train" if g in train_games_set else "test")
-    df_sampled.to_csv(cached_meta_path, index=False)
+df_sampled = pd.concat(sampled_subsets, ignore_index=True).reset_index(drop=True)
+unique_games = sorted(df_sampled["game"].unique().tolist())
+rng_split = random.Random(42)
+rng_split.shuffle(unique_games)
+n_train_games = int(len(unique_games) * 0.70)
+train_games_set = set(unique_games[:n_train_games])
+df_sampled["split"] = df_sampled["game"].apply(lambda g: "train" if g in train_games_set else "test")
+df_sampled.to_csv(cached_meta_path, index=False)
 
 print("\\n" + "="*80)
-print(f"📊 MẪU THỬ NGHIỆM ĐỒNG BỘ: {len(df_sampled)} SỰ KIỆN STRATIFIED TỪ {df_sampled['game'].nunique()} TRẬN ĐẤU:")
+print(f"📊 MẪU SỰ KIỆN ĐỒNG BỘ (V2): {len(df_sampled)} mẫu từ {len(unique_games)} trận")
 for grp, count in df_sampled["group"].value_counts().items():
-    print(f"   • Nhóm '{grp}': {count} mẫu ({(count/len(df_sampled))*100:.1f}%)")
-print(f"   • Phân chia Split: {sum(df_sampled['split']=='train')} Train | {sum(df_sampled['split']=='test')} Test")
+    print(f"   • '{grp}': {count} mẫu ({count/len(df_sampled)*100:.1f}%)")
 print("="*80)
 """
     cells.append({"cell_type": "code", "metadata": {}, "source": [c3_code]})
 
     # ==============================================================================
-    # Cell 4: Code - Dual GPU T4 x2 Parallel Streaming Download, Window Extraction & Cleanup
+    # Cell 4: Code - Streaming Extraction + Match-Mean Demeaning + True Background
     # ==============================================================================
     c4_code = """# ==============================================================================
-# Cell 4: TRÍCH XUẤT CUỐN CHIẾU SONG SONG DUAL GPU T4 x2 & TỰ ĐỘNG DỌN ĐĨA
+# Cell 4: TRÍCH XUẤT CHUỖI 30s + MATCH-MEAN DEMEANING + 200 MẪU NON-EVENT BG THẬT
 # ==============================================================================
-# TẬN DỤNG TỐI ĐA SỨC MẠNH DUAL GPU T4 x2 TRÊN KAGGLE:
-# 1. Phân chia 35 trận đấu song song cho GPU 0 và GPU 1 (mỗi GPU 1 luồng trích xuất).
-# 2. Mỗi worker sử dụng thư mục đệm độc lập (/tmp/SoccerNet_gpu0 và /tmp/SoccerNet_gpu1)
-#    để triệt tiêu hoàn toàn xung đột I/O khóa file.
-# 3. Trích xuất cửa sổ 30s trực tiếp -> Xóa sạch file .npy ngay lập tức!
-# -> Dung lượng đĩa luôn < 300 MB, tốc độ xử lý nhanh gấp đôi!
-
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from SoccerNet.Downloader import SoccerNetDownloader
 
 ALLOW_SYNTHETIC_FALLBACK = False
-
-unique_games_needed = df_sampled["game"].unique().tolist()
-num_gpus = max(1, torch.cuda.device_count())
-logger.info(f"⚡ Khởi chạy luồng xử lý song song trên {num_gpus} GPU ({len(unique_games_needed)} trận).")
-
 HF_E2E_REPO = "Elysia211/SoccerNet-Caption-E2ESpot-Features"
+unique_games_needed = sorted(df_sampled["game"].unique().tolist())
 
-# Bảng tra cứu mẫu sự kiện theo từng trận
-game_to_events = {}
+game_to_events = defaultdict(list)
 for idx, row in df_sampled.iterrows():
-    g = row["game"]
-    if g not in game_to_events:
-        game_to_events[g] = []
-    game_to_events[g].append((idx, int(row["half"]), float(row["time_sec"])))
+    game_to_events[row["game"]].append((idx, int(row["half"]), float(row["time_sec"])))
 
-baidu_sec_offsets = np.arange(-15, 15)  # 30 frames: [-15s..+14s]
-e2e_frame_offsets = np.arange(-31, 32)  # 63 frames: [-31..+31]
+baidu_sec_offsets = np.arange(-15, 15)  # 30 frames: [-15s .. +14s], tâm t* ở idx 15
+e2e_frame_offsets = np.arange(-31, 32)  # 63 frames: [-31 .. +31], tâm t* ở idx 31
+bg_per_half_target = max(3, int(np.ceil(220 / (len(unique_games_needed) * 2))))
 
-# Hàm xử lý đơn vị 1 trận đấu gắn với GPU chỉ định
 def process_single_game_worker(args):
-    g, worker_gpu_id = args
-    worker_dir = f"/tmp/SoccerNet_gpu{worker_gpu_id}"
+    g, worker_id = args
+    worker_dir = f"/tmp/SN_context_w{worker_id}"
     os.makedirs(worker_dir, exist_ok=True)
     g_dir = os.path.join(worker_dir, g)
     os.makedirs(g_dir, exist_ok=True)
-    
-    # A. Tải Baidu và E2E cho trận g
+    rng_local = np.random.default_rng(abs(hash(g)) % (2**32))
+
     for h in [1, 2]:
-        # Baidu:
         b_file = f"{h}_baidu_soccer_embeddings.npy"
-        b_path = os.path.join(g_dir, b_file)
-        if not os.path.exists(b_path):
+        if not os.path.exists(os.path.join(g_dir, b_file)):
             try:
                 hf_hub_download(
                     repo_id="SoccerNet/SN-Features",
@@ -384,17 +335,14 @@ def process_single_game_worker(args):
                     repo_type="dataset",
                     local_dir=worker_dir
                 )
-            except Exception as e_b1:
+            except Exception:
                 try:
-                    downloader = SoccerNetDownloader(LocalDirectory=worker_dir)
-                    downloader.downloadGame(game=g, files=[b_file], verbose=False)
+                    SoccerNetDownloader(LocalDirectory=worker_dir).downloadGame(game=g, files=[b_file], verbose=False)
                 except Exception:
                     pass
 
-        # E2E-Spot:
         e_file = f"{h}_e2espot.npy"
-        e_path = os.path.join(g_dir, e_file)
-        if not os.path.exists(e_path):
+        if not os.path.exists(os.path.join(g_dir, e_file)):
             try:
                 hf_hub_download(
                     repo_id=HF_E2E_REPO,
@@ -406,462 +354,598 @@ def process_single_game_worker(args):
             except Exception:
                 pass
 
-    # B. Trích xuất cửa sổ 30s cho các events trong trận g
-    results = []
-    for sample_idx, half, t_sec in game_to_events.get(g, []):
-        b_path = os.path.join(g_dir, f"{half}_baidu_soccer_embeddings.npy")
+    maps = {}
+    half_means = {}
+    for h in [1, 2]:
+        b_path = os.path.join(g_dir, f"{h}_baidu_soccer_embeddings.npy")
         if not os.path.exists(b_path):
             b_path = os.path.join(g_dir, "baidu_soccer_embeddings.npy")
-        e_path = os.path.join(g_dir, f"{half}_e2espot.npy")
-        
-        b_seq, e_seq = None, None
-        if os.path.exists(b_path):
-            try:
-                m_b = np.load(b_path, mmap_mode="r")
-                T_b = m_b.shape[0]
-                indices_b = np.clip(np.round(t_sec + baidu_sec_offsets).astype(int), 0, T_b - 1)
-                b_seq = np.array(m_b[indices_b], dtype=np.float32)
-                del m_b
-            except Exception:
-                pass
+        e_path = os.path.join(g_dir, f"{h}_e2espot.npy")
+        if os.path.exists(b_path) and os.path.exists(e_path):
+            m_b = np.load(b_path, mmap_mode="r")
+            m_e = np.load(e_path, mmap_mode="r")
+            # Tính mean toàn hiệp để trừ Match-Identity Bias khi tính Trajectory CKA
+            mu_b = np.mean(np.array(m_b, dtype=np.float32), axis=0, keepdims=True)
+            mu_e = np.mean(np.array(m_e, dtype=np.float32), axis=0, keepdims=True)
+            maps[h] = (m_b, m_e, int(m_b.shape[0]), int(m_e.shape[0]))
+            half_means[h] = (mu_b, mu_e)
 
-        if os.path.exists(e_path):
-            try:
-                m_e = np.load(e_path, mmap_mode="r")
-                T_e = m_e.shape[0]
-                center_k = int(round(t_sec * FPS_E2E))
-                indices_e = np.clip(center_k + e2e_frame_offsets, 0, T_e - 1)
-                e_seq = np.array(m_e[indices_e], dtype=np.float32)
-                del m_e
-            except Exception:
-                pass
-                
-        results.append((sample_idx, b_seq, e_seq))
+    ev_results = []
+    for sample_idx, half, t_sec in game_to_events.get(g, []):
+        if half not in maps:
+            ev_results.append((sample_idx, None))
+            continue
+        m_b, m_e, T_b, T_e = maps[half]
+        mu_b, mu_e = half_means[half]
 
-    # C. Xóa ngay lập tức file .npy của trận vừa xong để giữ đĩa < 300 MB!
+        idx_b = np.round(t_sec + baidu_sec_offsets).astype(int)
+        center_e = int(round(t_sec * FPS_E2E))
+        idx_e = center_e + e2e_frame_offsets
+
+        # Kiểm tra biên chặt: KHÔNG lặp frame cuối (triệt tiêu lỗi 99.88% ở bản v1)
+        if idx_b[0] < 0 or idx_b[-1] >= T_b or idx_e[0] < 0 or idx_e[-1] >= T_e:
+            ev_results.append((sample_idx, None))
+            continue
+
+        b_seq = np.array(m_b[idx_b], dtype=np.float32)
+        e_seq = np.array(m_e[idx_e], dtype=np.float32)
+        b_res = b_seq - mu_b
+        e_res = e_seq - mu_e
+        ev_results.append((sample_idx, (b_seq, e_seq, b_res, e_res)))
+
+    # Trích xuất Non-Event Background THẬT (cách mọi caption >= 20s)
+    bg_results = []
+    for h, (m_b, m_e, T_b, T_e) in maps.items():
+        mu_b, mu_e = half_means[h]
+        max_sec_h = min(T_b - 20.0, (T_e / FPS_E2E) - 20.0)
+        if max_sec_h <= 30.0:
+            continue
+        anns = np.array(ann_lookup.get((g, h), []), dtype=np.float64)
+        cand_secs = np.arange(20.0, max_sec_h, 6.0)
+        if len(anns) > 0:
+            dists = np.min(np.abs(cand_secs[:, None] - anns[None, :]), axis=1)
+            clean_bg = cand_secs[dists >= 20.0]
+        else:
+            clean_bg = cand_secs
+        if len(clean_bg) > 0:
+            chosen = rng_local.choice(clean_bg, size=min(bg_per_half_target, len(clean_bg)), replace=False)
+            for t_bg in chosen:
+                idx_b = np.round(t_bg + baidu_sec_offsets).astype(int)
+                idx_e = int(round(t_bg * FPS_E2E)) + e2e_frame_offsets
+                if idx_b[0] >= 0 and idx_b[-1] < T_b and idx_e[0] >= 0 and idx_e[-1] < T_e:
+                    b_s = np.array(m_b[idx_b], dtype=np.float32)
+                    e_s = np.array(m_e[idx_e], dtype=np.float32)
+                    bg_results.append((b_s, e_s, b_s - mu_b, e_s - mu_e))
+
+    del maps, half_means
     shutil.rmtree(g_dir, ignore_errors=True)
-    return results
+    return ev_results, bg_results
 
-# Khởi tạo mảng kết quả 400 mẫu
-baidu_seqs = [None] * len(df_sampled)
-e2e_seqs   = [None] * len(df_sampled)
+raw_ev = [None] * len(df_sampled)
+raw_bg = []
 
-# Tạo danh sách công việc gán chéo cho các GPU (GPU 0 và GPU 1)
-tasks = [(g, idx % num_gpus) for idx, g in enumerate(unique_games_needed)]
-workers_count = max(2, num_gpus * 2)
+workers_count = max(4, num_gpus * 2)
+tasks = [(g, i % workers_count) for i, g in enumerate(unique_games_needed)]
+logger.info(f"⚡ Đang trích xuất chuỗi 30s + match-mean + BG thật từ {len(unique_games_needed)} trận...")
 
-logger.info(f"🔥 Bắt đầu trích xuất song song trên Dual GPU với {workers_count} luồng...")
 with ThreadPoolExecutor(max_workers=workers_count) as executor:
-    futures = [executor.submit(process_single_game_worker, item) for item in tasks]
-    for fut in tqdm(as_completed(futures), total=len(futures), desc=f"[Dual GPU x{num_gpus}] Tải & Trích Xuất Cuốn Chiếu", unit="trận"):
-        for sample_idx, b_mat, e_mat in fut.result():
-            if b_mat is not None:
-                baidu_seqs[sample_idx] = b_mat
-            if e_mat is not None:
-                e2e_seqs[sample_idx] = e_mat
+    futs = [executor.submit(process_single_game_worker, t) for t in tasks]
+    for fut in tqdm(as_completed(futs), total=len(futs), desc="Streaming Dual-Worker", unit="trận"):
+        ev_res, bg_res = fut.result()
+        for s_idx, payload in ev_res:
+            raw_ev[s_idx] = payload
+        raw_bg.extend(bg_res)
 
-# KIỂM TOÁN TÍNH TOÀN VẸN
-real_b = sum(1 for x in baidu_seqs if x is not None)
-real_e = sum(1 for x in e2e_seqs if x is not None)
+valid_idx = [i for i, p in enumerate(raw_ev) if p is not None]
+if len(valid_idx) < len(df_sampled):
+    logger.warning(f"⚠️ Đã loại {len(df_sampled) - len(valid_idx)} mẫu chạm biên video.")
+df_sampled = df_sampled.iloc[valid_idx].reset_index(drop=True)
+df_sampled.to_csv(cached_meta_path, index=False)
+
+if len(df_sampled) < 300 and not ALLOW_SYNTHETIC_FALLBACK:
+    raise RuntimeError("❌ Không đủ dữ liệu thực để phân tích! Kiểm tra HF_TOKEN.")
+
+X_baidu_seq = np.stack([raw_ev[i][0] for i in valid_idx], axis=0)
+X_e2e_seq   = np.stack([raw_ev[i][1] for i in valid_idx], axis=0)
+X_baidu_res = np.stack([raw_ev[i][2] for i in valid_idx], axis=0)
+X_e2e_res   = np.stack([raw_ev[i][3] for i in valid_idx], axis=0)
+del raw_ev
+
+rng_bg = np.random.default_rng(42)
+sel_bg = rng_bg.choice(len(raw_bg), size=min(200, len(raw_bg)), replace=False)
+X_baidu_bg_seq = np.stack([raw_bg[i][0] for i in sel_bg], axis=0)
+X_e2e_bg_seq   = np.stack([raw_bg[i][1] for i in sel_bg], axis=0)
+X_baidu_bg_res = np.stack([raw_bg[i][2] for i in sel_bg], axis=0)
+X_e2e_bg_res   = np.stack([raw_bg[i][3] for i in sel_bg], axis=0)
+del raw_bg
+gc.collect()
+
+# L2-normalize từng frame
+def l2_norm(arr):
+    return arr / (np.linalg.norm(arr, axis=-1, keepdims=True) + 1e-12)
+
+X_baidu_norm    = l2_norm(X_baidu_seq)
+X_e2e_norm      = l2_norm(X_e2e_seq)
+X_baidu_bg_norm = l2_norm(X_baidu_bg_seq)
+X_e2e_bg_norm   = l2_norm(X_e2e_bg_seq)
+
+# Khẳng định không có chuỗi nào bị đóng băng do clip biên
+assert np.min(np.sum(np.var(X_e2e_norm, axis=1), axis=1)) > 1e-6, "Phát hiện chuỗi E2E bất biến!"
 
 print("\\n" + "="*80)
-print(f"📊 KIỂM TOÁN CHUỖI ĐẶC TRƯNG LIÊN TỤC 30s (DUAL GPU LOADER):")
-print(f"   • Chuỗi Baidu thật nạp được:    {real_b}/{len(df_sampled)} ({(real_b/len(df_sampled))*100:.1f}%)")
-print(f"   • Chuỗi E2E-Spot thật nạp được: {real_e}/{len(df_sampled)} ({(real_e/len(df_sampled))*100:.1f}%)")
-ram_mb = (len(df_sampled)*30*8576*4 + len(df_sampled)*63*736*4) / (1024**2)
-print(f"   • Dung lượng RAM sử dụng:       {ram_mb:.1f} MB (Cực kỳ an toàn trên 13 GB RAM)")
-print(f"   • Dung lượng đĩa /tmp:          Luôn duy trì < 300 MB nhờ cơ chế Auto-Cleanup!")
+print(f"✅ DỮ LIỆU ĐÃ KIỂM ĐỊNH NGHIÊM NGẶT:")
+print(f"   • Sự kiện hợp lệ:    {len(df_sampled)} (Baidu {X_baidu_seq.shape}, E2E {X_e2e_seq.shape})")
+print(f"   • Non-Event BG thật: {len(X_e2e_bg_seq)} chuỗi 30s (>=20s cách mọi nhãn)")
 print("="*80)
-
-if real_b < len(df_sampled) or real_e < len(df_sampled):
-    if not ALLOW_SYNTHETIC_FALLBACK:
-        raise RuntimeError(
-            f"❌ DỮ LIỆU THỰC CHƯA ĐỦ: Chỉ nạp được {real_b} Baidu và {real_e} E2E trong {len(df_sampled)} mẫu!\\n"
-            f"Vui lòng kiểm tra lại quyền Hugging Face HF_TOKEN hoặc đường truyền mạng."
-        )
-
-# Chuyển đổi thành NumPy Tensor
-X_baidu_seq = np.stack(baidu_seqs, axis=0) # [400, 30, 8576]
-X_e2e_seq   = np.stack(e2e_seqs, axis=0)   # [400, 63, 736]
-
-# Chuẩn hóa L2-norm gia tốc bằng GPU PyTorch
-if torch.cuda.is_available():
-    t_b = torch.from_numpy(X_baidu_seq).to(device_main)
-    t_e = torch.from_numpy(X_e2e_seq).to(device_main)
-    X_baidu_norm = torch.nn.functional.normalize(t_b, p=2, dim=-1).cpu().numpy()
-    X_e2e_norm   = torch.nn.functional.normalize(t_e, p=2, dim=-1).cpu().numpy()
-    del t_b, t_e
-    torch.cuda.empty_cache()
-else:
-    X_baidu_norm = X_baidu_seq / (np.linalg.norm(X_baidu_seq, axis=-1, keepdims=True) + 1e-12)
-    X_e2e_norm   = X_e2e_seq / (np.linalg.norm(X_e2e_seq, axis=-1, keepdims=True) + 1e-12)
-
-print(f"✅ Đã nạp thành công 100% vector thật vào RAM:")
-print(f"   • Baidu Tensor:    {X_baidu_seq.shape} (30s = 30 frames tại 1.0 FPS)")
-print(f"   • E2E-Spot Tensor: {X_e2e_seq.shape} (30s = 63 frames liên tục tại 2.083 FPS)")
-print(f"   • Mốc trung tâm t*: Baidu tại frame #15 (0s) | E2E-Spot tại frame #31 (0s)")
 """
     cells.append({"cell_type": "code", "metadata": {}, "source": [c4_code]})
 
     # ==============================================================================
-    # Cell 5: Code - Temporal Velocity Profile (Delta_t = ||v_t - v_{t-1}||_2)
+    # Cell 5: Code - Axis 1: Excess Velocity Profile vs Non-Event BG & Connected FWHM
     # ==============================================================================
     c5_code = """# ==============================================================================
-# Cell 5: [TRỤC 1] BẢNG BIẾN THIÊN VECTOR THEO THỜI GIAN (TEMPORAL VELOCITY PROFILE)
+# Cell 5: [TRỤC 1] EXCESS VELOCITY PROFILE SO VỚI NON-EVENT BG & CONNECTED FWHM
 # ==============================================================================
-# Vận tốc chuyển dịch biểu diễn đặc trưng (Feature Velocity / Dynamic Delta):
-# Delta_t = ||v_t - v_{t-1}||_2
-# Cho biết: Tốc độ thay đổi thông tin hình ảnh/hành động qua từng bước thời gian.
-# Khi nào hành động bắt đầu nổi lên khỏi nền tĩnh? Khi nào hành động lắng xuống?
+action_mask = (df_sampled["group"] != "contextual").values
+ctx_mask    = (df_sampled["group"] == "contextual").values
 
-# 1. Tính biến thiên cho Baidu: [400, 29] tại các mốc giây t in [-14.5, +14.5]
-diff_b = X_baidu_norm[:, 1:, :] - X_baidu_norm[:, :-1, :]
-delta_b = np.linalg.norm(diff_b, axis=-1) # [400, 29]
-time_b_steps = np.arange(-14.5, 14.5 + 1.0, 1.0)[:29]
+delta_b_all = np.linalg.norm(X_baidu_norm[:, 1:, :] - X_baidu_norm[:, :-1, :], axis=-1)
+delta_b_bg  = np.linalg.norm(X_baidu_bg_norm[:, 1:, :] - X_baidu_bg_norm[:, :-1, :], axis=-1)
+time_b_steps = np.arange(-14.5, 14.5, 1.0)
 
-# 2. Tính biến thiên cho E2E-Spot: [400, 62] tại các bước frame liên tục (~0.48s/step)
-diff_e = X_e2e_norm[:, 1:, :] - X_e2e_norm[:, :-1, :]
-delta_e = np.linalg.norm(diff_e, axis=-1) # [400, 62]
-time_e_steps = (np.arange(-30.5, 31.5, 1.0)[:62]) / FPS_E2E
+delta_e_all = np.linalg.norm(X_e2e_norm[:, 1:, :] - X_e2e_norm[:, :-1, :], axis=-1)
+delta_e_bg  = np.linalg.norm(X_e2e_bg_norm[:, 1:, :] - X_e2e_bg_norm[:, :-1, :], axis=-1)
+time_e_steps = np.arange(-30.5, 31.5, 1.0) / FPS_E2E
 
-# 3. Tính đường biến thiên trung bình toàn cục (Global Average & SEM)
-mean_delta_b = np.mean(delta_b, axis=0)
-sem_delta_b  = np.std(delta_b, axis=0) / np.sqrt(len(df_sampled))
+# Đường nền Non-Event Background (hằng số chuẩn hóa thực sự)
+bg_mean_b = float(np.mean(delta_b_bg))
+bg_mean_e = float(np.mean(delta_e_bg))
 
-mean_delta_e = np.mean(delta_e, axis=0)
-sem_delta_e  = np.std(delta_e, axis=0) / np.sqrt(len(df_sampled))
+mean_b_act = np.mean(delta_b_all[action_mask], axis=0)
+mean_e_act = np.mean(delta_e_all[action_mask], axis=0)
 
-# Chuẩn hóa về thang tương đối [0, 100] để đối chiếu trực tiếp hình dạng xung lực
-norm_curve_b = (mean_delta_b - np.min(mean_delta_b)) / (np.max(mean_delta_b) - np.min(mean_delta_b) + 1e-12) * 100.0
-norm_curve_e = (mean_delta_e - np.min(mean_delta_e)) / (np.max(mean_delta_e) - np.min(mean_delta_e) + 1e-12) * 100.0
+excess_pct_b = (mean_b_act / (bg_mean_b + 1e-12) - 1.0) * 100.0
+excess_pct_e = (mean_e_act / (bg_mean_e + 1e-12) - 1.0) * 100.0
 
-# 4. Xác định vùng xung lực mạnh (Peak Active Core) dựa trên FWHM (>= 50% biên độ vượt nền)
-# Dùng ngưỡng 50% (thay vì 20% vốn rất dễ bị nhiễu dao động nền kích hoạt toàn bộ 30s)
-threshold_pct = 50.0
-active_indices_e = np.where(norm_curve_e >= threshold_pct)[0]
-t_start_e = time_e_steps[active_indices_e[0]]
-t_end_e   = time_e_steps[active_indices_e[-1]]
-t_duration_e = t_end_e - t_start_e
+def connected_fwhm(curve, t_axis):
+    \"\"\"Tìm vùng FWHM liên tục chứa đỉnh cực đại trên đường % vượt nền (chỉ tính phần > 0).\"\"\"
+    peak_idx = int(np.argmax(curve))
+    peak_val = float(curve[peak_idx])
+    if peak_val <= 0:
+        return float(t_axis[peak_idx]), float(t_axis[peak_idx]), 0.0
+    half_lvl = 0.5 * peak_val
+    left, right = peak_idx, peak_idx
+    while left > 0 and curve[left - 1] >= half_lvl:
+        left -= 1
+    while right < len(curve) - 1 and curve[right + 1] >= half_lvl:
+        right += 1
+    return float(t_axis[left]), float(t_axis[right]), float(t_axis[right] - t_axis[left])
 
-active_indices_b = np.where(norm_curve_b >= threshold_pct)[0]
-t_start_b = time_b_steps[active_indices_b[0]]
-t_end_b   = time_b_steps[active_indices_b[-1]]
-t_duration_b = t_end_b - t_start_b
+t_start_b, t_end_b, dur_b = connected_fwhm(excess_pct_b, time_b_steps)
+t_start_e, t_end_e, dur_e = connected_fwhm(excess_pct_e, time_e_steps)
 
-print("="*80)
-print(f"📈 KẾT QUẢ PHÂN TÍCH BIẾN THIÊN VẬN TỐC THEO THỜI GIAN (TEMPORAL VELOCITY PROFILE):")
-print(f"   • Baidu (8576d, 1 FPS):")
-print(f"     - Độ biến thiên trung bình nền (t < -10s):     {np.mean(mean_delta_b[:5]):.4f}")
-print(f"     - Độ biến thiên cực đại tại đỉnh:             {np.max(mean_delta_b):.4f} (t = {time_b_steps[np.argmax(mean_delta_b)]:.1f}s)")
-print(f"     - Vùng xung lực >= 50% biên độ (FWHM span):    [{t_start_b:.1f}s, +{t_end_b:.1f}s] -> Độ dài: {t_duration_b:.1f}s")
-print(f"   • E2E-Spot (736d, 2.083 FPS):")
-print(f"     - Độ biến thiên trung bình nền (t < -10s):     {np.mean(mean_delta_e[:10]):.4f}")
-print(f"     - Độ biến thiên cực đại tại đỉnh:             {np.max(mean_delta_e):.4f} (t = {time_e_steps[np.argmax(mean_delta_e)]:.1f}s)")
-print(f"     - Vùng xung lực >= 50% biên độ (FWHM span):    [{t_start_e:.1f}s, +{t_end_e:.1f}s] -> Độ dài: {t_duration_e:.1f}s")
-print("="*80)
+print("="*85)
+print("📈 TRỤC 1: BIẾN THIÊN VẬN TỐC SO VỚI NON-EVENT BACKGROUND THẬT (KHÔNG MIN-MAX GIẢ):")
+print(f"   • Baidu (Action Events, n={np.sum(action_mask)}):")
+print(f"     - Nền Non-Event BG = {bg_mean_b:.4f} | Đỉnh Action = {np.max(mean_b_act):.4f} "
+      f"(+{np.max(excess_pct_b):.2f}% tại t={time_b_steps[np.argmax(mean_b_act)]:+.1f}s)")
+print(f"     - Connected FWHM trên nền BG: [{t_start_b:+.1f}s, {t_end_b:+.1f}s] (độ rộng {dur_b:.1f}s)")
+print(f"   • E2E-Spot (Action Events, n={np.sum(action_mask)}):")
+print(f"     - Nền Non-Event BG = {bg_mean_e:.4f} | Đỉnh Action = {np.max(mean_e_act):.4f} "
+      f"(+{np.max(excess_pct_e):.2f}% tại t={time_e_steps[np.argmax(mean_e_act)]:+.2f}s)")
+print(f"     - Connected FWHM trên nền BG: [{t_start_e:+.2f}s, {t_end_e:+.2f}s] (độ rộng {dur_e:.2f}s)")
+print("="*85)
 
-# 5. Vẽ đồ thị so sánh biến thiên thời gian
 fig, axes = plt.subplots(2, 1, figsize=(14, 10), sharex=True)
+axes[0].plot(time_b_steps, excess_pct_b, label="Baidu Action Events (% Excess vs Non-Event BG)", color="#1976D2", lw=2.2, marker="o", ms=4)
+axes[0].plot(time_e_steps, excess_pct_e, label="E2E-Spot Action Events (% Excess vs Non-Event BG)", color="#E65100", lw=2.5)
+axes[0].axhline(0.0, color="gray", ls="--", label="Non-Event Background Baseline (0%)")
+axes[0].axvline(0.0, color="red", ls=":", label="Caption Timestamp t* (0s)")
+if dur_e > 0:
+    axes[0].axvspan(t_start_e, t_end_e, color="#FFE0B2", alpha=0.4, label=f"E2E Connected FWHM: [{t_start_e:+.1f}s, {t_end_e:+.1f}s]")
+axes[0].set_ylabel("% Vượt Nền Non-Event BG", fontweight="bold")
+axes[0].set_title("Biểu Đồ Tốc Độ Biến Thiên Thực Tế So Với Đường Nền Non-Event Background", fontweight="bold")
+axes[0].grid(True, ls=":", alpha=0.6)
+axes[0].legend(loc="upper right")
 
-# Subplot 1: Biến thiên vận tốc chuẩn hóa đối chiếu Baidu vs E2E-Spot
-axes[0].plot(time_b_steps, norm_curve_b, label="Baidu (1.0 FPS, 8576d) - Profile", color="#1976D2", lw=2.5, marker="o", markersize=4)
-axes[0].plot(time_e_steps, norm_curve_e, label="E2E-Spot (2.083 FPS, 736d) - Profile", color="#E65100", lw=2.5)
-axes[0].axvline(0, color="red", linestyle="--", alpha=0.8, label="Cột mốc sự kiện t* (0s)")
-axes[0].axvspan(t_start_e, t_end_e, color="#FFE0B2", alpha=0.4, label=f"Vùng hành động tích cực E2E: [{t_start_e:.1f}s, +{t_end_e:.1f}s]")
-axes[0].set_ylabel("Biến thiên chuẩn hóa (%)", fontsize=12, fontweight="bold")
-axes[0].set_title("Biểu Đồ Biến Thiên Vận Tốc Đặc Trưng Theo Thời Gian (Temporal Velocity Profile)", fontsize=14, fontweight="bold")
-axes[0].grid(True, linestyle=":", alpha=0.6)
-axes[0].legend(loc="upper right", framealpha=0.9)
-
-# Subplot 2: Biến thiên E2E-Spot theo từng nhóm hành động (Action Groups)
 group_colors = {"open_play": "#388E3C", "high_impact": "#D32F2F", "set_piece": "#7B1FA2", "contextual": "#757575"}
-for grp_name, grp_col in group_colors.items():
-    idx_grp = np.where(df_sampled["group"] == grp_name)[0]
-    if len(idx_grp) > 0:
-        grp_curve = np.mean(delta_e[idx_grp], axis=0)
-        grp_norm = (grp_curve - np.min(grp_curve)) / (np.max(grp_curve) - np.min(grp_curve)) * 100.0
-        axes[1].plot(time_e_steps, grp_norm, label=f"{grp_name} (n={len(idx_grp)})", color=grp_col, lw=2.0)
-
-axes[1].axvline(0, color="red", linestyle="--", alpha=0.8)
-axes[1].set_xlabel("Độ lệch thời gian so với mốc sự kiện t* (giây)", fontsize=12, fontweight="bold")
-axes[1].set_ylabel("Biến thiên E2E chuẩn hóa (%)", fontsize=12, fontweight="bold")
-axes[1].set_title("Biến Thiên Động Lực E2E-Spot Phân Rã Theo Chủng Loại Hành Động", fontsize=14, fontweight="bold")
-axes[1].grid(True, linestyle=":", alpha=0.6)
-axes[1].legend(loc="upper right", framealpha=0.9)
+for grp, col in group_colors.items():
+    m_g = (df_sampled["group"] == grp).values
+    if np.sum(m_g) > 0:
+        g_exc = (np.mean(delta_e_all[m_g], axis=0) / (bg_mean_e + 1e-12) - 1.0) * 100.0
+        axes[1].plot(time_e_steps, g_exc, label=f"{grp} (n={np.sum(m_g)})", color=col, lw=2.0)
+axes[1].axhline(0.0, color="gray", ls="--", label="Non-Event BG (0%)")
+axes[1].axvline(0.0, color="red", ls=":")
+axes[1].set_xlabel("Độ lệch thời gian so với mốc t* (giây)", fontweight="bold")
+axes[1].set_ylabel("E2E % Vượt Nền BG", fontweight="bold")
+axes[1].set_title("E2E-Spot % Vượt Nền Theo Từng Nhóm Nhãn (Action vs Contextual Control)", fontweight="bold")
+axes[1].grid(True, ls=":", alpha=0.6)
+axes[1].legend(loc="upper right")
 
 plt.tight_layout()
-plot_path_v = os.path.join(PLOTS_DIR, "01_temporal_velocity_profile.png")
-plt.savefig(plot_path_v, dpi=300)
+plt.savefig(os.path.join(PLOTS_DIR, "01_temporal_velocity_profile.png"), dpi=250)
 plt.show()
-logger.info(f"💾 Đã lưu đồ thị Velocity Profile tại: {plot_path_v}")
 """
     cells.append({"cell_type": "code", "metadata": {}, "source": [c5_code]})
 
     # ==============================================================================
-    # Cell 6: Code - Cumulative Dynamic Energy Saturation across Sweep T
+    # Cell 6: Code - Axis 2 & 4: Match-Demeaned Deviation Energy, Excess Energy & Asymmetry
     # ==============================================================================
     c6_code = """# ==============================================================================
-# Cell 6: [TRỤC 2] TỶ LỆ NĂNG LƯỢNG ĐỘNG TÍCH LŨY (CUMULATIVE ENERGY RATIO)
+# Cell 6: [TRỤC 2 & 4] NĂNG LƯỢNG DƯ THỪA ĐỘNG HỌC & BẤT ĐỐI XỨNG PRE/POST
 # ==============================================================================
 T_SWEEP_SEC = [1, 2, 4, 6, 8, 10, 16, 20, 30]
+CENTER_E2E_FRAME = 31
+CENTER_BAIDU_FRAME = 15
 
-CENTER_E2E_FRAME = 31 # index tại t*
-CENTER_BAIDU_FRAME = 15 # index tại t*
+# 1. Năng lượng lệch khỏi trung bình trận đấu (Match-Demeaned Deviation Energy) trên nhóm Action
+e2e_dev_all = np.linalg.norm(X_e2e_res[action_mask], axis=-1) ** 2       # [N_act, 63]
+b_dev_all   = np.linalg.norm(X_baidu_res[action_mask], axis=-1) ** 2     # [N_act, 30]
+e2e_dev_sum30 = np.sum(e2e_dev_all, axis=1) + 1e-12
+b_dev_sum30   = np.sum(b_dev_all, axis=1) + 1e-12
 
-# Tính vector trung bình nền 30s cho từng mẫu
-mean_e2e_30s = np.mean(X_e2e_norm, axis=1, keepdims=True) # [400, 1, 736]
-e2e_variance_all = np.sum(np.linalg.norm(X_e2e_norm - mean_e2e_30s, axis=-1)**2, axis=-1) # [400]
-
-mean_b_30s = np.mean(X_baidu_norm, axis=1, keepdims=True) # [400, 1, 8576]
-b_variance_all = np.sum(np.linalg.norm(X_baidu_norm - mean_b_30s, axis=-1)**2, axis=-1) # [400]
+# 2. Năng lượng xung vận tốc vượt nền Non-Event BG (Excess Velocity Energy, tính trên tổng năng lượng Action)
+excess_step_e = np.maximum(0.0, delta_e_all[action_mask] - bg_mean_e)   # [N_act, 62]
+excess_step_b = np.maximum(0.0, delta_b_all[action_mask] - bg_mean_b)   # [N_act, 29]
+excess_e_total30 = float(np.sum(excess_step_e)) + 1e-12
+excess_b_total30 = float(np.sum(excess_step_b)) + 1e-12
 
 energy_results = []
-
 for T in T_SWEEP_SEC:
-    # 1. E2E-Spot: Cửa sổ [-T/2, +T/2] giây
-    half_frames_e = int(round((T / 2.0) * FPS_E2E))
-    k_start_e = max(0, CENTER_E2E_FRAME - half_frames_e)
-    k_end_e   = min(63, CENTER_E2E_FRAME + half_frames_e + 1)
-    L_T_e = k_end_e - k_start_e
-    
-    sub_e = X_e2e_norm[:, k_start_e:k_end_e, :]
-    e2e_var_T = np.sum(np.linalg.norm(sub_e - mean_e2e_30s, axis=-1)**2, axis=-1)
-    ratio_e2e_samples = (e2e_var_T / (e2e_variance_all + 1e-12)) * 100.0
-    mean_ratio_e2e = float(np.mean(ratio_e2e_samples))
-    
-    # 2. Baidu: Cửa sổ [-T/2, +T/2] giây (tại 1 FPS)
-    half_frames_b = int(round(T / 2.0))
-    k_start_b = max(0, CENTER_BAIDU_FRAME - half_frames_b)
-    k_end_b   = min(30, CENTER_BAIDU_FRAME + half_frames_b + 1)
-    L_T_b = k_end_b - k_start_b
-    
-    sub_b = X_baidu_norm[:, k_start_b:k_end_b, :]
-    b_var_T = np.sum(np.linalg.norm(sub_b - mean_b_30s, axis=-1)**2, axis=-1)
-    ratio_b_samples = (b_var_T / (b_variance_all + 1e-12)) * 100.0
-    mean_ratio_b = float(np.mean(ratio_b_samples))
-    
+    half_f_e = int(round((T / 2.0) * FPS_E2E))
+    ks_e = max(0, CENTER_E2E_FRAME - half_f_e)
+    ke_e = min(63, CENTER_E2E_FRAME + half_f_e + 1)
+    L_T_e = ke_e - ks_e
+
+    dev_ratio_e = float(np.mean(np.sum(e2e_dev_all[:, ks_e:ke_e], axis=1) / e2e_dev_sum30) * 100.0)
+    exc_ratio_e = float(np.sum(excess_step_e[:, ks_e:max(ks_e+1, ke_e-1)]) / excess_e_total30 * 100.0)
+
+    half_f_b = int(round(T / 2.0))
+    ks_b = max(0, CENTER_BAIDU_FRAME - half_f_b)
+    ke_b = min(30, CENTER_BAIDU_FRAME + half_f_b + 1)
+    L_T_b = ke_b - ks_b
+
+    dev_ratio_b = float(np.mean(np.sum(b_dev_all[:, ks_b:ke_b], axis=1) / b_dev_sum30) * 100.0)
+    exc_ratio_b = float(np.sum(excess_step_b[:, ks_b:max(ks_b+1, ke_b-1)]) / excess_b_total30 * 100.0)
+
     energy_results.append({
         "T_sec": T,
         "frames_e2e": L_T_e,
-        "energy_ratio_e2e": mean_ratio_e2e,
+        "match_dev_energy_e2e_pct": dev_ratio_e,
+        "excess_vel_energy_e2e_pct": exc_ratio_e,
         "frames_baidu": L_T_b,
-        "energy_ratio_baidu": mean_ratio_b
+        "match_dev_energy_baidu_pct": dev_ratio_b,
+        "excess_vel_energy_baidu_pct": exc_ratio_b,
     })
 
 df_energy = pd.DataFrame(energy_results)
+print("="*90)
+print("📊 TRỤC 2: NĂNG LƯỢNG BIẾN ĐỘNG TÍCH LŨY (ACTION EVENTS, KHÔNG BAO GỒM CONTEXTUAL):")
+print(df_energy.to_string(index=False))
 
-print("="*80)
-print("📊 BẢNG TỶ LỆ NĂNG LƯỢNG ĐỘNG TÍCH LŨY (CUMULATIVE DYNAMIC ENERGY RATIO):")
-print("="*80)
-for _, r in df_energy.iterrows():
-    print(f"Cửa sổ T = {int(r['T_sec']):2d}s | E2E-Spot: {int(r['frames_e2e']):2d} frames -> Năng lượng: {r['energy_ratio_e2e']:6.2f}% | Baidu: {int(r['frames_baidu']):2d} frames -> {r['energy_ratio_baidu']:6.2f}%")
-print("="*80)
+# 3. Khảo sát Bất đối xứng Pre-Event [-15s, 0s) vs Post-Event (0s, +15s] trên Excess Velocity
+pre_steps  = np.sum(np.maximum(0.0, delta_e_all[:, :31] - bg_mean_e), axis=1)
+post_steps = np.sum(np.maximum(0.0, delta_e_all[:, 31:] - bg_mean_e), axis=1)
 
-# Tìm các mốc bão hòa năng lượng 80%, 90%, 95% của E2E-Spot
-t_80 = df_energy[df_energy["energy_ratio_e2e"] >= 80.0]["T_sec"].iloc[0]
-t_90 = df_energy[df_energy["energy_ratio_e2e"] >= 90.0]["T_sec"].iloc[0]
-print(f"🎯 ĐIỂM BÃO HÒA NĂNG LƯỢNG CỦA E2E-SPOT:")
-print(f"   • Ngưỡng 80% năng lượng đạt được tại T >= {t_80} giây ({int(round(t_80*FPS_E2E))} frames)")
-print(f"   • Ngưỡng 90% năng lượng đạt được tại T >= {t_90} giây ({int(round(t_90*FPS_E2E))} frames)")
+asymmetry_by_group = {}
+print("\\n⚖️ TRỤC 4: CHỈ SỐ BẤT ĐỐI XỨNG PRE vs POST (EXCESS VELOCITY ENERGY):")
+for grp in ["open_play", "high_impact", "set_piece", "contextual"]:
+    m_g = (df_sampled["group"] == grp).values
+    if np.sum(m_g) > 0:
+        mu_pre = float(np.mean(pre_steps[m_g]))
+        mu_post = float(np.mean(post_steps[m_g]))
+        val = (mu_pre - mu_post) / (mu_pre + mu_post + 1e-12)
+    else:
+        val = 0.0
+    asymmetry_by_group[grp] = val
+    print(f"   • '{grp:12s}': alpha = {val:+.4f} ({'Thiên Pre (buildup)' if val > 0.02 else ('Thiên Post (reaction)' if val < -0.02 else 'Cân bằng')})")
+mu_pre_act = float(np.mean(pre_steps[action_mask]))
+mu_post_act = float(np.mean(post_steps[action_mask]))
+print(f"   • Toàn bộ Action Events (bỏ contextual): alpha = {(mu_pre_act - mu_post_act) / (mu_pre_act + mu_post_act + 1e-12):+.4f}")
+print("="*90)
 """
     cells.append({"cell_type": "code", "metadata": {}, "source": [c6_code]})
 
     # ==============================================================================
-    # Cell 7: Code - GPU-Accelerated Trajectory CKA & Asymmetry Analysis
+    # Cell 7: Code - Axis 3 (Match-Demeaned CKA) & Axis 3B (Direct Context Probing Curve)
     # ==============================================================================
     c7_code = """# ==============================================================================
-# Cell 7: [TRỤC 3 & 4] TEMPORAL TRAJECTORY CKA (DUAL GRAM GPU) & BẤT ĐỐI XỨNG THỜI GIAN
+# Cell 7: [TRỤC 3 & 3B] MATCH-DEMEANED TRAJECTORY CKA & DIRECT CONTEXT PROBING CURVE
 # ==============================================================================
-# ĐỘT PHÁ TOÁN HỌC: SỬ DỤNG DUAL GRAM MATRIX K = X_c X_c^T [N x N] THAY VÌ PRIMAL X_c^T X_c [D x D]
-# Khi D = 257,280 (chuỗi Baidu 30s) và N = 400:
-# • Primal (X_c^T X_c) đòi hỏi ma trận [257,280 x 257,280] ngốn tới 246.59 GiB VRAM -> Gây lỗi CUDA OOM!
-# • Dual Gram (X_c X_c^T) chỉ cần ma trận [400 x 400] đúng 640 KB VRAM (tính toán trong 0.001s)!
-# Về mặt toán học: tr(X_c^T Y_c Y_c^T X_c) == tr((X_c X_c^T) (Y_c Y_c^T)) == sum(K * L) đồng nhất 100%!
+from sklearn.model_selection import GroupKFold
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegressionCV
+from sklearn.metrics import f1_score, balanced_accuracy_score
 
 def compute_linear_cka_dual_gram(X1_np, X2_np, dev=device_main):
-    # X1_np: [N, D1], X2_np: [N, D2]
     with torch.no_grad():
-        if torch.cuda.is_available():
-            t1 = torch.from_numpy(X1_np).float().to(dev)
-            t2 = torch.from_numpy(X2_np).float().to(dev)
-            t1_c = t1 - t1.mean(dim=0, keepdim=True)
-            t2_c = t2 - t2.mean(dim=0, keepdim=True)
-            
-            # Ma trận Gram mẫu x mẫu [N x N] = [400 x 400] -> Chiếm 640 KB!
-            K1 = torch.mm(t1_c, t1_c.T)
-            K2 = torch.mm(t2_c, t2_c.T)
-            
-            sim = torch.sum(K1 * K2)
-            n1 = torch.norm(K1, p='fro')
-            n2 = torch.norm(K2, p='fro')
-            val = (sim / (n1 * n2 + 1e-12)).item()
-            del t1, t2, t1_c, t2_c, K1, K2
-            return float(val)
-        else:
-            X1_c = X1_np - np.mean(X1_np, axis=0, keepdims=True)
-            X2_c = X2_np - np.mean(X2_np, axis=0, keepdims=True)
-            K1 = np.dot(X1_c, X1_c.T) # [400, 400]
-            K2 = np.dot(X2_c, X2_c.T) # [400, 400]
-            sim = np.sum(K1 * K2)
-            n1 = np.linalg.norm(K1, ord='fro')
-            n2 = np.linalg.norm(K2, ord='fro')
-            return float(sim / (n1 * n2 + 1e-12))
+        t1 = torch.from_numpy(X1_np).float().to(dev)
+        t2 = torch.from_numpy(X2_np).float().to(dev)
+        t1_c = t1 - t1.mean(dim=0, keepdim=True)
+        t2_c = t2 - t2.mean(dim=0, keepdim=True)
+        K1 = t1_c @ t1_c.T
+        K2 = t2_c @ t2_c.T
+        val = (torch.sum(K1 * K2) / (torch.norm(K1, p="fro") * torch.norm(K2, p="fro") + 1e-12)).item()
+        del t1, t2, t1_c, t2_c, K1, K2
+        return float(val)
 
-# Chuỗi tham chiếu chuẩn: Baidu 30s đầy đủ (30 frames x 8576d = 257,280d)
-X_b_30s_flat = X_baidu_seq.reshape(len(df_sampled), -1)
+# --- TRỤC 3: CKA TRÊN CHUỖI ĐÃ TRỪ TRUNG BÌNH TRẬN (LOẠI BỎ MATCH IDENTITY LEAKAGE) ---
+X_b_30s_res_flat = X_baidu_res[action_mask].reshape(int(np.sum(action_mask)), -1)
+X_e_30s_res_flat = X_e2e_res[action_mask].reshape(int(np.sum(action_mask)), -1)
 
-# Tính CKA giữa Baidu 30s và E2E-Spot tại các mốc T
-cka_results = []
+cka_rows = []
 for T in T_SWEEP_SEC:
-    half_frames_e = int(round((T / 2.0) * FPS_E2E))
-    k_start_e = max(0, CENTER_E2E_FRAME - half_frames_e)
-    k_end_e   = min(63, CENTER_E2E_FRAME + half_frames_e + 1)
-    
-    sub_e = X_e2e_seq[:, k_start_e:k_end_e, :]
-    sub_e_flat = sub_e.reshape(len(df_sampled), -1)
-    
-    raw_cka = compute_linear_cka_dual_gram(X_b_30s_flat, sub_e_flat)
-    cka_results.append({
+    half_f_e = int(round((T / 2.0) * FPS_E2E))
+    ks_e = max(0, CENTER_E2E_FRAME - half_f_e)
+    ke_e = min(63, CENTER_E2E_FRAME + half_f_e + 1)
+
+    half_f_b = int(round(T / 2.0))
+    ks_b = max(0, CENTER_BAIDU_FRAME - half_f_b)
+    ke_b = min(30, CENTER_BAIDU_FRAME + half_f_b + 1)
+
+    sub_e_res = X_e2e_res[action_mask, ks_e:ke_e, :].reshape(int(np.sum(action_mask)), -1)
+    sub_b_res = X_baidu_res[action_mask, ks_b:ke_b, :].reshape(int(np.sum(action_mask)), -1)
+
+    # 1. Self-Trajectory CKA: E2E trong T giây giữ được bao nhiêu cấu trúc quỹ đạo của chính E2E 30s
+    self_cka = compute_linear_cka_dual_gram(X_e_30s_res_flat, sub_e_res)
+    # 2. Cross-Modal CKA: E2E trong T giây vs Baidu 30s (đã trừ mean trận)
+    cross_cka_30s = compute_linear_cka_dual_gram(X_b_30s_res_flat, sub_e_res)
+    # 3. Matched-Window CKA: E2E(T) vs Baidu(T) (đã trừ mean trận)
+    matched_cka = compute_linear_cka_dual_gram(sub_b_res, sub_e_res)
+
+    cka_rows.append({
         "T_sec": T,
-        "frames_e2e": k_end_e - k_start_e,
-        "trajectory_cka": raw_cka
+        "frames_e2e": ke_e - ks_e,
+        "self_traj_cka_demeaned": self_cka,
+        "cross_traj_cka_demeaned": cross_cka_30s,
+        "matched_win_cka_demeaned": matched_cka
     })
 
-df_cka = pd.DataFrame(cka_results)
-max_cka = df_cka["trajectory_cka"].max()
-df_cka["relative_cka_pct"] = (df_cka["trajectory_cka"] / (max_cka + 1e-12)) * 100.0
+df_cka = pd.DataFrame(cka_rows)
+df_cka["rel_cross_cka_pct"] = (df_cka["cross_traj_cka_demeaned"] / (df_cka["cross_traj_cka_demeaned"].max() + 1e-12)) * 100.0
+df_cka["rel_self_cka_pct"]  = (df_cka["self_traj_cka_demeaned"] / (df_cka["self_traj_cka_demeaned"].max() + 1e-12)) * 100.0
 
-print("="*80)
-print(f"📊 BẢNG TƯƠNG ĐỒNG QUỸ ĐẠO HÌNH HỌC (DUAL GRAM TRAJECTORY CKA [400 x 400]):")
-print("="*80)
-for _, r in df_cka.iterrows():
-    print(f"Cửa sổ T = {int(r['T_sec']):2d}s ({int(r['frames_e2e']):2d} frames) | Trajectory CKA: {r['trajectory_cka']:.4f} | Tương đồng tương đối: {r['relative_cka_pct']:6.2f}%")
-print("="*80)
+print("="*90)
+print("📊 TRỤC 3: MATCH-DEMEANED TRAJECTORY CKA (KHÔNG NHIỄM BIAS TĨNH CẤP TRẬN):")
+print(df_cka.to_string(index=False))
 
-# 2. KHẢO SÁT BẤT ĐỐI XỨNG: QUÁ KHỨ (PRE-EVENT) VS TƯƠNG LAI (POST-EVENT)
-sub_pre  = X_e2e_norm[:, :CENTER_E2E_FRAME+1, :]
-sub_post = X_e2e_norm[:, CENTER_E2E_FRAME:, :]
+# --- TRỤC 3B: DIRECT CONTEXT-WINDOW PROBING (5-FOLD MATCH-LEVEL GROUPKFOLD) ---
+# Kiểm chứng trực tiếp xem T bao nhiêu giây cho Macro-F1 phân loại 3 nhóm hành động cao nhất
+# (nếu T quá ngắn -> thiếu ngữ cảnh; nếu T quá dài -> bị loãng nhiễu bởi pha bóng kế cận!)
+grp3_map = {"open_play": 0, "high_impact": 1, "set_piece": 2}
+y_act3 = np.array([grp3_map[g] for g in df_sampled.loc[action_mask, "group"]])
+groups_match = df_sampled.loc[action_mask, "game"].values
+X_e_act_full = X_e2e_seq[action_mask]
 
-energy_pre  = np.sum(np.linalg.norm(sub_pre - mean_e2e_30s, axis=-1)**2, axis=-1)
-energy_post = np.sum(np.linalg.norm(sub_post - mean_e2e_30s, axis=-1)**2, axis=-1)
+gkf = GroupKFold(n_splits=min(5, len(np.unique(groups_match))))
 
-asymmetry_index = (energy_pre - energy_post) / (energy_pre + energy_post + 1e-12)
+def _fit_torch_logreg_gpu_08(X_tr_s, y_tr_arr, C_val, n_classes, device):
+    X_t = torch.from_numpy(np.ascontiguousarray(X_tr_s, dtype=np.float32)).to(device)
+    y_t = torch.from_numpy(np.ascontiguousarray(y_tr_arr, dtype=np.int64)).to(device)
+    counts = torch.bincount(y_t, minlength=n_classes).float().clamp(min=1.0)
+    cls_weights = (len(y_t) / (n_classes * counts)).to(device)
+    weight_sum = float(cls_weights[y_t].sum().item())
 
-print("\\n" + "="*80)
-print(f"⚖️ KẾT QUẢ KHẢO SÁT BẤT ĐỐI XỨNG THỜI GIAN (PRE VS POST ASYMMETRY):")
-print(f"   • Năng lượng trung bình pha Quá khứ (Pre-Event [-15s, 0s]): {np.mean(energy_pre):.4f}")
-print(f"   • Năng lượng trung bình pha Tương lai (Post-Event [0s, +15s]): {np.mean(energy_post):.4f}")
-print(f"   • Chỉ số bất đối xứng toàn cục: alpha = {np.mean(asymmetry_index):+.4f} (Thiên về pha quá khứ dàn xếp!)")
-for grp in df_sampled["group"].unique():
-    idx_g = np.where(df_sampled["group"] == grp)[0]
-    print(f"     - Nhóm '{grp}': alpha = {np.mean(asymmetry_index[idx_g]):+.4f}")
-print("="*80)
+    model = torch.nn.Linear(X_t.shape[1], n_classes).to(device)
+    torch.nn.init.zeros_(model.weight)
+    torch.nn.init.zeros_(model.bias)
+    criterion = torch.nn.CrossEntropyLoss(weight=cls_weights)
+    reg_coeff = 0.5 / (float(C_val) * max(weight_sum, 1.0))
+    optimizer = torch.optim.LBFGS(
+        model.parameters(), lr=1.0, max_iter=60, history_size=10, line_search_fn="strong_wolfe"
+    )
+    def closure():
+        optimizer.zero_grad()
+        loss = criterion(model(X_t), y_t) + reg_coeff * torch.sum(model.weight ** 2)
+        loss.backward()
+        return loss
+    optimizer.step(closure)
+    return model
+
+def eval_window_probing(ks, ke):
+    sub = X_e_act_full[:, ks:ke, :]
+    # Gộp Mean + Max pool trên cửa sổ [ks, ke) -> [N_act, 1472]
+    feat_pool = np.concatenate([np.mean(sub, axis=1), np.max(sub, axis=1)], axis=1)
+    fold_f1s, fold_baccs = [], []
+    use_gpu = torch.cuda.is_available()
+    dev = torch.device("cuda:0") if use_gpu else torch.device("cpu")
+    Cs = np.logspace(-3, 1, 5)
+    for tr_i, te_i in gkf.split(feat_pool, y_act3, groups_match):
+        if use_gpu:
+            try:
+                from sklearn.model_selection import StratifiedKFold
+                skf = StratifiedKFold(n_splits=3, shuffle=True, random_state=42)
+                cv_splits = list(skf.split(feat_pool[tr_i], y_act3[tr_i]))
+                best_C, best_f1 = 0.1, -1.0
+                for C_val in Cs:
+                    f1_cv = []
+                    for f_tr, f_va in cv_splits:
+                        sc = StandardScaler()
+                        X_f_tr = sc.fit_transform(feat_pool[tr_i][f_tr])
+                        X_f_va = sc.transform(feat_pool[tr_i][f_va])
+                        m = _fit_torch_logreg_gpu_08(X_f_tr, y_act3[tr_i][f_tr], C_val, 3, dev)
+                        with torch.no_grad():
+                            p_va = torch.argmax(m(torch.from_numpy(np.ascontiguousarray(X_f_va, dtype=np.float32)).to(dev)), dim=1).cpu().numpy()
+                        f1_cv.append(f1_score(y_act3[tr_i][f_va], p_va, average="macro"))
+                    if float(np.mean(f1_cv)) > best_f1:
+                        best_f1 = float(np.mean(f1_cv))
+                        best_C = float(C_val)
+                sc_full = StandardScaler()
+                X_tr_s = sc_full.fit_transform(feat_pool[tr_i])
+                X_te_s = sc_full.transform(feat_pool[te_i])
+                m_full = _fit_torch_logreg_gpu_08(X_tr_s, y_act3[tr_i], best_C, 3, dev)
+                with torch.no_grad():
+                    preds = torch.argmax(m_full(torch.from_numpy(np.ascontiguousarray(X_te_s, dtype=np.float32)).to(dev)), dim=1).cpu().numpy()
+                fold_f1s.append(f1_score(y_act3[te_i], preds, average="macro"))
+                fold_baccs.append(balanced_accuracy_score(y_act3[te_i], preds))
+                continue
+            except Exception:
+                pass
+        clf = make_pipeline(
+            StandardScaler(),
+            LogisticRegressionCV(
+                Cs=Cs,
+                cv=3,
+                max_iter=1000,
+                class_weight="balanced",
+                scoring="f1_macro",
+                random_state=42,
+                n_jobs=-1
+            )
+        )
+        clf.fit(feat_pool[tr_i], y_act3[tr_i])
+        preds = clf.predict(feat_pool[te_i])
+        fold_f1s.append(f1_score(y_act3[te_i], preds, average="macro"))
+        fold_baccs.append(balanced_accuracy_score(y_act3[te_i], preds))
+    return float(np.mean(fold_f1s)), float(np.mean(fold_baccs))
+
+probing_rows = []
+for T in tqdm(T_SWEEP_SEC, desc="Trục 3B Context Probing"):
+    # Đồng bộ chính xác số frame L_T với Trục 2 & Trục 3 để không lệch khi merge bảng
+    half_s = int(round((T / 2.0) * FPS_E2E))
+    ks_sym = max(0, CENTER_E2E_FRAME - half_s)
+    ke_sym = min(63, CENTER_E2E_FRAME + half_s + 1)
+    total_f = ke_sym - ks_sym
+
+    # 1. Cửa sổ đối xứng [-T/2, +T/2]
+    f1_sym, bacc_sym = eval_window_probing(ks_sym, ke_sym)
+
+    # 2. Cửa sổ thiên quá khứ (70% trước t*, 30% sau t*)
+    pre_len = int(round(total_f * 0.7))
+    ks_pre = max(0, min(63 - total_f, CENTER_E2E_FRAME - pre_len))
+    ke_pre = ks_pre + total_f
+    f1_pre, _ = eval_window_probing(ks_pre, ke_pre)
+
+    # 3. Cửa sổ thiên tương lai (30% trước t*, 70% sau t*)
+    pre_len2 = int(round(total_f * 0.3))
+    ks_post = max(0, min(63 - total_f, CENTER_E2E_FRAME - pre_len2))
+    ke_post = ks_post + total_f
+    f1_post, _ = eval_window_probing(ks_post, ke_post)
+
+    probing_rows.append({
+        "T_sec": T,
+        "frames_e2e": total_f,
+        "probe_f1_symmetric": round(f1_sym, 4),
+        "probe_bacc_symmetric": round(bacc_sym, 4),
+        "probe_f1_pre_biased": round(f1_pre, 4),
+        "probe_f1_post_biased": round(f1_post, 4),
+    })
+
+df_probe_win = pd.DataFrame(probing_rows)
+print("\\n" + "="*90)
+print("🎯 TRỤC 3B: CONTEXT-WINDOW PROBING (5-FOLD MATCH-LEVEL GROUPKFOLD MACRO-F1):")
+print(df_probe_win.to_string(index=False))
+print("="*90)
 """
     cells.append({"cell_type": "code", "metadata": {}, "source": [c7_code]})
 
     # ==============================================================================
-    # Cell 8: Code - Dual-Axis Saturation Curve, Token Budget & Export
+    # Cell 8: Code - Combined Evidence Plots, Safe Thresholds & Export
     # ==============================================================================
     c8_code = """# ==============================================================================
-# Cell 8: [TRỤC 5] ĐIỂM UỐN BÃO HÒA (ELBOW CURVE) & ĐÁNH ĐỔI TOKEN BUDGET CHO CAPTIONING
+# Cell 8: [TRỤC 5] ĐỒ THỊ TỔNG HỢP BẰNG CHỨNG, KHUYẾN NGHỊ T* & ĐÓNG GÓI BÁO CÁO
 # ==============================================================================
 from IPython.display import display, HTML
 
-# Gộp kết quả năng lượng và CKA
-df_decision = pd.merge(df_energy, df_cka[["T_sec", "trajectory_cka", "relative_cka_pct"]], on="T_sec")
+df_decision = df_energy.merge(df_cka, on=["T_sec", "frames_e2e"]).merge(df_probe_win, on=["T_sec", "frames_e2e"])
+df_decision.to_csv(os.path.join(DATA_DIR, "optimal_window_sweep_v2.csv"), index=False)
 
-# Xác định ĐỘNG các mốc cửa sổ tối ưu từ đường cong Trajectory CKA thực tế (không hardcode)
-row_cka_85 = df_decision[df_decision["relative_cka_pct"] >= 85.0].iloc[0]
-row_cka_90 = df_decision[df_decision["relative_cka_pct"] >= 90.0].iloc[0]
-row_cka_95 = df_decision[df_decision["relative_cka_pct"] >= 95.0].iloc[0]
+def safe_first_ge(df, col, thresh):
+    sub = df[df[col] >= thresh]
+    return sub.iloc[0] if len(sub) > 0 else df.iloc[-1]
 
-t_eff, f_eff = float(row_cka_85["T_sec"]), int(row_cka_85["frames_e2e"])
-t_bal, f_bal = float(row_cka_90["T_sec"]), int(row_cka_90["frames_e2e"])
-t_hi,  f_hi  = float(row_cka_95["T_sec"]), int(row_cka_95["frames_e2e"])
+row_self_85 = safe_first_ge(df_decision, "self_traj_cka_demeaned", 0.85)
+row_self_90 = safe_first_ge(df_decision, "self_traj_cka_demeaned", 0.90)
+row_cross_90 = safe_first_ge(df_decision, "rel_cross_cka_pct", 90.0)
+row_best_probe = df_decision.loc[df_decision["probe_f1_symmetric"].idxmax()]
 
-# Đồ thị 2 trục: % Bão hòa thông tin vs Chi phí Token nạp vào Decoder
-fig, ax1 = plt.subplots(figsize=(12, 7))
+best_f1_sym = float(row_best_probe["probe_f1_symmetric"])
+row_probe_95pct = safe_first_ge(df_decision, "probe_f1_symmetric", 0.95 * best_f1_sym)
 
-col_energy = "#E65100"
-col_cka    = "#1565C0"
-col_token  = "#2E7D32"
+fig, axes = plt.subplots(1, 2, figsize=(15, 6))
 
-l1 = ax1.plot(df_decision["T_sec"], df_decision["energy_ratio_e2e"], color=col_energy, marker="o", lw=2.5, label="Dynamic Energy Captured (%)")
-l2 = ax1.plot(df_decision["T_sec"], df_decision["relative_cka_pct"], color=col_cka, marker="s", lw=2.5, linestyle="--", label="Relative Trajectory CKA (%)")
-ax1.axhline(90.0, color=col_cka, linestyle="-.", alpha=0.6, label="Ngưỡng 90% Trajectory CKA")
-ax1.axhline(95.0, color=col_cka, linestyle=":", alpha=0.6, label="Ngưỡng 95% Trajectory CKA")
-ax1.set_xlabel("Độ dài cửa sổ thời gian T (giây)", fontsize=12, fontweight="bold")
-ax1.set_ylabel("Tỷ lệ bảo toàn thông tin (%)", fontsize=12, fontweight="bold")
-ax1.set_ylim(0, 105)
-ax1.grid(True, linestyle=":", alpha=0.6)
+# Panel 1: Match-Demeaned CKA & Excess Energy vs T
+axes[0].plot(df_decision["T_sec"], df_decision["self_traj_cka_demeaned"] * 100.0, marker="o", lw=2.5, color="#1565C0", label="Demeaned Self-Trajectory CKA (%)")
+axes[0].plot(df_decision["T_sec"], df_decision["rel_cross_cka_pct"], marker="s", lw=2.2, ls="--", color="#00838F", label="Relative Cross-CKA vs Baidu 30s (%)")
+axes[0].plot(df_decision["T_sec"], df_decision["excess_vel_energy_e2e_pct"], marker="^", lw=2.2, color="#E65100", label="Excess Velocity Energy Captured (%)")
+axes[0].axhline(90.0, color="gray", ls=":", alpha=0.7, label="Ngưỡng 90%")
+axes[0].set_title("1. Match-Demeaned CKA & Excess Energy Saturation", fontweight="bold")
+axes[0].set_xlabel("Độ dài cửa sổ T (giây)")
+axes[0].set_ylabel("Tỷ lệ bảo toàn (%)")
+axes[0].set_ylim(0, 105)
+axes[0].grid(True, ls=":", alpha=0.6)
+axes[0].legend(loc="lower right")
 
-ax2 = ax1.twinx()
-l3 = ax2.plot(df_decision["T_sec"], df_decision["frames_e2e"], color=col_token, marker="^", lw=2.0, linestyle=":", label="E2E Frames Count (Token Budget)")
-ax2.set_ylabel("Số lượng frame đưa vào Decoder (L_T)", color=col_token, fontsize=12, fontweight="bold")
-ax2.tick_params(axis="y", labelcolor=col_token)
-ax2.set_ylim(0, 70)
-
-ax1.axvspan(t_bal, t_hi, color="#C8E6C9", alpha=0.35, label=f"Sweet Spot T* in [{t_bal:.0f}s, {t_hi:.0f}s] ({f_bal}-{f_hi} frames)")
-ax1.set_title("Đồ Thị Bão Hòa Thông Tin & Đánh Đổi Token Budget (Optimal Temporal Window)", fontsize=14, fontweight="bold")
-
-lines = l1 + l2 + [ax1.get_lines()[2], ax1.get_lines()[3]] + l3
-labels = [l.get_label() for l in lines]
-ax1.legend(lines, labels, loc="lower right", framealpha=0.95)
+# Panel 2: Direct Context-Window Probing Macro-F1 (Symmetric vs Pre vs Post)
+axes[1].plot(df_decision["T_sec"], df_decision["probe_f1_symmetric"], marker="o", lw=2.5, color="#2E7D32", label="Symmetric [-T/2, +T/2]")
+axes[1].plot(df_decision["T_sec"], df_decision["probe_f1_pre_biased"], marker="^", lw=1.8, ls="--", color="#7B1FA2", label="Pre-biased (70% Pre / 30% Post)")
+axes[1].plot(df_decision["T_sec"], df_decision["probe_f1_post_biased"], marker="v", lw=1.8, ls="-.", color="#D32F2F", label="Post-biased (30% Pre / 70% Post)")
+axes[1].axvline(float(row_best_probe["T_sec"]), color="#2E7D32", ls=":", label=f"Peak Probing T*={float(row_best_probe['T_sec']):.0f}s (F1={best_f1_sym:.4f})")
+axes[1].set_title("2. Context Probing Macro-F1 (5-Fold Match GroupKFold)", fontweight="bold")
+axes[1].set_xlabel("Độ dài cửa sổ T (giây)")
+axes[1].set_ylabel("Macro-F1 (3 Action Groups)")
+axes[1].grid(True, ls=":", alpha=0.6)
+axes[1].legend(loc="lower right")
 
 plt.tight_layout()
-plot_path_s = os.path.join(PLOTS_DIR, "02_saturation_and_token_budget.png")
-plt.savefig(plot_path_s, dpi=300)
+plot_path_s = os.path.join(PLOTS_DIR, "02_saturation_and_context_probing.png")
+plt.savefig(plot_path_s, dpi=250)
 plt.show()
-logger.info(f"💾 Đã lưu đồ thị Saturation Curve tại: {plot_path_s}")
 
-print("="*80)
-print("🎯 KHUYẾN NGHỊ CỬA SỔ THỜI GIAN TỐI ƯU (TÍNH ĐỘNG TỪ TRAJECTORY CKA):")
-print(f"   • Mốc Hiệu Năng Cao (>= 85% CKA): T = {t_eff:.0f}s ({f_eff} frames) | CKA={row_cka_85['relative_cka_pct']:.2f}% | Energy={row_cka_85['energy_ratio_e2e']:.2f}%")
-print(f"   • Mốc Cân Bằng      (>= 90% CKA): T = {t_bal:.0f}s ({f_bal} frames) | CKA={row_cka_90['relative_cka_pct']:.2f}% | Energy={row_cka_90['energy_ratio_e2e']:.2f}%")
-print(f"   • Mốc Bảo Toàn Chặt (>= 95% CKA): T = {t_hi:.0f}s ({f_hi} frames) | CKA={row_cka_95['relative_cka_pct']:.2f}% | Energy={row_cka_95['energy_ratio_e2e']:.2f}%")
-print("="*80)
+print("="*90)
+print("🎯 TỔNG HỢP KHUYẾN NGHỊ CỬA SỔ THỜI GIAN TỪ SỐ LIỆU THỰC TẾ:")
+print(f"   • Mốc Demeaned Self-CKA >= 0.85: T = {row_self_85['T_sec']:.0f}s ({int(row_self_85['frames_e2e'])} frames) | Self-CKA = {row_self_85['self_traj_cka_demeaned']:.4f}")
+print(f"   • Mốc Demeaned Self-CKA >= 0.90: T = {row_self_90['T_sec']:.0f}s ({int(row_self_90['frames_e2e'])} frames) | Self-CKA = {row_self_90['self_traj_cka_demeaned']:.4f}")
+print(f"   • Mốc Cross-CKA >= 90% trần 30s: T = {row_cross_90['T_sec']:.0f}s ({int(row_cross_90['frames_e2e'])} frames) | Raw Cross-CKA = {row_cross_90['cross_traj_cka_demeaned']:.4f}")
+print(f"   • Đỉnh Context Probing Macro-F1: T = {row_best_probe['T_sec']:.0f}s ({int(row_best_probe['frames_e2e'])} frames) | F1 = {best_f1_sym:.4f}")
+print(f"   • Mốc đạt >= 95% đỉnh Probing:  T = {row_probe_95pct['T_sec']:.0f}s ({int(row_probe_95pct['frames_e2e'])} frames) | F1 = {row_probe_95pct['probe_f1_symmetric']:.4f}")
+print("="*90)
 
 final_report = {
-    "dataset_sample_size": len(df_sampled),
-    "active_action_boundary_e2e_sec": [float(t_start_e), float(t_end_e)],
-    "active_action_duration_e2e_sec": float(t_duration_e),
-    "asymmetry_pre_post_alpha": float(np.mean(asymmetry_index)),
-    "optimal_elbow_recommendation": {
-        "efficient_85cka_window_sec": t_eff,
-        "efficient_85cka_frames_count": f_eff,
-        "efficient_85cka_relative_cka_pct": float(row_cka_85["relative_cka_pct"]),
-        "efficient_85cka_energy_ratio": float(row_cka_85["energy_ratio_e2e"]),
-        "balanced_90cka_window_sec": t_bal,
-        "balanced_90cka_frames_count": f_bal,
-        "balanced_90cka_relative_cka_pct": float(row_cka_90["relative_cka_pct"]),
-        "balanced_90cka_energy_ratio": float(row_cka_90["energy_ratio_e2e"]),
-        "high_fidelity_95cka_window_sec": t_hi,
-        "high_fidelity_95cka_frames_count": f_hi,
-        "high_fidelity_95cka_relative_cka_pct": float(row_cka_95["relative_cka_pct"]),
-        "high_fidelity_95cka_energy_ratio": float(row_cka_95["energy_ratio_e2e"]),
+    "dataset_sample_size_events": len(df_sampled),
+    "dataset_action_events_only": int(np.sum(action_mask)),
+    "dataset_non_event_bg": len(X_e2e_bg_seq),
+    "velocity_fwhm_over_non_event_bg": {
+        "baidu_start_sec": t_start_b,
+        "baidu_end_sec": t_end_b,
+        "baidu_fwhm_sec": dur_b,
+        "baidu_peak_excess_pct": float(np.max(excess_pct_b)),
+        "e2e_start_sec": t_start_e,
+        "e2e_end_sec": t_end_e,
+        "e2e_fwhm_sec": dur_e,
+        "e2e_peak_excess_pct": float(np.max(excess_pct_e)),
+    },
+    "asymmetry_excess_velocity_by_group": asymmetry_by_group,
+    "recommendations": {
+        "demeaned_self_cka_085_sec": float(row_self_85["T_sec"]),
+        "demeaned_self_cka_090_sec": float(row_self_90["T_sec"]),
+        "cross_cka_90pct_sec": float(row_cross_90["T_sec"]),
+        "probing_peak_sec": float(row_best_probe["T_sec"]),
+        "probing_peak_f1": best_f1_sym,
+        "probing_95pct_peak_sec": float(row_probe_95pct["T_sec"]),
     },
     "sweep_table": df_decision.to_dict(orient="records")
 }
 
-report_json_path = os.path.join(WORKSPACE_DIR, "optimal_temporal_window_report.json")
-with open(report_json_path, "w", encoding="utf-8") as f:
+with open(os.path.join(WORKSPACE_DIR, "optimal_temporal_window_report.json"), "w", encoding="utf-8") as f:
     json.dump(final_report, f, indent=2, ensure_ascii=False)
 
-zip_path = "/kaggle/working/optimal_context_window_results"
-shutil.make_archive(zip_path, 'zip', WORKSPACE_DIR)
+zip_path = "/kaggle/working/optimal_context_window_results_v2"
+shutil.make_archive(zip_path, "zip", WORKSPACE_DIR)
 zip_file = f"{zip_path}.zip"
 zip_size = os.path.getsize(zip_file) / (1024**2)
 logger.info(f"Đã đóng gói thành công: {zip_file} ({zip_size:.2f} MB)")
 
 display(HTML(f'''
     <div style="background: #e8f5e9; border: 2px solid #2e7d32; border-radius: 8px; padding: 16px; margin: 15px 0;">
-        <h3 style="color: #2e7d32; margin-top: 0;">🎉 BÁO CÁO CỬA SỔ THỜI GIAN TỐI ƯU ĐÃ HOÀN TẤT!</h3>
+        <h3 style="color: #2e7d32; margin-top: 0;">🎉 BÁO CÁO CỬA SỔ THỜI GIAN TỐI ƯU (V2 CORRECTED) ĐÃ HOÀN TẤT!</h3>
         <p style="margin-bottom: 12px; font-size: 14px; color: #1b5e20;">
-            Toàn bộ 5 trục phân tích vận tốc, năng lượng tích lũy, Trajectory CKA và Token Budget đã sẵn sàng.
+            Đã cập nhật Non-Event BG baseline, Match-Demeaned CKA và đường cong Direct Context Probing 5-fold GroupKFold.
         </p>
-        <a href="{zip_file}" download="optimal_context_window_results.zip" 
+        <a href="{zip_file}" download="optimal_context_window_results_v2.zip"
            style="display: inline-block; background-color: #2e7d32; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 14px;">
-            ⬇️ TẢI GÓI KẾT QUẢ PHÂN TÍCH (ZIP) VỀ MÁY TÍNH
+            ⬇️ TẢI GÓI KẾT QUẢ V2 (ZIP) VỀ MÁY TÍNH
         </a>
     </div>
 '''))
@@ -869,53 +953,32 @@ display(HTML(f'''
     cells.append({"cell_type": "code", "metadata": {}, "source": [c8_code]})
 
     # ==============================================================================
-    # Cell 9: Markdown - Scientific Conclusion & Architecture Guidelines for v7
+    # Cell 9: Markdown - Scientific Conclusion & Guidelines
     # ==============================================================================
-    c9_md = """# 🎯 KẾT LUẬN KHOA HỌC & HƯỚNG DẪN THIẾT KẾ CHO MODULE 2 (V7 CAPTIONING)
+    c9_md = """# 🎯 KẾT LUẬN & HƯỚNG DẪN ĐỌC KẾT QUẢ V2 CHO THỬ NGHIỆM CAPTIONING
 
-### 1. Bản chất khoa học từ thực nghiệm:
-1. **Tại sao v6 (1 anchor frame $1 \\times 736\\text{d}$) bị sụp BLEU-4 xuống 2.86%?**
-   * Chỉ 1 frame tại $t^*$ chỉ nắm giữ < 5% phương sai biến thiên của cả đoạn 30s (theo Cell 6) và không thể biểu diễn diễn biến nối tiếp (buildup $\\to$ dứt điểm $\\to$ phản ứng).
-   * Tuy nhiên, nhờ kiến trúc **Bi-GRU 2 chiều**, ngay tại $T=1\\text{s}$ (3 frames), Trajectory CKA với Baidu 30s đã đạt ~76% mức trần 30s.
-
-2. **Tại sao Energy Ratio tăng tuyến tính còn Trajectory CKA mới là thước đo bão hòa?**
-   * Đặc trưng E2E-Spot mang ngữ cảnh động học liên tục nên phương sai quanh trung bình 30s phân bố đều trên toàn cửa sổ (Energy Ratio tăng gần như tuyến tính theo số frame).
-   * Ngược lại, **Relative Trajectory CKA** đo mức độ bảo toàn cấu trúc quỹ đạo tương đương Baidu 30s sẽ tiệm cận bão hòa dần khi mở rộng cửa sổ.
-
-### 2. Khuyến nghị thiết kế dựa trên kết quả chạy thực tế ở Cell 8:
-* **Cửa sổ Cân Bằng (`>= 90%` Relative CKA):** Xem giá trị `T = t_bal` (thường ở mốc **16s / 35 frames**), giúp giảm ~44% số frame so với 30s (63 frames) mà vẫn giữ >90% tương đồng quỹ đạo Baidu.
-* **Cửa sổ Bảo Toàn Chặt (`>= 95%` Relative CKA):** Xem giá trị `T = t_hi` (thường ở mốc **20s / 43 frames**), gần như bảo toàn trọn vẹn quỹ đạo 30s.
-* **Khuyến nghị kiến trúc:** Tách biệt độ dài cửa sổ đầu vào ($T \\in [16\\text{s}, 20\\text{s}]$) với số visual tokens nạp vào GPT-2 ($M = 8\\text{–}16$ tokens qua Q-Former / Perceiver Resampler) để vừa đủ ngữ cảnh vừa không gây quá tải token cho LLM.
-"""
+1. **Đọc Trục 1 (Velocity Excess vs Non-Event BG):** Xem độ rộng `FWHM` và mức `% vượt nền` thực sự (đã bỏ Min-Max giả và bỏ `attendance`/`funfact`) để thấy xung động của E2E-Spot quanh mốc $t^*$ của `Labels-caption.json`.
+2. **Đọc Trục 3 & 3B (Match-Demeaned CKA & Context Probing):**
+   * `Self-Trajectory CKA` và `Cross-Trajectory CKA` sau khi trừ mean trận cho biết tốc độ hội tụ cấu trúc quỹ đạo thật.
+   * Đường cong **Context Probing Macro-F1 (Symmetric vs Pre-biased vs Post-biased)** trực tiếp trả lời: ở $T$ ngắn mô hình thiếu ngữ cảnh gì, ở $T$ nào đạt đỉnh phân tách, và mở rộng lên $30\\text{s}$ có làm loãng tín hiệu hay không — làm căn cứ chọn dải $T_{\\text{sec}}$ đưa vào ablation thực tế trên GPT-2."""
     cells.append({"cell_type": "markdown", "metadata": {}, "source": [c9_md]})
 
-    # ==============================================================================
-    # Kiểm tra cú pháp AST cho toàn bộ Code Cells
-    # ==============================================================================
-    print(">> Đang kiểm tra cú pháp AST cho toàn bộ code cells...")
+    print(">> Đang kiểm tra cú pháp AST cho toàn bộ code cells (Notebook 08 v2)...")
     for idx, c in enumerate(cells):
         if c["cell_type"] == "code":
-            code_str = "".join(c["source"])
             try:
-                ast.parse(code_str)
+                ast.parse("".join(c["source"]))
             except SyntaxError as e:
                 print(f"❌ Lỗi cú pháp tại Cell {idx + 1}: {e}")
                 raise e
-    print("✅ Kiểm tra AST thành công: 100% Code cells hoàn toàn hợp lệ, không có lỗi cú pháp!")
+    print("✅ Kiểm tra AST thành công: 100% Code cells hợp lệ!")
 
-    # ==============================================================================
-    # Xuất file Notebook .ipynb
-    # ==============================================================================
     notebook_dict = {
         "cells": cells,
         "metadata": {
             "accelerator": "GPU",
             "colab": {"provenance": []},
-            "kernelspec": {
-                "display_name": "Python 3",
-                "language": "python",
-                "name": "python3"
-            },
+            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
             "language_info": {
                 "codemirror_mode": {"name": "ipython", "version": 3},
                 "file_extension": ".py",
@@ -936,9 +999,8 @@ display(HTML(f'''
     os.makedirs(os.path.dirname(out_notebook_path), exist_ok=True)
     with open(out_notebook_path, "w", encoding="utf-8") as f:
         json.dump(notebook_dict, f, indent=2, ensure_ascii=False)
-    
-    print(f"🎉 Đã sinh thành công Notebook tại: {out_notebook_path}")
-    print(f"   Tổng số cells: {len(cells)} cells (2 Markdown + 7 Code cells).")
+    print(f"🎉 Đã sinh thành công Notebook 08 v2 tại: {out_notebook_path}")
+
 
 if __name__ == "__main__":
     build_optimal_context_notebook()

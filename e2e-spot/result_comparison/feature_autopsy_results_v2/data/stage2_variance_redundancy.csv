@@ -1,0 +1,5 @@
+Scope,Representation,Total Dims (D),Effective Rank,Eff Ratio (%),Dims for 80% Var,Dims for 95% Var,Redundancy Index (FRI)
+"Full-Rank Pool (N=14,060)",Baidu Soccer Embeddings,8576,1256.5,14.65,16,133,0.1531
+"Full-Rank Pool (N=14,060)",E2E-Spot Action Embeddings,736,431.2,58.59,50,245,0.147
+"Event Anchors Only (N=395, rank<=N-1)",Baidu Soccer Embeddings,8576,186.0,2.17,13,69,0.1573
+"Event Anchors Only (N=395, rank<=N-1)",E2E-Spot Action Embeddings,736,233.2,31.68,39,132,0.1512

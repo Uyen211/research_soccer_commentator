@@ -21,6 +21,7 @@ SoccerCommentator/
     │   ├── 01_feature_analysis/       # Trích xuất chuẩn, Giải phẫu Feature & Temporal Window
     │   ├── 02_deltalab_baseline/      # Giải mã nhãn SoccerNet-Caption & code gốc DeLTA Lab
     │   ├── 03_captioning_architecture/# ⭐ Thiết kế kiến trúc logic Captioning mới nhất cho E2E-Spot
+    │   ├── 04_activity_logs/          # Nhật ký làm việc, rà soát lỗi & tiến độ thực nghiệm
     │   └── archive_v3_v6/             # Lưu trữ thử nghiệm cũ (chỉ tham khảo hạn chế)
     ├── notebooks/                     # Các Jupyter Notebook thực nghiệm (trích xuất, phân tích...)
     ├── scripts/                       # Script Python tự động sinh & kiểm tra cú pháp Notebook
@@ -52,16 +53,18 @@ Trước khi xem code cải tiến, cần hiểu **Baidu feature** và **E2E-Spo
 
 ---
 
-### Chặng 3: Đi sâu vào E2E-Spot — Trích xuất chuẩn & Giải phẫu định lượng (30 phút)
-Đây là phần chứng minh **chất lượng thực sự** của đặc trưng E2E-Spot sau khi đã khắc phục toàn bộ lỗi trích xuất cũ:
+### Chặng 3: Đi sâu vào E2E-Spot — Trích xuất chuẩn, Giải phẫu V2 & Đối chiếu Kiến trúc (30 phút)
+Đây là phần chứng minh **chất lượng thực sự** của đặc trưng E2E-Spot sau khi đã khắc phục toàn bộ lỗi trích xuất cũ và sửa toàn bộ phương pháp thống kê (V2):
 1. **Quy trình trích xuất chuẩn tác giả & Zero-Disk trên Kaggle:**  
-   Đọc [`E2E_SPOT_FEATURE_EXTRACTION_PLAN.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/01_feature_analysis/E2E_SPOT_FEATURE_EXTRACTION_PLAN.md) (và xem [`E2E_Spot_Feature_Extractor_Kaggle.ipynb`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/notebooks/E2E_Spot_Feature_Extractor_Kaggle.ipynb)).  
+   Đọc [`01_ke_hoach_trich_xuat_e2espot.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/01_feature_analysis/01_ke_hoach_trich_xuat_e2espot.md) (và xem [`E2E_Spot_Feature_Extractor_Kaggle.ipynb`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/notebooks/E2E_Spot_Feature_Extractor_Kaggle.ipynb)).  
    * *Điểm sống còn:* Gắn GSM đúng tại `conv1` (khớp `415/415` tensors), giữ tần số thực tế **`25/12 ≈ 2.0833 FPS`** (`stride = 12`), và dùng cửa sổ trượt gối đầu 50%.
-2. **Giải phẫu so sánh định lượng E2E-Spot (736d) vs Baidu (8576d):**  
-   Đọc [`BAO_CAO_GIAI_PHAU_FEATURE_E2ESPOT_VS_BAIDU.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/01_feature_analysis/BAO_CAO_GIAI_PHAU_FEATURE_E2ESPOT_VS_BAIDU.md) (có thể xem thêm kế hoạch tại [`KE_HOACH_GIAI_PHAU_FEATURE_E2ESPOT_VS_BAIDU.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/01_feature_analysis/KE_HOACH_GIAI_PHAU_FEATURE_E2ESPOT_VS_BAIDU.md)).  
-   * *Điểm cần nắm:* E2E-Spot cô đặc hơn 14,4 lần, định vị hành động vượt trội (Macro-F1 `0.6995` vs `0.4664`), nhạy thời gian hơn (`+0.7s` vs `+5.5s`), nhưng bản chất tối ưu cho *định vị* chứ chưa mang sẵn *ngữ nghĩa văn bản* như Baidu.
-3. **Khảo sát cửa sổ thời gian tối ưu cho Captioning:**  
-   Đọc Mục 5 trong [`BAO_CAO_GIAI_PHAU_FEATURE_E2ESPOT_VS_BAIDU.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/01_feature_analysis/BAO_CAO_GIAI_PHAU_FEATURE_E2ESPOT_VS_BAIDU.md), đối chiếu với [`08_Optimal_E2E_Temporal_Context_Window.ipynb`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/notebooks/08_Optimal_E2E_Temporal_Context_Window.ipynb) và [`optimal_temporal_window_report.json`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/result_comparison/optimal_context_window_results/optimal_temporal_window_report.json).
+2. **So sánh lý thuyết 2 bài báo gốc (`2106.14447v1` vs `2207.10213v1`):**  
+   Đọc [`02_so_sanh_2_paper_baidu_vs_e2espot.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/01_feature_analysis/02_so_sanh_2_paper_baidu_vs_e2espot.md).
+3. **Giải phẫu định lượng & Khảo sát cửa sổ thời gian tối ưu (V2 — Notebook 07 & 08):**  
+   Đọc [`05_bao_cao_thuc_nghiem_v2_nb07_nb08.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/01_feature_analysis/05_bao_cao_thuc_nghiem_v2_nb07_nb08.md) (kế hoạch chi tiết tại [`03_ke_hoach_giai_phau_feature_nb07.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/01_feature_analysis/03_ke_hoach_giai_phau_feature_nb07.md) và [`04_ke_hoach_cua_so_thoi_gian_nb08.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/01_feature_analysis/04_ke_hoach_cua_so_thoi_gian_nb08.md); số liệu gốc tại [`feature_autopsy_full_report.json`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/result_comparison/feature_autopsy_results_v2/feature_autopsy_full_report.json) và [`optimal_temporal_window_report.json`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/result_comparison/optimal_context_window_results_v2/optimal_temporal_window_report.json)).  
+   * *Điểm cần nắm:* Trên Full-Rank Pool (`N=14,060`), E2E-Spot có mật độ thông tin hữu hiệu gấp **4 lần** Baidu (`Eff Ratio = 58.59%` vs `14.65%`), thắng Baidu trên cả 4 bài Linear Probing (`3-Action Macro-F1 = 0.6336` / `±1.5s Pool`: `0.6522` vs `0.5053` / `0.5246`), nhưng khác cấu trúc hình học (`CKA = 0.3510`, `high_impact = 0.2936`). Cửa sổ tối ưu cho E2E-Spot là **`T* = 20s` (`43 frames`, `[-10s, +10s]`)** đạt đỉnh `Context Probing Macro-F1 = 0.7363` (so với `0.7022` ở `30s`) và giữ `96.42%` `Match-Demeaned Self-CKA`.
+4. **Đối chiếu từng thành phần kiến trúc DeLTA Lab (Baidu) vs Đổi mới cho E2E-Spot:**  
+   Đọc [`06_doi_chieu_kien_truc_deltalab_baidu_vs_e2espot.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/01_feature_analysis/06_doi_chieu_kien_truc_deltalab_baidu_vs_e2espot.md) — giải thích chi tiết *vì sao* bản chất của Baidu hợp với kiến trúc gốc DeLTA Lab, và *vì sao* bản chất của E2E-Spot buộc phải sửa `framerate` (`2.0833`), cửa sổ (`20s`), Adapter phi tuyến, Q-Former căn chỉnh ngữ nghĩa, nhánh Spotting và warmup 2 pha cho GPT-2. *(Tài liệu cũ trước khi trích lại feature được lưu tại [`07_luu_tru_phan_tich_cu_v4.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/01_feature_analysis/07_luu_tru_phan_tich_cu_v4.md)).*
 
 ---
 

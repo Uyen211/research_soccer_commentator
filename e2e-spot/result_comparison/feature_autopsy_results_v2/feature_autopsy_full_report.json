@@ -1,0 +1,263 @@
+{
+    "project": "Soccer Dense Video Captioning - Feature Autopsy (V2 Corrected)",
+    "samples_analyzed_events": 395,
+    "samples_analyzed_true_bg": 395,
+    "variance_redundancy": [
+        {
+            "Scope": "Full-Rank Pool (N=14,060)",
+            "Representation": "Baidu Soccer Embeddings",
+            "Total Dims (D)": 8576,
+            "Effective Rank": 1256.5,
+            "Eff Ratio (%)": 14.65,
+            "Dims for 80% Var": 16,
+            "Dims for 95% Var": 133,
+            "Redundancy Index (FRI)": 0.1531
+        },
+        {
+            "Scope": "Full-Rank Pool (N=14,060)",
+            "Representation": "E2E-Spot Action Embeddings",
+            "Total Dims (D)": 736,
+            "Effective Rank": 431.2,
+            "Eff Ratio (%)": 58.59,
+            "Dims for 80% Var": 50,
+            "Dims for 95% Var": 245,
+            "Redundancy Index (FRI)": 0.147
+        },
+        {
+            "Scope": "Event Anchors Only (N=395, rank<=N-1)",
+            "Representation": "Baidu Soccer Embeddings",
+            "Total Dims (D)": 8576,
+            "Effective Rank": 186.0,
+            "Eff Ratio (%)": 2.17,
+            "Dims for 80% Var": 13,
+            "Dims for 95% Var": 69,
+            "Redundancy Index (FRI)": 0.1573
+        },
+        {
+            "Scope": "Event Anchors Only (N=395, rank<=N-1)",
+            "Representation": "E2E-Spot Action Embeddings",
+            "Total Dims (D)": 736,
+            "Effective Rank": 233.2,
+            "Eff Ratio (%)": 31.68,
+            "Dims for 80% Var": 39,
+            "Dims for 95% Var": 132,
+            "Redundancy Index (FRI)": 0.1512
+        }
+    ],
+    "similarity": {
+        "global_cka": 0.35099107027053833,
+        "group_cka": {
+            "open_play": 0.439,
+            "high_impact": 0.2936,
+            "set_piece": 0.4355,
+            "contextual": 0.568
+        },
+        "temporal_cka_30s": [
+            0.3039686381816864,
+            0.3187924325466156,
+            0.33949974179267883,
+            0.3343522250652313,
+            0.33479568362236023,
+            0.2866719961166382,
+            0.27957987785339355,
+            0.3109820485115051,
+            0.3359818458557129,
+            0.3669129014015198,
+            0.3756730258464813,
+            0.3923790454864502,
+            0.37820154428482056,
+            0.35976576805114746,
+            0.3555048406124115,
+            0.35099107027053833,
+            0.3545996844768524,
+            0.32137182354927063,
+            0.33953356742858887,
+            0.34488433599472046,
+            0.4109719693660736,
+            0.41380491852760315,
+            0.42562198638916016,
+            0.4371086061000824,
+            0.4313850700855255,
+            0.38659802079200745,
+            0.3777908980846405,
+            0.37790751457214355,
+            0.40035906434059143,
+            0.4124031066894531
+        ],
+        "ridge_best_alpha": 31.622776601683793,
+        "reconstruction_mse": 0.0018418659587706495,
+        "reconstruction_cosine": 0.8575782758233109
+    },
+    "temporal_dynamics": {
+        "pbr_baidu_plan_formula": 1.0492007732391357,
+        "pbr_e2e_plan_formula": 1.0541620254516602,
+        "peak_vs_non_event_bg_baidu": 1.1025965213775635,
+        "peak_vs_non_event_bg_e2e": 1.0598328113555908,
+        "mean_delta_non_event_bg_baidu": 0.3118138909339905,
+        "mean_delta_non_event_bg_e2e": 0.29264435172080994
+    },
+    "probing_results": [
+        {
+            "Task": "1A. All Captions vs True Background",
+            "Feature": "Baidu (8576d, Anchor)",
+            "Acc": 0.6429,
+            "Bal_Acc": 0.6429,
+            "Macro_F1": 0.6424,
+            "ROC_AUC": 0.7252
+        },
+        {
+            "Task": "1A. All Captions vs True Background",
+            "Feature": "E2E-Spot (736d, Anchor)",
+            "Acc": 0.7036,
+            "Bal_Acc": 0.7036,
+            "Macro_F1": 0.7031,
+            "ROC_AUC": 0.7667
+        },
+        {
+            "Task": "1A. All Captions vs True Background",
+            "Feature": "[E2E; Baidu] (9312d, Anchor)",
+            "Acc": 0.6714,
+            "Bal_Acc": 0.6714,
+            "Macro_F1": 0.6708,
+            "ROC_AUC": 0.758
+        },
+        {
+            "Task": "1A. All Captions vs True Background",
+            "Feature": "Baidu (8576d, ±1.5s Pool)",
+            "Acc": 0.6786,
+            "Bal_Acc": 0.6786,
+            "Macro_F1": 0.6784,
+            "ROC_AUC": 0.736
+        },
+        {
+            "Task": "1A. All Captions vs True Background",
+            "Feature": "E2E-Spot (736d, ±1.5s Pool)",
+            "Acc": 0.7071,
+            "Bal_Acc": 0.7071,
+            "Macro_F1": 0.7064,
+            "ROC_AUC": 0.7701
+        },
+        {
+            "Task": "1B. Action Events Only vs True Background",
+            "Feature": "Baidu (8576d, Anchor)",
+            "Acc": 0.6541,
+            "Bal_Acc": 0.6516,
+            "Macro_F1": 0.6518,
+            "ROC_AUC": 0.7511
+        },
+        {
+            "Task": "1B. Action Events Only vs True Background",
+            "Feature": "E2E-Spot (736d, Anchor)",
+            "Acc": 0.7293,
+            "Bal_Acc": 0.7262,
+            "Macro_F1": 0.7267,
+            "ROC_AUC": 0.7991
+        },
+        {
+            "Task": "1B. Action Events Only vs True Background",
+            "Feature": "Baidu (8576d, ±1.5s Pool)",
+            "Acc": 0.7143,
+            "Bal_Acc": 0.7131,
+            "Macro_F1": 0.7132,
+            "ROC_AUC": 0.7649
+        },
+        {
+            "Task": "1B. Action Events Only vs True Background",
+            "Feature": "E2E-Spot (736d, ±1.5s Pool)",
+            "Acc": 0.7143,
+            "Bal_Acc": 0.7115,
+            "Macro_F1": 0.7119,
+            "ROC_AUC": 0.8005
+        },
+        {
+            "Task": "2A. 3 Action Groups (No contextual)",
+            "Feature": "Baidu (8576d, Anchor)",
+            "Acc": 0.5238,
+            "Bal_Acc": 0.5097,
+            "Macro_F1": 0.5053,
+            "ROC_AUC": null
+        },
+        {
+            "Task": "2A. 3 Action Groups (No contextual)",
+            "Feature": "E2E-Spot (736d, Anchor)",
+            "Acc": 0.6429,
+            "Bal_Acc": 0.6431,
+            "Macro_F1": 0.6336,
+            "ROC_AUC": null
+        },
+        {
+            "Task": "2A. 3 Action Groups (No contextual)",
+            "Feature": "[E2E; Baidu] (9312d, Anchor)",
+            "Acc": 0.6032,
+            "Bal_Acc": 0.6003,
+            "Macro_F1": 0.5917,
+            "ROC_AUC": null
+        },
+        {
+            "Task": "2A. 3 Action Groups (No contextual)",
+            "Feature": "Baidu (8576d, ±1.5s Pool)",
+            "Acc": 0.5397,
+            "Bal_Acc": 0.5296,
+            "Macro_F1": 0.5246,
+            "ROC_AUC": null
+        },
+        {
+            "Task": "2A. 3 Action Groups (No contextual)",
+            "Feature": "E2E-Spot (736d, ±1.5s Pool)",
+            "Acc": 0.6587,
+            "Bal_Acc": 0.6621,
+            "Macro_F1": 0.6522,
+            "ROC_AUC": null
+        },
+        {
+            "Task": "2B. 4 Groups (With contextual)",
+            "Feature": "Baidu (8576d, Anchor)",
+            "Acc": 0.4429,
+            "Bal_Acc": 0.4573,
+            "Macro_F1": 0.4311,
+            "ROC_AUC": null
+        },
+        {
+            "Task": "2B. 4 Groups (With contextual)",
+            "Feature": "E2E-Spot (736d, Anchor)",
+            "Acc": 0.5429,
+            "Bal_Acc": 0.5226,
+            "Macro_F1": 0.5072,
+            "ROC_AUC": null
+        },
+        {
+            "Task": "2B. 4 Groups (With contextual)",
+            "Feature": "[E2E; Baidu] (9312d, Anchor)",
+            "Acc": 0.4929,
+            "Bal_Acc": 0.4954,
+            "Macro_F1": 0.4667,
+            "ROC_AUC": null
+        }
+    ],
+    "decision_rules": [
+        {
+            "Trục giải phẫu": "1. Thứ hạng thực & Độ cô đặc (Full-Rank Pool)",
+            "Bằng chứng định lượng": "Baidu EffRank=1256.5/8576 (14.65%, N95=133) | E2E EffRank=431.2/736 (58.59%, N95=245)",
+            "Kết luận khoa học": "E2E-Spot 736d cô đặc hơn nhiều lần và phân bố phương sai cân bằng trên không gian chiều.",
+            "Gợi ý kiến trúc": "Dùng E2E-Spot giúp giảm 91.4% kích thước lưu trữ và giữ thông tin không bị sụp đổ chiều."
+        },
+        {
+            "Trục giải phẫu": "2. Tương đồng hình học & Tái dựng",
+            "Bằng chứng định lượng": "Global CKA=0.3510; Group CKA={'open_play': 0.439, 'high_impact': 0.2936, 'set_piece': 0.4355, 'contextual': 0.568}; RidgeCV Cos=0.8576 (MSE=0.0018)",
+            "Kết luận khoa học": "Hai không gian chỉ chia sẻ một phần cấu trúc hình học; RidgeCV phản ánh mức độ tái dựng tuyến tính thực.",
+            "Gợi ý kiến trúc": "Cần Visual Adapter + Q-Former căn chỉnh ngữ nghĩa để nối E2E-Spot vào không gian GPT-2."
+        },
+        {
+            "Trục giải phẫu": "3. Động lực học thời gian & PBR (2.0833 FPS)",
+            "Bằng chứng định lượng": "Plan PBR: E2E=1.0542 vs Baidu=1.0492; Peak/BG: E2E=1.0598 vs Baidu=1.1026",
+            "Kết luận khoa học": "E2E-Spot sắc nét hơn quanh mốc sự kiện so với nền trước sự kiện.",
+            "Gợi ý kiến trúc": "Kiến trúc Spotting cần giữ phân giải thời gian mịn (không gộp Q-Former 30s thô)."
+        },
+        {
+            "Trục giải phẫu": "4. Linear Probing Công bằng (True BG & Action Groups)",
+            "Bằng chứng định lượng": "All vs BG F1: E2E=0.7031, Baidu=0.6424, Concat=0.6708 | Action-Only vs BG F1: E2E=0.7267, Baidu=0.6518 | 3-Action F1: E2E=0.6336, Baidu=0.5053",
+            "Kết luận khoa học": "E2E-Spot tách 3 nhóm hành động TỐT HƠN Baidu (0.6336 vs 0.5053); ghép [E2E;Baidu]=0.5917.",
+            "Gợi ý kiến trúc": "Kiểm chứng hiệu quả thực tế của E2E-Spot trên đúng nhãn SoccerNet-Caption trong các thử nghiệm ablation Nhánh A & B."
+        }
+    ]
+}

@@ -1,0 +1,18 @@
+Task,Feature,Acc,Bal_Acc,Macro_F1,ROC_AUC
+1A. All Captions vs True Background,"Baidu (8576d, Anchor)",0.6429,0.6429,0.6424,0.7252
+1A. All Captions vs True Background,"E2E-Spot (736d, Anchor)",0.7036,0.7036,0.7031,0.7667
+1A. All Captions vs True Background,"[E2E; Baidu] (9312d, Anchor)",0.6714,0.6714,0.6708,0.758
+1A. All Captions vs True Background,"Baidu (8576d, ±1.5s Pool)",0.6786,0.6786,0.6784,0.736
+1A. All Captions vs True Background,"E2E-Spot (736d, ±1.5s Pool)",0.7071,0.7071,0.7064,0.7701
+1B. Action Events Only vs True Background,"Baidu (8576d, Anchor)",0.6541,0.6516,0.6518,0.7511
+1B. Action Events Only vs True Background,"E2E-Spot (736d, Anchor)",0.7293,0.7262,0.7267,0.7991
+1B. Action Events Only vs True Background,"Baidu (8576d, ±1.5s Pool)",0.7143,0.7131,0.7132,0.7649
+1B. Action Events Only vs True Background,"E2E-Spot (736d, ±1.5s Pool)",0.7143,0.7115,0.7119,0.8005
+2A. 3 Action Groups (No contextual),"Baidu (8576d, Anchor)",0.5238,0.5097,0.5053,
+2A. 3 Action Groups (No contextual),"E2E-Spot (736d, Anchor)",0.6429,0.6431,0.6336,
+2A. 3 Action Groups (No contextual),"[E2E; Baidu] (9312d, Anchor)",0.6032,0.6003,0.5917,
+2A. 3 Action Groups (No contextual),"Baidu (8576d, ±1.5s Pool)",0.5397,0.5296,0.5246,
+2A. 3 Action Groups (No contextual),"E2E-Spot (736d, ±1.5s Pool)",0.6587,0.6621,0.6522,
+2B. 4 Groups (With contextual),"Baidu (8576d, Anchor)",0.4429,0.4573,0.4311,
+2B. 4 Groups (With contextual),"E2E-Spot (736d, Anchor)",0.5429,0.5226,0.5072,
+2B. 4 Groups (With contextual),"[E2E; Baidu] (9312d, Anchor)",0.4929,0.4954,0.4667,
