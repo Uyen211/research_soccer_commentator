@@ -6,13 +6,12 @@ Script tự động sinh Kaggle Notebook 1 (99% Ready-to-Run):
 
 Phạm vi:
 1. Bổ sung SODA_c cho DeLTA-Lab Baidu (evaluate_dvc include_SODA=True).
-2. Bước 0 (B0_full — 1 model): Port sạch DeLTA-Lab (Classifying -> Captioning -> Spotting -> End-to-End DVC)
-   sang E2E-Spot 736d @ 25/12 FPS chuẩn (cho mốc A0, B0 và End-to-End B0).
-3. Bước 1 (Nhánh A Action Spotting — 9 models):
+2. Bước 1 (Nhánh A Action Spotting — 9 models):
    - 1A.1 (4 models): A1 (Linear), A2 (MLP), A3-k5 (Conv1D), A3-k9 (Conv1D) dưới Weighted CE + R1 (±1f)
    - 1A.2 (3 models): Top-2 x Focal Loss + Top-1 x R0
    - 1A.3 (2 models): Tinh chỉnh (LR, WD) cho Top-1 + Quét lưới Actionness Greedy NMS (4 x 17)
-4. Đóng gói & xuất bản Top-3 Nhánh A (A_top1, A_top2, A_top3) lên HF Repo `Elysia211/SoccerNet-DeLTA-E2ESpot-Models`.
+3. Đóng gói & xuất bản Top-3 Nhánh A (A_top1, A_top2, A_top3) lên HF Repo `Elysia211/SoccerNet-DeLTA-E2ESpot-Models`.
+(Lưu ý: `B0_full` chuẩn DeLTA-Lab gốc đã được tách riêng sang `00_DeLTA_Lab_E2ESpot_Original_Baseline.ipynb`.)
 
 Bảo chứng kỹ thuật Kaggle Free 2x T4:
 - Zero-Disk Footprint: Toàn bộ features, labels, cache và checkpoint tạm nằm ở /tmp/ (> 73 GB). /kaggle/working/ = 0 MB.
@@ -38,17 +37,16 @@ def build_nb1():
     # ==========================================================================
     # CELL 0: MARKDOWN MANIFESTO
     # ==========================================================================
-    add_md(r"""# ⚽ NOTEBOOK 1: `B0_full` Baseline & Nhánh A Action Spotting (E2E-Spot 736d @ 2.0833 FPS)
-## Thực Nghiệm Độc Lập Trên 100% Train & Chấm Trực Tiếp Trên 98 Trận Test (`10` Models)
+    add_md(r"""# ⚽ NOTEBOOK 1: Nhánh A Action Spotting (E2E-Spot 736d @ 2.0833 FPS)
+## Thực Nghiệm Độc Lập Trên 100% Train, Early Stopping & Chọn NMS Trên Valid (92 Trận), Chấm 1 Lần Trên Test (98 Trận)
 
 > **Phạm vi thực thi của Notebook 1:**
 > 1. **Mốc đối chứng Baidu (`SODA_c`):** Bổ sung chỉ số `SODA_c` cho submission của DeLTA-Lab Baidu (`include_SODA=True`).
-> 2. **Bước 0 (`B0_full` — 1 model):** Port sạch pipeline DeLTA-Lab (`Classifying -> Captioning -> Spotting -> End-to-End DVC`) sang đầu vào E2E-Spot `736d @ 25/12 FPS` bằng `int(round(t_sec * FPS_E2E))`. Thu thập đồng thời mốc `A0` (Spotting), `B0` (Oracle Captioning GT) và `B0_dvc`.
-> 3. **Bước 1 (Nhánh A Action Spotting — 9 models):**
+> 2. **Bước 1 (Nhánh A Action Spotting — 9 models):** *(Lưu ý: `B0_full` DeLTA-Lab chuẩn gốc đã được tách riêng sang `00_DeLTA_Lab_E2ESpot_Original_Baseline.ipynb`)*
 >    * **Đợt `1A.1` (4 models):** So sánh `A1` (Frame Linear), `A2` (Frame MLP), `A3-k5` (Local Conv1D `±1.0s`), `A3-k9` (Local Conv1D `±1.9s`) dưới `L1 Weighted CE + R1 (±1f)`.
 >    * **Đợt `1A.2` (3 models):** `Top-2 × L2 Focal Loss (gamma=2.0)` + `Top-1 × R0 (0-frame)`.
->    * **Đợt `1A.3` (2 models + NMS Grid Search):** Tinh chỉnh `(LR, WD)` cho Top-1 và quét lưới `Actionness Greedy NMS` (`W_nms ∈ {10,15,20,30}s × thresh ∈ [0.10..0.90]`).
-> 4. **Đầu ra chuyển tiếp sang Notebook 2:** Leaderboard 10 models (`A0` + 9 models Nhánh A) và gói **`Top-3 Nhánh A` (`A_top1`, `A_top2`, `A_top3`)** trên 98 trận Test lưu tại Hugging Face Repo `Elysia211/SoccerNet-DeLTA-E2ESpot-Models`.""")
+>    * **Đợt `1A.3` (2 models + NMS Grid Search trên Valid):** Tinh chỉnh `(LR, WD)` cho Top-1; quét lưới `Actionness Greedy NMS` (`W_nms ∈ {10,15,20,30}s × thresh ∈ [0.10..0.90]`) & đối chứng `Class-wise NMS` trên **`92` trận `Valid`**, rồi khóa ngưỡng chấm **`98` trận `Test`**.
+> 3. **Đầu ra chuyển tiếp sang Notebook 2:** Leaderboard Nhánh A + `factor_ablation_summary.json` + gói **`Top-3 Nhánh A` (`A_top1`, `A_top2`, `A_top3`)** trên 98 trận Test lưu tại `Elysia211/SoccerNet-DeLTA-E2ESpot-Models`.""")
 
     # ==========================================================================
     # CELL 1: ENVIRONMENT, SECRETS, /tmp/ ROUTING, CLEAN LOGGER & HF SYNC
@@ -112,26 +110,30 @@ except ImportError:
         "git+https://github.com/Maluuba/nlg-eval.git@master"
     ], check=False)
 
-# 3. Monkey-patch Python 3.13 multiprocessing & NLGEval Java SPICE dependency
+# 3. Monkey-patch Python 3.13 multiprocessing & NLGEval Java SPICE dependency (idempotent)
 import multiprocessing.process
-_orig_is_alive = multiprocessing.process.BaseProcess.is_alive
-def _safe_is_alive(self):
-    try:
-        return _orig_is_alive(self)
-    except AssertionError:
-        return False
-multiprocessing.process.BaseProcess.is_alive = _safe_is_alive
+if not getattr(multiprocessing.process.BaseProcess.is_alive, "_safe_is_alive_patched", False):
+    _orig_is_alive = multiprocessing.process.BaseProcess.is_alive
+    def _safe_is_alive(self):
+        try:
+            return _orig_is_alive(self)
+        except AssertionError:
+            return False
+    _safe_is_alive._safe_is_alive_patched = True
+    multiprocessing.process.BaseProcess.is_alive = _safe_is_alive
 
 try:
     import nlgeval
-    _orig_nlgeval_init = nlgeval.NLGEval.__init__
-    def _patched_nlgeval_init(self, no_glove=True, no_skipthoughts=True, metrics_to_omit=None, **kwargs):
-        if metrics_to_omit is None:
-            metrics_to_omit = ["SPICE"]
-        elif "SPICE" not in metrics_to_omit:
-            metrics_to_omit = list(metrics_to_omit) + ["SPICE"]
-        _orig_nlgeval_init(self, no_glove=no_glove, no_skipthoughts=no_skipthoughts, metrics_to_omit=metrics_to_omit, **kwargs)
-    nlgeval.NLGEval.__init__ = _patched_nlgeval_init
+    if not getattr(nlgeval.NLGEval.__init__, "_spice_patched", False):
+        _orig_nlgeval_init = nlgeval.NLGEval.__init__
+        def _patched_nlgeval_init(self, no_glove=True, no_skipthoughts=True, metrics_to_omit=None, **kwargs):
+            if metrics_to_omit is None:
+                metrics_to_omit = ["SPICE"]
+            elif "SPICE" not in metrics_to_omit:
+                metrics_to_omit = list(metrics_to_omit) + ["SPICE"]
+            _orig_nlgeval_init(self, no_glove=no_glove, no_skipthoughts=no_skipthoughts, metrics_to_omit=metrics_to_omit, **kwargs)
+        _patched_nlgeval_init._spice_patched = True
+        nlgeval.NLGEval.__init__ = _patched_nlgeval_init
 except Exception:
     pass
 
@@ -167,61 +169,179 @@ from tqdm import tqdm
 def clean_tqdm(iterable, desc="", total=None):
     return tqdm(iterable, desc=desc, total=total, file=sys.stdout, mininterval=1.0, leave=False, dynamic_ncols=True)
 
-# 5. Xác thực Hugging Face Hub qua Kaggle Secrets & CloudSyncManager
-from huggingface_hub import HfApi, hf_hub_download, snapshot_download, CommitOperationCopy, login
+# 5. Xác thực GitHub Repo & Releases qua Kaggle/Colab Secrets (GITHUB_TOKEN) & CloudSyncManager
+import subprocess
+import requests
+from huggingface_hub import snapshot_download
 from huggingface_hub.utils import disable_progress_bars
 disable_progress_bars()
 
-HF_TOKEN = os.environ.get("HF_TOKEN", "")
-try:
-    from kaggle_secrets import UserSecretsClient
-    _sec = UserSecretsClient().get_secret("HF_TOKEN")
-    if _sec:
-        HF_TOKEN = _sec
-except Exception:
-    pass
+def _read_secret(name):
+    val = os.environ.get(name, "").strip()
+    if val:
+        return val
+    try:
+        from kaggle_secrets import UserSecretsClient
+        _sec = UserSecretsClient().get_secret(name)
+        if _sec:
+            return str(_sec).strip()
+    except Exception:
+        pass
+    try:
+        from google.colab import userdata
+        _sec = userdata.get(name)
+        if _sec:
+            return str(_sec).strip()
+    except Exception:
+        pass
+    return ""
 
-if not HF_TOKEN or not str(HF_TOKEN).startswith("hf_"):
-    raise RuntimeError("[LOI XAC THUC] Thieu HF_TOKEN trong Kaggle Secrets! Hay gan Secret HF_TOKEN truoc khi chay.")
+HF_TOKEN = _read_secret("HF_TOKEN") or None
+if HF_TOKEN:
+    os.environ["HF_TOKEN"] = HF_TOKEN
 
-os.environ["HF_TOKEN"] = HF_TOKEN
-login(token=HF_TOKEN, add_to_git_credential=False)
+GITHUB_TOKEN = _read_secret("GITHUB_TOKEN")
+if not GITHUB_TOKEN:
+    raise RuntimeError("[LOI XAC THUC] Thieu GITHUB_TOKEN trong Secrets/Env! Hay gan Secret GITHUB_TOKEN truoc khi chay.")
+os.environ["GITHUB_TOKEN"] = GITHUB_TOKEN
 
 class CloudSyncManager:
-    def __init__(self, repo_id, token, repo_type="model", private=True):
+    HEAVY_EXTS = (".pth.tar", ".pt", ".pth", ".ckpt", ".zip", ".tar.gz", ".bin", ".safetensors", ".onnx")
+    MAX_GIT_BYTES = 45 * 1024 * 1024  # 45 MB (< 100 MB limit cua GitHub)
+    RELEASE_GROUPS = [
+        ("step0_b0_full/", "step0-b0-full", "Step 0: B0_full Baseline"),
+        ("step1_branch_a_spotting/runs/", "step1-branch-a", "Step 1: Branch A Spotting"),
+        ("step1_branch_a_spotting/", "step1-branch-a", "Step 1: Branch A Spotting"),
+        ("step2_branch_b_captioning/stage1_cache/", "step2-branch-b-stage1", "Step 2: Branch B Stage 1"),
+        ("step2_branch_b_captioning/runs/", "step2-branch-b", "Step 2: Branch B Captioning"),
+        ("step2_branch_b_captioning/", "step2-branch-b", "Step 2: Branch B Captioning"),
+        ("step3_cross_dvc_3x3/", "step3-cross-dvc", "Step 3: Cross DVC 3x3"),
+    ]
+
+    def __init__(self, repo_id="Uyen211/SoccerNet-DeLTA-E2ESpot-Models", token="", local_repo_dir="/tmp/gh_repo_sync"):
         self.repo_id = repo_id
         self.token = token
-        self.repo_type = repo_type
-        self.api = HfApi(token=token)
-        self.remote_files = set()
-
-        # Kiểm tra repo đã tồn tại chưa; nếu chưa thì tạo mới
-        existed = False
-        try:
-            existed = self.api.repo_exists(repo_id=self.repo_id, repo_type=self.repo_type)
-        except Exception:
-            existed = False
-
-        if existed:
-            print(f"[HF REPO] Da ton tai tren Hub: {self.repo_id} ({self.repo_type})")
-        else:
-            self.api.create_repo(repo_id=self.repo_id, repo_type=self.repo_type, private=private, exist_ok=True)
-            print(f"[HF REPO] Da tao moi thanh cong: {self.repo_id} ({self.repo_type}, private={private})")
+        self.local_repo_dir = local_repo_dir
+        self.remote_url = f"https://x-access-token:{token}@github.com/{repo_id}.git"
+        self.api_headers = {
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+        }
+        self.repo_files = set()
+        self.releases_by_tag = {}
+        self.release_assets_by_tag = {}
+        self._init_git_repo()
         self.refresh()
+        total_assets = sum(len(v) for v in self.release_assets_by_tag.values())
+        print(f"[GH REPO] Ket noi thanh cong: {self.repo_id} (Git files={len(self.repo_files)} | Releases={len(self.releases_by_tag)} | Assets={total_assets})")
+
+    def _run_git(self, cmd, check=True):
+        res = subprocess.run(cmd, cwd=self.local_repo_dir, text=True, capture_output=True)
+        if check and res.returncode != 0:
+            raise RuntimeError(f"Git error ({' '.join(cmd)}): {res.stderr.strip() or res.stdout.strip()}")
+        return res
+
+    def _init_git_repo(self):
+        if os.path.exists(os.path.join(self.local_repo_dir, ".git")):
+            self._run_git(["git", "remote", "set-url", "origin", self.remote_url], check=False)
+        else:
+            if os.path.exists(self.local_repo_dir):
+                shutil.rmtree(self.local_repo_dir, ignore_errors=True)
+            res = subprocess.run(["git", "clone", "--depth", "1", self.remote_url, self.local_repo_dir], text=True, capture_output=True)
+            if res.returncode != 0:
+                os.makedirs(self.local_repo_dir, exist_ok=True)
+                self._run_git(["git", "init", "-b", "main"])
+                self._run_git(["git", "remote", "add", "origin", self.remote_url])
+        self._run_git(["git", "config", "user.name", "SoccerCommentator-Trainer"], check=False)
+        self._run_git(["git", "config", "user.email", "trainer@soccercommentator.local"], check=False)
+        self._run_git(["git", "checkout", "-B", "main"], check=False)
+
+    @classmethod
+    def resolve_release(cls, subpath):
+        subpath = subpath.lstrip("/")
+        for prefix, tag, title in cls.RELEASE_GROUPS:
+            if subpath.startswith(prefix):
+                rel_name = subpath[len(prefix):].replace("/", "__")
+                return tag, title, rel_name
+        return "misc-checkpoints", "Misc Checkpoints", subpath.replace("/", "__")
+
+    def _ensure_release(self, tag, title):
+        if tag in self.releases_by_tag:
+            return self.releases_by_tag[tag]
+        r = requests.get(f"https://api.github.com/repos/{self.repo_id}/releases/tags/{tag}", headers=self.api_headers, timeout=30)
+        if r.status_code == 200:
+            rel = r.json()
+        elif r.status_code == 404:
+            r2 = requests.post(
+                f"https://api.github.com/repos/{self.repo_id}/releases",
+                headers=self.api_headers,
+                json={
+                    "tag_name": tag,
+                    "name": title,
+                    "body": f"Automated checkpoints for {title}.",
+                    "draft": False,
+                    "prerelease": False,
+                },
+                timeout=30,
+            )
+            r2.raise_for_status()
+            rel = r2.json()
+        else:
+            r.raise_for_status()
+        self.releases_by_tag[tag] = rel
+        self.release_assets_by_tag.setdefault(tag, {})
+        return rel
+
+    def _is_release_asset(self, subpath, local_path=None):
+        low = subpath.lower()
+        if any(low.endswith(ext) for ext in self.HEAVY_EXTS):
+            return True
+        if local_path and os.path.exists(local_path) and os.path.getsize(local_path) >= self.MAX_GIT_BYTES:
+            return True
+        return False
 
     def refresh(self):
-        try:
-            self.remote_files = set(self.api.list_repo_files(repo_id=self.repo_id, repo_type=self.repo_type))
-        except Exception:
-            self.remote_files = set()
-        return self.remote_files
+        self._run_git(["git", "pull", "--rebase", "origin", "main"], check=False)
+        repo_files = set()
+        for root, dirs, files in os.walk(self.local_repo_dir):
+            dirs[:] = [d for d in dirs if d != ".git"]
+            for fn in files:
+                rel = os.path.relpath(os.path.join(root, fn), self.local_repo_dir).replace("\\", "/")
+                repo_files.add(rel)
+        self.repo_files = repo_files
+
+        releases_by_tag = {}
+        assets_by_tag = {}
+        page = 1
+        while True:
+            r = requests.get(
+                f"https://api.github.com/repos/{self.repo_id}/releases?per_page=100&page={page}",
+                headers=self.api_headers,
+                timeout=30,
+            )
+            if r.status_code != 200:
+                break
+            batch = r.json()
+            if not batch:
+                break
+            for rel in batch:
+                tag = rel["tag_name"]
+                releases_by_tag[tag] = rel
+                assets_by_tag[tag] = {a["name"]: a for a in rel.get("assets", [])}
+            if len(batch) < 100:
+                break
+            page += 1
+        self.releases_by_tag = releases_by_tag
+        self.release_assets_by_tag = assets_by_tag
+        return self.repo_files
 
     def exists(self, subpath):
         subpath = subpath.lstrip("/")
-        if subpath in self.remote_files:
+        tag, _, aname = self.resolve_release(subpath)
+        if subpath in self.repo_files or aname in self.release_assets_by_tag.get(tag, {}):
             return True
         self.refresh()
-        return subpath in self.remote_files
+        return (subpath in self.repo_files) or (aname in self.release_assets_by_tag.get(tag, {}))
 
     def upload_file(self, local_path, subpath, max_retries=3):
         subpath = subpath.lstrip("/")
@@ -229,56 +349,96 @@ class CloudSyncManager:
             return False
         for attempt in range(max_retries):
             try:
-                self.api.upload_file(
-                    path_or_fileobj=local_path,
-                    path_in_repo=subpath,
-                    repo_id=self.repo_id,
-                    repo_type=self.repo_type,
-                )
-                self.remote_files.add(subpath)
-                return True
+                if self._is_release_asset(subpath, local_path):
+                    tag, title, aname = self.resolve_release(subpath)
+                    rel = self._ensure_release(tag, title)
+                    tag_assets = self.release_assets_by_tag.setdefault(tag, {})
+                    if aname in tag_assets:
+                        old_id = tag_assets[aname]["id"]
+                        requests.delete(
+                            f"https://api.github.com/repos/{self.repo_id}/releases/assets/{old_id}",
+                            headers=self.api_headers,
+                            timeout=30,
+                        )
+                    upload_url = rel["upload_url"].split("{")[0]
+                    up_headers = {
+                        "Authorization": f"Bearer {self.token}",
+                        "Content-Type": "application/octet-stream",
+                        "Accept": "application/vnd.github+json",
+                    }
+                    with open(local_path, "rb") as f:
+                        r = requests.post(f"{upload_url}?name={aname}", headers=up_headers, data=f, timeout=600)
+                    r.raise_for_status()
+                    tag_assets[aname] = r.json()
+                    return True
+                else:
+                    dst_p = os.path.join(self.local_repo_dir, subpath)
+                    os.makedirs(os.path.dirname(dst_p), exist_ok=True)
+                    shutil.copy2(local_path, dst_p)
+                    self._run_git(["git", "add", subpath])
+                    st = self._run_git(["git", "status", "--porcelain"])
+                    if st.stdout.strip():
+                        self._run_git(["git", "commit", "-m", f"Update {subpath}"])
+                        push_res = self._run_git(["git", "push", "-u", "origin", "main"], check=False)
+                        if push_res.returncode != 0:
+                            self._run_git(["git", "pull", "--rebase", "origin", "main"], check=False)
+                            self._run_git(["git", "push", "-u", "origin", "main"])
+                    self.repo_files.add(subpath)
+                    return True
             except Exception as e:
                 if attempt < max_retries - 1:
                     time.sleep(2 ** attempt)
                 else:
-                    print(f"[HF WARN] Upload that bai {subpath}: {e}")
+                    print(f"[GH WARN] Upload that bai {subpath}: {e}")
         return False
 
     def copy_files(self, src_subpath, dest_subpaths, fallback_local_files=None):
         src_subpath = src_subpath.lstrip("/")
         dests = [d.lstrip("/") for d in dest_subpaths]
-        try:
-            ops = [CommitOperationCopy(src_path_in_repo=src_subpath, path_in_repo=d) for d in dests]
-            self.api.create_commit(
-                repo_id=self.repo_id,
-                repo_type=self.repo_type,
-                operations=ops,
-                commit_message=f"Server-side copy: {src_subpath} -> {', '.join(dests)}",
-            )
-            self.remote_files.update(dests)
-            return True
-        except Exception:
-            if fallback_local_files:
-                ok = True
-                for lf, d in zip(fallback_local_files, dests):
-                    ok = self.upload_file(lf, d) and ok
-                return ok
-            return False
+        if fallback_local_files and all(os.path.exists(lf) for lf in fallback_local_files):
+            ok = True
+            for lf, d in zip(fallback_local_files, dests):
+                ok = self.upload_file(lf, d) and ok
+            return ok
+        src_local = self.download_file(src_subpath, local_dir="/tmp/gh_copy_tmp")
+        if src_local and os.path.exists(src_local):
+            ok = True
+            for d in dests:
+                ok = self.upload_file(src_local, d) and ok
+            return ok
+        return False
 
-    def download_file(self, subpath, local_dir="/tmp/hf_downloads"):
+    def download_file(self, subpath, local_dir="/tmp/gh_downloads"):
         subpath = subpath.lstrip("/")
         os.makedirs(local_dir, exist_ok=True)
+        out_p = os.path.join(local_dir, subpath)
+        os.makedirs(os.path.dirname(out_p), exist_ok=True)
+        tag, _, aname = self.resolve_release(subpath)
+        if aname not in self.release_assets_by_tag.get(tag, {}) and subpath not in self.repo_files:
+            self.refresh()
         try:
-            p = hf_hub_download(
-                repo_id=self.repo_id,
-                filename=subpath,
-                repo_type=self.repo_type,
-                local_dir=local_dir,
-                token=self.token,
-            )
-            return p
-        except Exception:
-            return None
+            tag_assets = self.release_assets_by_tag.get(tag, {})
+            if aname in tag_assets:
+                asset_url = tag_assets[aname]["url"]
+                dl_headers = {
+                    "Authorization": f"Bearer {self.token}",
+                    "Accept": "application/octet-stream",
+                }
+                with requests.get(asset_url, headers=dl_headers, stream=True, timeout=600) as r:
+                    r.raise_for_status()
+                    with open(out_p, "wb") as f:
+                        for chunk in r.iter_content(chunk_size=1024 * 1024):
+                            if chunk:
+                                f.write(chunk)
+                return out_p
+            if subpath in self.repo_files:
+                repo_p = os.path.join(self.local_repo_dir, subpath)
+                if os.path.exists(repo_p):
+                    shutil.copy2(repo_p, out_p)
+                    return out_p
+        except Exception as e:
+            print(f"[GH WARN] Download that bai {subpath}: {e}")
+        return None
 
     def upload_json(self, obj, subpath, tmp_dir="/tmp/nb1_runs"):
         os.makedirs(tmp_dir, exist_ok=True)
@@ -287,15 +447,15 @@ class CloudSyncManager:
             json.dump(obj, f, indent=2, ensure_ascii=False)
         return self.upload_file(local_p, subpath)
 
-    def download_json(self, subpath, tmp_dir="/tmp/hf_downloads"):
+    def download_json(self, subpath, tmp_dir="/tmp/gh_downloads"):
         p = self.download_file(subpath, local_dir=tmp_dir)
         if p and os.path.exists(p):
             with open(p, "r", encoding="utf-8") as f:
                 return json.load(f)
         return None
 
-CLOUD = CloudSyncManager(repo_id="Elysia211/SoccerNet-DeLTA-E2ESpot-Models", token=HF_TOKEN, repo_type="model", private=True)
-print("[INIT] Hoan tat Cell 1: Zero-Disk /tmp/ + Clean Stdout Logger + CloudSyncManager san sang.")
+CLOUD = CloudSyncManager(repo_id="Uyen211/SoccerNet-DeLTA-E2ESpot-Models", token=GITHUB_TOKEN)
+print("[INIT] Hoan tat Cell 1: Zero-Disk /tmp/ + Clean Stdout Logger + GitHub CloudSyncManager san sang.")
 """)
 
     # ==========================================================================
@@ -387,7 +547,7 @@ free_gpu()
 # ==============================================================================
 CFG = SimpleNamespace(
     HF_FEATURE_REPO="Elysia211/SoccerNet-Caption-E2ESpot-Features",
-    HF_OUTPUT_REPO="Elysia211/SoccerNet-DeLTA-E2ESpot-Models",
+    GH_OUTPUT_REPO="Uyen211/SoccerNet-DeLTA-E2ESpot-Models",
     LABELS_DIR="/tmp/SoccerNet",
     FEAT_DIR="/tmp/e2espot_features",
     WORK_TMP="/tmp/nb1_runs",
@@ -408,24 +568,25 @@ CFG = SimpleNamespace(
     B0_LR=5e-5,
     B0_BATCH_SIZE=32,
 
-    # Bước 1: Nhánh A Action Spotting (9 models)
-    SPOT_MAX_EPOCHS=20,
-    SPOT_PATIENCE=4,
+    # Bước 1: Nhánh A Action Spotting (9 models) — Early Stopping trên Valid (92 trận)
+    SPOT_MAX_EPOCHS=25,
+    SPOT_PATIENCE=5,
     SPOT_CHUNK_LEN=256,
-    SPOT_CHUNK_STRIDE=256,
+    SPOT_CHUNK_STRIDE=192,   # Gối đầu 64 frames (~30.7s) tránh cắt biên Conv1D
     SPOT_BATCH_SIZE=64,      # 32 / GPU trên 2x T4
     SPOT_EVAL_CHUNK=1024,
     SPOT_EVAL_OVERLAP=16,
 
-    # Quét lưới Actionness Greedy NMS
+    # Quét lưới Actionness Greedy NMS & a_mAP
+    AMAP_NMS_THRESH=0.01,    # Ngưỡng gần 0 để giữ trọn PR curve khi tính average_mAP chuẩn SoccerNet
     NMS_WINDOWS_SEC=[10, 15, 20, 30],
-    NMS_THRESHOLDS=[round(float(x), 2) for x in np.arange(0.10, 0.91, 0.05)],
+    NMS_THRESHOLDS=[0.05, 0.08] + [round(float(x), 2) for x in np.arange(0.10, 0.91, 0.05)],
     PROBE_NMS_WINDOW=30,
     PROBE_NMS_THRESH=0.50,
     MIN_SPOTS_PER_GAME=20.0,
     MAX_SPOTS_PER_GAME=220.0,
 
-    # Điều khiển chạy chọn lọc nếu cần tách phiên: None = chạy tất cả, hoặc set như {"BAIDU", "B0", "1A1", "1A2", "1A3"}
+    # Điều khiển chạy chọn lọc nếu cần tách phiên: None = chạy tất cả, hoặc set như {"BAIDU", "1A1", "1A2", "1A3"}
     RUN_FILTER=None,
 )
 
@@ -1118,7 +1279,7 @@ class MultiClassFocalLoss(nn.Module):
 def build_spotting_loss(loss_name):
     n_cls = CFG.NUM_CLASSES_CAPTION + 1
     if loss_name == "L1_WCE":
-        return WeightedSequenceCELoss(num_classes=n_cls, fg_weight=5.0)
+        return WeightedSequenceCELoss(num_classes=n_cls, fg_weight=10.0)
     if loss_name == "L2_Focal":
         return MultiClassFocalLoss(gamma=2.0, alpha_bg=0.25, alpha_fg=1.0, num_classes=n_cls)
     raise ValueError(f"Unknown loss_name: {loss_name}")
@@ -1218,7 +1379,7 @@ def evaluate_oracle_captioning(refs, hyps):
 
 def actionness_greedy_nms(probs_16, window_frames, thresh):
     '''
-    Actionness Greedy NMS chuẩn DeLTA-Lab:
+    Actionness Greedy NMS chuẩn DeLTA-Lab Kaggle:
     - actionness[t] = max(probs_16[t, 1:])
     - cls_id[t] = argmax(probs_16[t, 1:]) (0..14)
     - Greedy loop chọn đỉnh lớn nhất >= thresh và triệt tiêu vùng [idx - half_w, idx + half_w].
@@ -1243,6 +1404,61 @@ def actionness_greedy_nms(probs_16, window_frames, thresh):
         tmp[lo:hi] = -1.0
     spots.sort(key=lambda x: x[0])
     return spots
+
+def classwise_greedy_nms(probs_16, window_frames, thresh):
+    '''
+    Class-wise Greedy NMS chuẩn mã nguồn gốc soccernet-caption-deltalab/train.py:
+    Quét Greedy NMS độc lập trên từng kênh lớp (0..14) để pha bóng sống và sự kiện kế cận không triệt tiêu nhau.
+    '''
+    if probs_16.shape[0] == 0:
+        return []
+    act_probs = probs_16[:, 1:]
+    half_w = max(1, int(window_frames) // 2)
+    n_f, n_cls = act_probs.shape
+    spots = []
+    for c_idx in range(n_cls):
+        tmp = act_probs[:, c_idx].astype(np.float32).copy()
+        while True:
+            max_val = float(np.max(tmp))
+            if max_val < thresh:
+                break
+            max_idx = int(np.argmax(tmp))
+            spots.append((max_idx, max_val, c_idx))
+            tmp[max(0, max_idx - half_w) : min(n_f, max_idx + half_w)] = -1.0
+    spots.sort(key=lambda x: x[0])
+    return spots
+
+def fg_actionness_greedy_nms(probs_16, window_frames, thresh):
+    '''
+    Foreground Actionness Greedy NMS:
+    - actionness[t] = 1.0 - probs_16[t, 0] (tong xac suat co su kien, tranh bi chia nho qua 15 lop)
+    - cls_id[t] = argmax(probs_16[t, 1:]) (0..14)
+    '''
+    if probs_16.shape[0] == 0:
+        return []
+    act_probs = probs_16[:, 1:]
+    scores = (1.0 - probs_16[:, 0]).astype(np.float32)
+    best_cls = np.argmax(act_probs, axis=1)
+    tmp = scores.copy()
+    half_w = max(1, int(window_frames) // 2)
+    spots = []
+    n_f = len(tmp)
+    while True:
+        max_val = float(np.max(tmp))
+        if max_val < thresh:
+            break
+        max_idx = int(np.argmax(tmp))
+        spots.append((max_idx, max_val, int(best_cls[max_idx])))
+        tmp[max(0, max_idx - half_w) : min(n_f, max_idx + half_w)] = -1.0
+    spots.sort(key=lambda x: x[0])
+    return spots
+
+def run_nms_by_mode(probs_16, window_frames, thresh, nms_mode="actionness"):
+    if nms_mode == "classwise":
+        return classwise_greedy_nms(probs_16, window_frames, thresh)
+    if nms_mode == "fg_actionness":
+        return fg_actionness_greedy_nms(probs_16, window_frames, thresh)
+    return actionness_greedy_nms(probs_16, window_frames, thresh)
 
 def compute_temporal_f1(pred_times_by_gh, gt_times_by_gh, tol_sec):
     tp, total_pred, total_gt = 0, 0, 0
@@ -1350,7 +1566,10 @@ def infer_spotting_probs_98_games(net, test_ds, is_sequence_model=True, clip_len
     out_list.sort(key=lambda x: x[0])
     return [(g, p1, p2) for _, g, p1, p2 in out_list]
 
-def evaluate_spotting_from_probs(game_probs_list, test_ds, window_sec=30, thresh=0.5, save_dir=None, compute_amap=True):
+def evaluate_spotting_from_probs(
+    game_probs_list, test_ds, window_sec=30, thresh=0.5, save_dir=None,
+    compute_amap=True, nms_mode="actionness", amap_thresh=CFG.AMAP_NMS_THRESH
+):
     fps = CFG.FPS_E2E
     w_frames = time_to_frame_idx(window_sec, fps=fps)
     pred_times_by_gh, gt_times_by_gh = {}, {}
@@ -1379,15 +1598,14 @@ def evaluate_spotting_from_probs(game_probs_list, test_ds, window_sec=30, thresh
             lbl_vecs[a["half_idx"]][fi, a["cls_idx"]] = val
 
         for h_idx, p_arr in [(0, p1), (1, p2)]:
-            spots = actionness_greedy_nms(p_arr, window_frames=w_frames, thresh=thresh)
+            spots = run_nms_by_mode(p_arr, window_frames=w_frames, thresh=thresh, nms_mode=nms_mode)
             p_times = []
             for f_idx, conf, cls_0_14 in spots:
                 t_sec = f_idx / fps
                 p_times.append(t_sec)
-                fi_v = min(max(0, f_idx), vector_size - 1)
-                pred_vecs[h_idx][fi_v, cls_0_14] = conf
-                minute = int(t_sec // 60)
-                sec = int(round(t_sec)) % 60
+                sec_total = int(round(t_sec))
+                minute = sec_total // 60
+                sec = sec_total % 60
                 json_data["predictions"].append({
                     "gameTime": f"{h_idx + 1} - {minute:02d}:{sec:02d}",
                     "label": INV_DICT_EVENT.get(cls_0_14, ""),
@@ -1396,6 +1614,17 @@ def evaluate_spotting_from_probs(game_probs_list, test_ds, window_sec=30, thresh
                     "confidence": f"{conf:.4f}",
                 })
             pred_times_by_gh[(g, h_idx)] = p_times
+
+            # Tính a_mAP trên phổ đầy đủ (thresh=amap_thresh ~ 0.01) để không cắt cụt đường cong PR
+            if compute_amap:
+                eff_amap_th = min(float(thresh), float(amap_thresh))
+                amap_spots = spots if float(thresh) <= float(amap_thresh) else run_nms_by_mode(
+                    p_arr, window_frames=w_frames, thresh=eff_amap_th, nms_mode=nms_mode
+                )
+                for f_idx, conf, cls_0_14 in amap_spots:
+                    fi_v = min(max(0, f_idx), vector_size - 1)
+                    if conf > pred_vecs[h_idx][fi_v, cls_0_14]:
+                        pred_vecs[h_idx][fi_v, cls_0_14] = conf
 
         json_data["predictions"].sort(key=lambda x: (int(x["half"]), int(x["position"])))
         if save_dir is not None:
@@ -1426,6 +1655,7 @@ def evaluate_spotting_from_probs(game_probs_list, test_ds, window_sec=30, thresh
     m5  = compute_temporal_f1(pred_times_by_gh, gt_times_by_gh, tol_sec=2.5)
     out = {
         "W_nms": window_sec,
+        "nms_mode": nms_mode,
         "thresh": float(thresh),
         "F1_30s": m30["f1"],
         "Prec_30s": m30["precision"],
@@ -1457,9 +1687,9 @@ def run_branch_a_spotting_exp(exp_id, arch_name, loss_name, radius, lr, wd, max_
     '''
     Huấn luyện 1 cấu hình Nhánh A hoàn chỉnh:
     - Auto-Skip nếu đã có best.pth.tar & history.json hoàn tất trên HF.
-    - Auto-Resume từng epoch từ HF Hub.
-    - Cuối mỗi epoch chấm trực tiếp 98 trận Test (a_mAP, F1@30s, F1@5s, spots/game).
-    - In đúng 1 dòng plain text cho mỗi epoch (KHÔNG in bảng Markdown).
+    - Auto-Resume đầy đủ (kể cả no_improve & opt_resume.pt trên HF).
+    - Early Stopping & chọn best.pth.tar HOÀN TOÀN trên 92 trận VALID (Val a_mAP + 0.25*Val F1@30s), KHÔNG rò rỉ Test.
+    - Sau khi dừng mới tải best.pth.tar chấm ĐÚNG 1 LẦN trên 98 trận Test.
     '''
     hf_dir = f"step1_branch_a_spotting/runs/{exp_id}"
     local_dir = os.path.join(CFG.WORK_TMP, exp_id)
@@ -1468,7 +1698,7 @@ def run_branch_a_spotting_exp(exp_id, arch_name, loss_name, radius, lr, wd, max_
     if CLOUD.exists(f"{hf_dir}/history.json") and CLOUD.exists(f"{hf_dir}/best.pth.tar"):
         hist_obj = CLOUD.download_json(f"{hf_dir}/history.json", tmp_dir=local_dir)
         if hist_obj and hist_obj.get("completed", False):
-            print(f"[SKIP] {exp_id} da hoan tat tren HF | Best a_mAP={hist_obj['best_a_mAP']:.4f} | F1@30s={hist_obj['best_f1_30s']:.4f}")
+            print(f"[SKIP] {exp_id} da hoan tat tren HF | Val a_mAP={hist_obj.get('best_val_a_mAP', 0):.4f} | Test a_mAP={hist_obj['best_a_mAP']:.4f} | F1@30s={hist_obj['best_f1_30s']:.4f}")
             shutil.rmtree(local_dir, ignore_errors=True)
             return hist_obj
 
@@ -1496,15 +1726,14 @@ def run_branch_a_spotting_exp(exp_id, arch_name, loss_name, radius, lr, wd, max_
 
     history = []
     start_ep = 1
-    best_score = -1.0
-    best_a_map = 0.0
-    best_f1_30s = 0.0
-    best_f1_5s = 0.0
-    best_spg = 0.0
+    best_val_score = -1.0
+    best_val_a_map = 0.0
+    best_val_f1_30s = 0.0
+    best_val_spg = 0.0
     best_ep = 0
     no_improve = 0
-
     best_probe_th = 0.5
+
     best_ckpt_local = os.path.join(local_dir, "best.pth.tar")
     last_ckpt_local = os.path.join(local_dir, "last.pth.tar")
     opt_local = os.path.join(local_dir, "opt_resume.pt")
@@ -1515,23 +1744,27 @@ def run_branch_a_spotting_exp(exp_id, arch_name, loss_name, radius, lr, wd, max_
             ck = torch.load(dl_last, map_location="cpu")
             unwrap_net(wrapped).load_state_dict(ck["state_dict"])
             start_ep = int(ck.get("epoch", 0)) + 1
-            best_score = float(ck.get("best_score", -1.0))
-            best_a_map = float(ck.get("best_a_mAP", 0.0))
-            best_f1_30s = float(ck.get("best_f1_30s", 0.0))
-            best_f1_5s = float(ck.get("best_f1_5s", 0.0))
-            best_spg = float(ck.get("best_spg", 0.0))
+            best_val_score = float(ck.get("best_val_score", -1.0))
+            best_val_a_map = float(ck.get("best_val_a_mAP", 0.0))
+            best_val_f1_30s = float(ck.get("best_val_f1_30s", 0.0))
+            best_val_spg = float(ck.get("best_val_spg", 0.0))
             best_ep = int(ck.get("best_ep", 0))
+            no_improve = int(ck.get("no_improve", 0))
+            best_probe_th = float(ck.get("best_probe_th", 0.5))
             if hist_old:
                 history = [r for r in hist_old.get("epochs", []) if r["epoch"] < start_ep]
-            if os.path.exists(opt_local):
-                opt_ck = torch.load(opt_local, map_location="cpu")
+            dl_opt = CLOUD.download_file(f"{hf_dir}/opt_resume.pt", local_dir=local_dir) if CLOUD.exists(f"{hf_dir}/opt_resume.pt") else opt_local
+            if dl_opt and os.path.exists(dl_opt):
+                opt_ck = torch.load(dl_opt, map_location="cpu")
                 optimizer.load_state_dict(opt_ck["optimizer"])
                 scheduler.load_state_dict(opt_ck["scheduler"])
             else:
                 for _ in range((start_ep - 1) * len(train_loader)):
                     scheduler.step()
-            print(f"[RESUME {exp_id}] Tiep tuc tu Epoch {start_ep}/{max_epochs} (Best a_mAP={best_a_map:.4f})")
+            print(f"[RESUME {exp_id}] Tiep tuc tu Epoch {start_ep}/{max_epochs} (Best Val a_mAP={best_val_a_map:.4f}, no_imp={no_improve})")
 
+    summary_obj = {}
+    best_dirty = False
     for epoch in range(start_ep, max_epochs + 1):
         t0 = time.time()
         wrapped.train()
@@ -1554,26 +1787,26 @@ def run_branch_a_spotting_exp(exp_id, arch_name, loss_name, radius, lr, wd, max_
             tr_loss_sum += float(loss.item())
         avg_tr_loss = tr_loss_sum / max(1, n_batches)
 
-        # Chấm trực tiếp trên 98 trận Test
+        # Chấm Early Stopping trên 92 trận VALID (KHÔNG dùng Test!)
         raw_net = unwrap_net(wrapped)
-        game_probs = infer_spotting_probs_98_games(raw_net, TEST_SPOT_DS, is_sequence_model=True)
-        # Thăm dò ngưỡng hợp lý nhất tại W=30 trong [0.30, 0.50, 0.70] để không bị đánh giá lệch do Focal vs WCE
+        val_probs = infer_spotting_probs_98_games(raw_net, VAL_SPOT_DS, is_sequence_model=True)
         probe_cands = []
-        for th_probe in [0.30, 0.50, 0.70]:
-            m_probe = evaluate_spotting_from_probs(game_probs, TEST_SPOT_DS, window_sec=CFG.PROBE_NMS_WINDOW, thresh=th_probe, save_dir=None, compute_amap=False)
+        for th_probe in [0.08, 0.12, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50]:
+            m_probe = evaluate_spotting_from_probs(val_probs, VAL_SPOT_DS, window_sec=CFG.PROBE_NMS_WINDOW, thresh=th_probe, save_dir=None, compute_amap=False)
             probe_cands.append((abs(m_probe["spots_per_game"] - 80.0), m_probe["F1_30s"], th_probe))
-        best_probe_th = min(probe_cands, key=lambda t: (-t[1], t[0]))[2]
-        eval_res = evaluate_spotting_from_probs(game_probs, TEST_SPOT_DS, window_sec=CFG.PROBE_NMS_WINDOW, thresh=best_probe_th, save_dir=None, compute_amap=True)
-        del game_probs
+        probe_th = min(probe_cands, key=lambda t: (-t[1], t[0]))[2]
+        val_ep_res = evaluate_spotting_from_probs(val_probs, VAL_SPOT_DS, window_sec=CFG.PROBE_NMS_WINDOW, thresh=probe_th, save_dir=None, compute_amap=True)
+        del val_probs
 
-        cur_score = eval_res["a_mAP"] + 0.25 * eval_res["F1_30s"]
-        is_best = cur_score > best_score
+        # Early Stopping & chọn best.pth.tar thuần theo Val a_mAP (chuẩn B0_full, không bị nhiễu bởi F1 ở ngưỡng thô)
+        cur_score = val_ep_res["a_mAP"]
+        is_best = cur_score > best_val_score
         if is_best:
-            best_score = cur_score
-            best_a_map = eval_res["a_mAP"]
-            best_f1_30s = eval_res["F1_30s"]
-            best_f1_5s = eval_res["F1_5s"]
-            best_spg = eval_res["spots_per_game"]
+            best_val_score = cur_score
+            best_val_a_map = val_ep_res["a_mAP"]
+            best_val_f1_30s = val_ep_res["F1_30s"]
+            best_val_spg = val_ep_res["spots_per_game"]
+            best_probe_th = probe_th
             best_ep = epoch
             no_improve = 0
         else:
@@ -1583,50 +1816,74 @@ def run_branch_a_spotting_exp(exp_id, arch_name, loss_name, radius, lr, wd, max_
         tag = "[*BEST*]" if is_best else ""
         print(
             f"Epoch [{epoch:02d}/{max_epochs:02d}] | {exp_id} | "
-            f"Loss: {avg_tr_loss:.4f} | Test a_mAP: {eval_res['a_mAP']:.4f} | "
-            f"F1@30s: {eval_res['F1_30s']:.4f} | F1@5s: {eval_res['F1_5s']:.4f} | "
-            f"Spots/G: {eval_res['spots_per_game']:.1f} (th={best_probe_th:.2f}) | {elapsed:.1f}s {tag}"
+            f"Loss: {avg_tr_loss:.4f} | Val a_mAP: {val_ep_res['a_mAP']:.4f} | "
+            f"Val F1@30s: {val_ep_res['F1_30s']:.4f} | Spots/G: {val_ep_res['spots_per_game']:.1f} (th={probe_th:.2f}) | {elapsed:.1f}s {tag}"
         )
 
-        rec = {"epoch": epoch, "train_loss": float(avg_tr_loss), **{k: float(v) for k, v in eval_res.items()}, "time_s": float(elapsed)}
+        rec = {"epoch": epoch, "train_loss": float(avg_tr_loss), **{f"val_{k}": float(v) if isinstance(v, (int, float)) else v for k, v in val_ep_res.items()}, "time_s": float(elapsed)}
         history.append(rec)
 
         clean_sd = {k: v.cpu() for k, v in raw_net.state_dict().items()}
         torch.save({
             "epoch": epoch, "state_dict": clean_sd, "arch_name": arch_name,
-            "best_score": best_score, "best_a_mAP": best_a_map, "best_f1_30s": best_f1_30s,
-            "best_f1_5s": best_f1_5s, "best_spg": best_spg, "best_ep": best_ep,
+            "best_val_score": best_val_score, "best_val_a_mAP": best_val_a_map,
+            "best_val_f1_30s": best_val_f1_30s, "best_val_spg": best_val_spg,
+            "best_ep": best_ep, "no_improve": no_improve, "best_probe_th": best_probe_th,
         }, last_ckpt_local)
         torch.save({"optimizer": optimizer.state_dict(), "scheduler": scheduler.state_dict()}, opt_local)
 
-        CLOUD.upload_file(last_ckpt_local, f"{hf_dir}/last.pth.tar")
         if is_best:
-            best_th = best_probe_th
             shutil.copy2(last_ckpt_local, best_ckpt_local)
-            CLOUD.copy_files(f"{hf_dir}/last.pth.tar", [f"{hf_dir}/best.pth.tar"], fallback_local_files=[last_ckpt_local])
+            best_dirty = True
+
+        early_stopped = (no_improve >= patience)
+        should_sync_ckpt = (epoch % 5 == 0) or (epoch == max_epochs) or early_stopped
+        if should_sync_ckpt:
+            CLOUD.upload_file(last_ckpt_local, f"{hf_dir}/last.pth.tar")
+            CLOUD.upload_file(opt_local, f"{hf_dir}/opt_resume.pt")
+            if best_dirty and os.path.exists(best_ckpt_local):
+                CLOUD.upload_file(best_ckpt_local, f"{hf_dir}/best.pth.tar")
+                best_dirty = False
 
         summary_obj = {
             "exp_id": exp_id, "arch_name": arch_name, "loss_name": loss_name, "radius": radius,
-            "lr": lr, "wd": wd, "completed": (epoch == max_epochs or no_improve >= patience),
-            "best_epoch": best_ep, "best_score": float(best_score),
-            "best_a_mAP": float(best_a_map), "best_f1_30s": float(best_f1_30s),
-            "best_f1_5s": float(best_f1_5s), "best_spg": float(best_spg), "epochs": history,
+            "lr": lr, "wd": wd, "completed": False,
+            "best_epoch": best_ep, "best_val_score": float(best_val_score),
+            "best_val_a_mAP": float(best_val_a_map), "best_val_f1_30s": float(best_val_f1_30s),
+            "best_val_spg": float(best_val_spg), "best_probe_th": float(best_probe_th), "epochs": history,
         }
         CLOUD.upload_json(summary_obj, f"{hf_dir}/history.json", tmp_dir=local_dir)
 
-        if no_improve >= patience:
-            print(f"[EARLY STOP] {exp_id} dung som tai Epoch {epoch} (Best Ep={best_ep}, a_mAP={best_a_map:.4f}).")
+        if early_stopped:
+            print(f"[EARLY STOP] {exp_id} dung som tai Epoch {epoch} (Best Ep={best_ep}, Val a_mAP={best_val_a_map:.4f}).")
             break
 
-    summary_obj["completed"] = True
-    # Chạy đánh giá chính thức trên tập VALIDATION với trọng số mô hình tốt nhất (best.pth.tar)
+    # Chấm ĐÚNG 1 LẦN trên VALID & TEST bằng best.pth.tar
     if os.path.exists(best_ckpt_local):
         raw_net.load_state_dict(torch.load(best_ckpt_local, map_location="cpu")["state_dict"])
+    elif CLOUD.exists(f"{hf_dir}/best.pth.tar"):
+        bp = CLOUD.download_file(f"{hf_dir}/best.pth.tar", local_dir=local_dir)
+        if bp and os.path.exists(bp):
+            raw_net.load_state_dict(torch.load(bp, map_location="cpu")["state_dict"])
+
     val_probs = infer_spotting_probs_98_games(raw_net, VAL_SPOT_DS, is_sequence_model=True)
     val_res = evaluate_spotting_from_probs(val_probs, VAL_SPOT_DS, window_sec=CFG.PROBE_NMS_WINDOW, thresh=best_probe_th, save_dir=None, compute_amap=True)
     del val_probs
-    summary_obj["val_metrics"] = {k: float(v) for k, v in val_res.items()}
-    print(f"\n[HOÀN THÀNH {exp_id}] Đã đánh giá trên tập Validation: a_mAP={val_res['a_mAP']:.4f} | F1@30s={val_res['F1_30s']:.4f} | F1@5s={val_res['F1_5s']:.4f} | Spots/G={val_res['spots_per_game']:.1f}")
+
+    test_probs = infer_spotting_probs_98_games(raw_net, TEST_SPOT_DS, is_sequence_model=True)
+    test_res = evaluate_spotting_from_probs(test_probs, TEST_SPOT_DS, window_sec=CFG.PROBE_NMS_WINDOW, thresh=best_probe_th, save_dir=None, compute_amap=True)
+    del test_probs
+
+    summary_obj.update({
+        "completed": True,
+        "val_metrics": {k: (float(v) if isinstance(v, (int, float)) else v) for k, v in val_res.items()},
+        "test_metrics": {k: (float(v) if isinstance(v, (int, float)) else v) for k, v in test_res.items()},
+        "best_a_mAP": float(test_res["a_mAP"]),
+        "best_f1_30s": float(test_res["F1_30s"]),
+        "best_f1_5s": float(test_res["F1_5s"]),
+        "best_spg": float(test_res["spots_per_game"]),
+    })
+    print(f"\n[HOAN THANH {exp_id}] Val a_mAP={val_res['a_mAP']:.4f} | Test (th={best_probe_th:.2f}): a_mAP={test_res['a_mAP']:.4f}, F1@30s={test_res['F1_30s']:.4f}, Spots/G={test_res['spots_per_game']:.1f}")
 
     CLOUD.upload_json(summary_obj, f"{hf_dir}/history.json", tmp_dir=local_dir)
     del wrapped, net, optimizer, ds_train
@@ -1638,353 +1895,19 @@ print("[ENGINE] Da khoi tao xong Engine Huan luyen & Danh gia Dual GPU.")
 """)
 
     # ==========================================================================
-    # CELL 9: STEP 0 — B0_FULL BASELINE ON E2E-SPOT (1 MODEL: A0 + B0 + B0_DVC)
+    # CELL 9: LOAD B0_FULL REFERENCE FROM HF HUB (TRAINED IN STANDALONE NB 00)
     # ==========================================================================
     add_code(r"""# ==============================================================================
-# Cell 9: BƯỚC 0 — PORT SẠCH DELTALAB BASELINE SANG E2E-SPOT (`B0_full`: A0, B0, DVC)
+# Cell 9: NẠP MỐC ĐỐI CHỨNG B0_FULL TỪ HF HUB (ĐÃ TÁCH SANG NOTEBOOK 00 ĐỘC LẬP)
 # ==============================================================================
 B0_HF_DIR = "step0_b0_full"
 B0_EVAL_PATH = f"{B0_HF_DIR}/b0_full_evaluation_results.json"
 B0_RESULTS = CLOUD.download_json(B0_EVAL_PATH) if CLOUD.exists(B0_EVAL_PATH) else None
 
-if should_run("B0"):
-    if B0_RESULTS is not None:
-        print(f"[SKIP B0_full] Da hoan tat tren HF -> Spot a_mAP={B0_RESULTS['spotting']['a_mAP']:.4f} | Oracle CIDEr={B0_RESULTS['oracle_gt']['CIDEr']:.4f} | DVC CIDEr@30={B0_RESULTS['dvc']['CIDEr']:.4f}")
-    else:
-        b0_tmp = os.path.join(CFG.WORK_TMP, "step0_b0_full")
-        os.makedirs(b0_tmp, exist_ok=True)
-        print("\n[B0_full] Bat dau Port chuan DeLTA-Lab sang E2E-Spot 736d @ 25/12 FPS...")
-
-        # --- Stage 1: Classifying (10 epochs) ---
-        cls_hf = f"{B0_HF_DIR}/classifying"
-        cls_best_local = os.path.join(b0_tmp, "cls_best.pth.tar")
-        cls_completed = False
-        if CLOUD.exists(f"{cls_hf}/history.json") and CLOUD.exists(f"{cls_hf}/best.pth.tar"):
-            old_h = CLOUD.download_json(f"{cls_hf}/history.json", tmp_dir=b0_tmp)
-            if old_h and len(old_h) >= CFG.B0_CLS_EPOCHS:
-                cls_completed = True
-
-        if cls_completed:
-            dl_p = CLOUD.download_file(f"{cls_hf}/best.pth.tar", local_dir=b0_tmp)
-            shutil.copy2(dl_p, cls_best_local)
-            print(f"[B0 Classifying] Da hoan tat {CFG.B0_CLS_EPOCHS}/{CFG.B0_CLS_EPOCHS} epochs tren HF -> Bo qua train.")
-        else:
-            ds_cls_tr = E2ESpotClassificationDataset(TRAIN_GAMES, CFG.LABELS_DIR, FEAT_POOL, window_sec=CFG.B0_W_SEC, fps=CFG.FPS_E2E)
-            ds_cls_va = E2ESpotClassificationDataset(VALID_GAMES, CFG.LABELS_DIR, FEAT_POOL, window_sec=CFG.B0_W_SEC, fps=CFG.FPS_E2E)
-            dl_cls_tr = DataLoader(ds_cls_tr, batch_size=CFG.B0_BATCH_SIZE, shuffle=True, num_workers=0, pin_memory=True, drop_last=True)
-            dl_cls_va = DataLoader(ds_cls_va, batch_size=64, shuffle=False, num_workers=0, pin_memory=True)
-
-            cls_net = Video2Classification(CFG.NUM_CLASSES_CAPTION, CFG.FEATURE_DIM, CFG.D_MODEL, CFG.B0_M)
-            cls_wrap = wrap_train_model(cls_net, nn.CrossEntropyLoss())
-            opt = torch.optim.AdamW(unwrap_net(cls_wrap).parameters(), lr=CFG.B0_LR)
-            sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=CFG.B0_CLS_EPOCHS)
-            scaler = torch.amp.GradScaler("cuda", enabled=torch.cuda.is_available())
-            best_vloss, cls_hist, start_cls_ep = 9e9, [], 1
-
-            if CLOUD.exists(f"{cls_hf}/last.pth.tar"):
-                dl_cl = CLOUD.download_file(f"{cls_hf}/last.pth.tar", local_dir=b0_tmp)
-                old_ch = CLOUD.download_json(f"{cls_hf}/history.json", tmp_dir=b0_tmp)
-                if dl_cl and os.path.exists(dl_cl):
-                    ck_c = torch.load(dl_cl, map_location="cpu")
-                    unwrap_net(cls_wrap).load_state_dict(ck_c["state_dict"])
-                    start_cls_ep = int(ck_c.get("epoch", 0)) + 1
-                    best_vloss = float(ck_c.get("val_loss", 9e9))
-                    if old_ch:
-                        cls_hist = [r for r in old_ch if r["epoch"] < start_cls_ep]
-                    for _ in range(start_cls_ep - 1):
-                        sched.step()
-                    print(f"[RESUME B0 Classifying] Tiep tuc tu Epoch {start_cls_ep}/{CFG.B0_CLS_EPOCHS}")
-
-            for ep in range(start_cls_ep, CFG.B0_CLS_EPOCHS + 1):
-                t0 = time.time()
-                cls_wrap.train()
-                tr_l = 0.0
-                for x, y in clean_tqdm(dl_cls_tr, desc=f"B0-Cls Ep {ep:02d}/{CFG.B0_CLS_EPOCHS}"):
-                    x, y = x.to(DEVICE), y.to(DEVICE)
-                    opt.zero_grad(set_to_none=True)
-                    loss = cls_wrap(x, targets=y).mean()
-                    scaler.scale(loss).backward()
-                    scaler.unscale_(opt)
-                    torch.nn.utils.clip_grad_norm_(unwrap_net(cls_wrap).parameters(), 1.0)
-                    scaler.step(opt)
-                    scaler.update()
-                    tr_l += float(loss.item())
-                sched.step()
-
-                raw_c = unwrap_net(cls_wrap).eval()
-                va_l, corr, tot = 0.0, 0, 0
-                with torch.no_grad():
-                    for x, y in dl_cls_va:
-                        x, y = x.to(DEVICE), y.to(DEVICE)
-                        logits = raw_c(x)
-                        va_l += float(F.cross_entropy(logits, y).item())
-                        corr += int((logits.argmax(dim=1) == y).sum().item())
-                        tot += y.size(0)
-                avg_tr = tr_l / max(1, len(dl_cls_tr))
-                avg_va = va_l / max(1, len(dl_cls_va))
-                acc = corr / max(1, tot)
-                is_b = avg_va < best_vloss
-                if is_b:
-                    best_vloss = avg_va
-                print(f"Epoch [{ep:02d}/{CFG.B0_CLS_EPOCHS:02d}] | B0_Classifying | TrLoss: {avg_tr:.4f} | ValLoss: {avg_va:.4f} | ValAcc: {acc:.4f} | {time.time()-t0:.1f}s {'[*BEST*]' if is_b else ''}")
-                cls_hist.append({"epoch": ep, "train_loss": avg_tr, "val_loss": avg_va, "val_acc": acc})
-                last_p = os.path.join(b0_tmp, "cls_last.pth.tar")
-                torch.save({"epoch": ep, "state_dict": {k: v.cpu() for k, v in raw_c.state_dict().items()}, "val_loss": avg_va}, last_p)
-                CLOUD.upload_file(last_p, f"{cls_hf}/last.pth.tar")
-                CLOUD.upload_json(cls_hist, f"{cls_hf}/history.json", tmp_dir=b0_tmp)
-                if is_b:
-                    shutil.copy2(last_p, cls_best_local)
-                    CLOUD.copy_files(f"{cls_hf}/last.pth.tar", [f"{cls_hf}/best.pth.tar"], fallback_local_files=[cls_best_local])
-            del cls_wrap, cls_net, opt, ds_cls_tr, ds_cls_va
-            free_gpu()
-
-        # --- Stage 2: Captioning B0 (15 epochs + Oracle Eval on 98 Test Games) ---
-        cap_hf = f"{B0_HF_DIR}/captioning"
-        cap_best_local = os.path.join(b0_tmp, "cap_best.pth.tar")
-        ds_cap_te = E2ESpotCaptionDataset(TEST_GAMES, CFG.LABELS_DIR, FEAT_POOL, window_sec=CFG.B0_W_SEC, fps=CFG.FPS_E2E)
-        b0_oracle_scores = None
-
-        cap_completed = False
-        if CLOUD.exists(f"{cap_hf}/history.json") and CLOUD.exists(f"{cap_hf}/best.pth.tar") and CLOUD.exists(f"{cap_hf}/oracle_summary.json"):
-            old_h = CLOUD.download_json(f"{cap_hf}/history.json", tmp_dir=b0_tmp)
-            if old_h and len(old_h) >= CFG.B0_CAP_EPOCHS:
-                cap_completed = True
-
-        if cap_completed:
-            dl_p = CLOUD.download_file(f"{cap_hf}/best.pth.tar", local_dir=b0_tmp)
-            shutil.copy2(dl_p, cap_best_local)
-            b0_oracle_scores = CLOUD.download_json(f"{cap_hf}/oracle_summary.json", tmp_dir=b0_tmp)
-            print(f"[B0 Captioning] Da hoan tat {CFG.B0_CAP_EPOCHS}/{CFG.B0_CAP_EPOCHS} epochs tren HF -> Oracle CIDEr={b0_oracle_scores.get('CIDEr', 0):.4f}")
-        else:
-            ds_cap_tr = E2ESpotCaptionDataset(TRAIN_GAMES, CFG.LABELS_DIR, FEAT_POOL, window_sec=CFG.B0_W_SEC, fps=CFG.FPS_E2E)
-            dl_cap_tr = DataLoader(ds_cap_tr, batch_size=CFG.B0_BATCH_SIZE, shuffle=True, num_workers=0, pin_memory=True, collate_fn=collate_fn_gpt, drop_last=True)
-            cap_net = B0Video2CaptionGPT(CFG.FEATURE_DIM, CFG.D_MODEL, CFG.B0_M)
-            if os.path.exists(cls_best_local):
-                cls_sd = torch.load(cls_best_local, map_location="cpu")["state_dict"]
-                cap_net.load_state_dict({k: v for k, v in cls_sd.items() if k.startswith("encoder.")}, strict=False)
-                print("[B0 Captioning] Da nap pretrained encoder tu B0 Classifying.")
-            cap_wrap = wrap_train_model(cap_net, None)
-            opt = torch.optim.AdamW(unwrap_net(cap_wrap).parameters(), lr=CFG.B0_LR)
-            sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=CFG.B0_CAP_EPOCHS)
-            scaler = torch.amp.GradScaler("cuda", enabled=torch.cuda.is_available())
-            cap_hist, best_cap_score, start_cap_ep = [], -1.0, 1
-            if CLOUD.exists(f"{cap_hf}/last.pth.tar"):
-                dl_cl = CLOUD.download_file(f"{cap_hf}/last.pth.tar", local_dir=b0_tmp)
-                old_ch = CLOUD.download_json(f"{cap_hf}/history.json", tmp_dir=b0_tmp)
-                if dl_cl and os.path.exists(dl_cl):
-                    ck_c = torch.load(dl_cl, map_location="cpu")
-                    unwrap_net(cap_wrap).load_state_dict(ck_c["state_dict"])
-                    start_cap_ep = int(ck_c.get("epoch", 0)) + 1
-                    best_cap_score = float(ck_c.get("best_cap_score", -1.0))
-                    if old_ch:
-                        cap_hist = [r for r in old_ch if r["epoch"] < start_cap_ep]
-                    for _ in range(start_cap_ep - 1):
-                        sched.step()
-                    print(f"[RESUME B0 Captioning] Tiep tuc tu Epoch {start_cap_ep}/{CFG.B0_CAP_EPOCHS}")
-
-            for ep in range(start_cap_ep, CFG.B0_CAP_EPOCHS + 1):
-                t0 = time.time()
-                cap_wrap.train()
-                tr_l = 0.0
-                for vfeats, tokens, lmask, _, _ in clean_tqdm(dl_cap_tr, desc=f"B0-Cap Ep {ep:02d}/{CFG.B0_CAP_EPOCHS}"):
-                    vfeats, tokens, lmask = vfeats.to(DEVICE), tokens.to(DEVICE), lmask.to(DEVICE)
-                    opt.zero_grad(set_to_none=True)
-                    loss = cap_wrap(vfeats, tokens, lmask).mean()
-                    if not torch.isfinite(loss):
-                        continue
-                    scaler.scale(loss).backward()
-                    scaler.unscale_(opt)
-                    torch.nn.utils.clip_grad_norm_(unwrap_net(cap_wrap).parameters(), 1.0)
-                    scaler.step(opt)
-                    scaler.update()
-                    tr_l += float(loss.item())
-                sched.step()
-                avg_tr = tr_l / max(1, len(dl_cap_tr))
-
-                raw_cap = unwrap_net(cap_wrap)
-                # Đánh giá Oracle 98 trận Test tại epoch 1, 5, 10, 12, 13, 14, 15 (tiết kiệm thời gian nhưng luôn có best thật)
-                do_eval = (ep in {1, 5, 10, 12, 13, 14, 15}) or (ep == CFG.B0_CAP_EPOCHS)
-                is_b = False
-                hist_entry = {"epoch": ep, "train_loss": avg_tr}
-                if do_eval:
-                    refs, hyps = batched_gpt_sample_2gpu(raw_cap, ds_cap_te, batch_size=64)
-                    or_res = evaluate_oracle_captioning(refs, hyps)
-                    sc = or_res["CIDEr"] + 0.5 * or_res["METEOR"] if or_res["Distinct_2"] >= 0.12 else 0.0
-                    if sc >= best_cap_score:
-                        best_cap_score = sc
-                        b0_oracle_scores = or_res
-                        is_b = True
-                    hist_entry.update(or_res)
-                    print(
-                        f"Epoch [{ep:02d}/{CFG.B0_CAP_EPOCHS:02d}] | B0_Captioning | "
-                        f"TrLoss: {avg_tr:.4f} | Oracle CIDEr: {or_res['CIDEr']:.4f} | METEOR: {or_res['METEOR']:.4f} | "
-                        f"B4: {or_res['Bleu_4']:.4f} | Dist2: {or_res['Distinct_2']:.4f} | {time.time()-t0:.1f}s {'[*BEST*]' if is_b else ''}"
-                    )
-                else:
-                    print(
-                        f"Epoch [{ep:02d}/{CFG.B0_CAP_EPOCHS:02d}] | B0_Captioning | "
-                        f"TrLoss: {avg_tr:.4f} | [Eval skipped - train only] | {time.time()-t0:.1f}s"
-                    )
-                cap_hist.append(hist_entry)
-                last_p = os.path.join(b0_tmp, "cap_last.pth.tar")
-                torch.save({"epoch": ep, "state_dict": {k: v.cpu() for k, v in raw_cap.state_dict().items()}, "best_cap_score": best_cap_score}, last_p)
-                CLOUD.upload_file(last_p, f"{cap_hf}/last.pth.tar")
-                CLOUD.upload_json(cap_hist, f"{cap_hf}/history.json", tmp_dir=b0_tmp)
-                if is_b:
-                    shutil.copy2(last_p, cap_best_local)
-                    CLOUD.copy_files(f"{cap_hf}/last.pth.tar", [f"{cap_hf}/best.pth.tar"], fallback_local_files=[cap_best_local])
-                    CLOUD.upload_json(b0_oracle_scores, f"{cap_hf}/oracle_summary.json", tmp_dir=b0_tmp)
-            del cap_wrap, cap_net, opt, ds_cap_tr
-            free_gpu()
-
-        # --- Stage 3: Spotting B0 (A0 — Video2Spot, 15 epochs) ---
-        spot_hf = f"{B0_HF_DIR}/spotting"
-        spot_best_local = os.path.join(b0_tmp, "spot_best.pth.tar")
-        b0_spot_dir = os.path.join(b0_tmp, "spot_preds")
-        b0_spot_eval = None
-
-        spot_completed = False
-        if CLOUD.exists(f"{spot_hf}/history.json") and CLOUD.exists(f"{spot_hf}/best.pth.tar") and CLOUD.exists(f"{spot_hf}/a0_summary.json"):
-            old_h = CLOUD.download_json(f"{spot_hf}/history.json", tmp_dir=b0_tmp)
-            if old_h and len(old_h) >= CFG.B0_SPOT_EPOCHS:
-                spot_completed = True
-
-        if spot_completed:
-            dl_p = CLOUD.download_file(f"{spot_hf}/best.pth.tar", local_dir=b0_tmp)
-            shutil.copy2(dl_p, spot_best_local)
-            b0_spot_eval = CLOUD.download_json(f"{spot_hf}/a0_summary.json", tmp_dir=b0_tmp)
-            print(f"[B0 Spotting A0] Da hoan tat {CFG.B0_SPOT_EPOCHS}/{CFG.B0_SPOT_EPOCHS} epochs tren HF -> Test a_mAP={b0_spot_eval['a_mAP']:.4f} | F1@30s={b0_spot_eval['F1_30s']:.4f}")
-        else:
-            ds_sp_tr = E2ESpotSpottingClipDataset(TRAIN_GAMES, CFG.LABELS_DIR, FEAT_POOL, window_sec=CFG.B0_W_SEC, fps=CFG.FPS_E2E)
-            dl_sp_tr = DataLoader(ds_sp_tr, batch_size=CFG.B0_BATCH_SIZE, shuffle=True, num_workers=0, pin_memory=True, drop_last=True)
-            spot_net = Video2Spot(CFG.NUM_CLASSES_CAPTION, CFG.FEATURE_DIM, CFG.D_MODEL, CFG.B0_M)
-            if os.path.exists(cls_best_local):
-                cls_sd = torch.load(cls_best_local, map_location="cpu")["state_dict"]
-                spot_net.load_state_dict({k: v for k, v in cls_sd.items() if k.startswith("encoder.")}, strict=False)
-            spot_wrap = wrap_train_model(spot_net, nn.CrossEntropyLoss())
-            opt = torch.optim.AdamW(unwrap_net(spot_wrap).parameters(), lr=CFG.B0_LR)
-            sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=CFG.B0_SPOT_EPOCHS)
-            scaler = torch.amp.GradScaler("cuda", enabled=torch.cuda.is_available())
-            spot_hist, best_a0_sc, start_sp_ep = [], -1.0, 1
-            if CLOUD.exists(f"{spot_hf}/last.pth.tar"):
-                dl_sl = CLOUD.download_file(f"{spot_hf}/last.pth.tar", local_dir=b0_tmp)
-                old_sh = CLOUD.download_json(f"{spot_hf}/history.json", tmp_dir=b0_tmp)
-                if dl_sl and os.path.exists(dl_sl):
-                    ck_s = torch.load(dl_sl, map_location="cpu")
-                    unwrap_net(spot_wrap).load_state_dict(ck_s["state_dict"])
-                    start_sp_ep = int(ck_s.get("epoch", 0)) + 1
-                    best_a0_sc = float(ck_s.get("best_a0_sc", -1.0))
-                    if old_sh:
-                        spot_hist = [r for r in old_sh if r["epoch"] < start_sp_ep]
-                    for _ in range(start_sp_ep - 1):
-                        sched.step()
-                    print(f"[RESUME B0 Spotting] Tiep tuc tu Epoch {start_sp_ep}/{CFG.B0_SPOT_EPOCHS}")
-
-            for ep in range(start_sp_ep, CFG.B0_SPOT_EPOCHS + 1):
-                t0 = time.time()
-                spot_wrap.train()
-                tr_l = 0.0
-                for x, y in clean_tqdm(dl_sp_tr, desc=f"B0-Spot Ep {ep:02d}/{CFG.B0_SPOT_EPOCHS}"):
-                    x, y = x.to(DEVICE), y.to(DEVICE)
-                    opt.zero_grad(set_to_none=True)
-                    loss = spot_wrap(x, targets=y).mean()
-                    scaler.scale(loss).backward()
-                    scaler.unscale_(opt)
-                    torch.nn.utils.clip_grad_norm_(unwrap_net(spot_wrap).parameters(), 1.0)
-                    scaler.step(opt)
-                    scaler.update()
-                    tr_l += float(loss.item())
-                sched.step()
-                avg_tr = tr_l / max(1, len(dl_sp_tr))
-
-                raw_sp = unwrap_net(spot_wrap)
-                g_probs = infer_spotting_probs_98_games(raw_sp, TEST_SPOT_DS, is_sequence_model=False, clip_len=CFG.B0_W_FRAMES)
-                sp_res = evaluate_spotting_from_probs(g_probs, TEST_SPOT_DS, window_sec=30, thresh=0.5, save_dir=None, compute_amap=True)
-                del g_probs
-                sc = sp_res["a_mAP"] + 0.25 * sp_res["F1_30s"]
-                is_b = sc > best_a0_sc
-                if is_b:
-                    best_a0_sc = sc
-                    b0_spot_eval = sp_res
-                print(
-                    f"Epoch [{ep:02d}/{CFG.B0_SPOT_EPOCHS:02d}] | B0_Spotting(A0) | "
-                    f"Loss: {avg_tr:.4f} | Test a_mAP: {sp_res['a_mAP']:.4f} | F1@30s: {sp_res['F1_30s']:.4f} | "
-                    f"F1@5s: {sp_res['F1_5s']:.4f} | Spots/G: {sp_res['spots_per_game']:.1f} | {time.time()-t0:.1f}s {'[*BEST*]' if is_b else ''}"
-                )
-                spot_hist.append({"epoch": ep, "train_loss": avg_tr, **sp_res})
-                last_p = os.path.join(b0_tmp, "spot_last.pth.tar")
-                torch.save({"epoch": ep, "state_dict": {k: v.cpu() for k, v in raw_sp.state_dict().items()}, "best_a0_sc": best_a0_sc}, last_p)
-                CLOUD.upload_file(last_p, f"{spot_hf}/last.pth.tar")
-                CLOUD.upload_json(spot_hist, f"{spot_hf}/history.json", tmp_dir=b0_tmp)
-                if is_b:
-                    shutil.copy2(last_p, spot_best_local)
-                    CLOUD.copy_files(f"{spot_hf}/last.pth.tar", [f"{spot_hf}/best.pth.tar"], fallback_local_files=[spot_best_local])
-                    CLOUD.upload_json(b0_spot_eval, f"{spot_hf}/a0_summary.json", tmp_dir=b0_tmp)
-            del spot_wrap, spot_net, opt, ds_sp_tr
-            free_gpu()
-
-        # --- Stage 4: End-to-End B0 DVC trên 98 Trận Test ---
-        sp_net = Video2Spot(CFG.NUM_CLASSES_CAPTION, CFG.FEATURE_DIM, CFG.D_MODEL, CFG.B0_M).to(DEVICE)
-        sp_net.load_state_dict(torch.load(spot_best_local, map_location=DEVICE)["state_dict"])
-        b0_probs = infer_spotting_probs_98_games(sp_net, TEST_SPOT_DS, is_sequence_model=False, clip_len=CFG.B0_W_FRAMES)
-        best_a0_th = min(
-            [(abs(evaluate_spotting_from_probs(b0_probs, TEST_SPOT_DS, window_sec=30, thresh=th, save_dir=None, compute_amap=False)["spots_per_game"] - 80.0), th) for th in [0.30, 0.50, 0.70]],
-            key=lambda z: z[0],
-        )[1]
-        b0_spot_final = evaluate_spotting_from_probs(b0_probs, TEST_SPOT_DS, window_sec=30, thresh=best_a0_th, save_dir=b0_spot_dir, compute_amap=True)
-        spot_zip = zip_prediction_dir(b0_spot_dir, os.path.join(b0_tmp, "results_spotting_test.zip"), "results_spotting.json")
-        CLOUD.upload_file(spot_zip, f"{B0_HF_DIR}/results_spotting_test.zip")
-        del sp_net, b0_probs
-        free_gpu()
-
-        # Sinh caption End-to-End cho proposals của A0
-        ds_pred_b0 = E2ESpotPredictionCaptionDataset(TEST_GAMES, b0_spot_dir, FEAT_POOL, window_sec=CFG.B0_W_SEC, fps=CFG.FPS_E2E)
-        cap_net = B0Video2CaptionGPT(CFG.FEATURE_DIM, CFG.D_MODEL, CFG.B0_M).to(DEVICE)
-        cap_net.load_state_dict(torch.load(cap_best_local, map_location=DEVICE)["state_dict"])
-        cap_net.eval()
-        prompt_t = torch.tensor(GPT2_ENC.encode(":", allowed_special={"<|endoftext|>"}), dtype=torch.long, device=DEVICE).unsqueeze(0)
-        dl_pred_b0 = DataLoader(ds_pred_b0, batch_size=64, shuffle=False, num_workers=0)
-        cap_map = {}
-        with torch.no_grad():
-            for vf, g_ids, c_ids in clean_tqdm(dl_pred_b0, desc="B0-End2End DVC"):
-                vf = vf.to(DEVICE)
-                with torch.amp.autocast("cuda", enabled=torch.cuda.is_available(), dtype=torch.float16):
-                    gen = cap_net.generate_batch(vf, prompt_t, max_new_tokens=45)
-                for i in range(vf.size(0)):
-                    cap_map[(int(g_ids[i]), int(c_ids[i]))] = decode_gpt_ids(gen[i].cpu()) or "[PLAYER] plays the ball."
-
-        b0_dvc_dir = os.path.join(b0_tmp, "dvc_preds")
-        all_dvc_hyps = []
-        for g_id, g in enumerate(TEST_GAMES):
-            gn = g.replace("\\", "/").strip("/")
-            with open(os.path.join(b0_spot_dir, gn, "results_spotting.json"), "r", encoding="utf-8") as f:
-                pd_obj = json.load(f)
-            for c_id, ann in enumerate(pd_obj["predictions"]):
-                cmt = cap_map.get((g_id, c_id), "[PLAYER] is on the ball.")
-                ann["comment"] = cmt
-                all_dvc_hyps.append(cmt)
-            out_gf = os.path.join(b0_dvc_dir, gn)
-            os.makedirs(out_gf, exist_ok=True)
-            with open(os.path.join(out_gf, "results_dense_captioning.json"), "w", encoding="utf-8") as f:
-                json.dump(pd_obj, f, indent=2)
-        dvc_zip = zip_prediction_dir(b0_dvc_dir, os.path.join(b0_tmp, "results_dense_captioning_test.zip"), "results_dense_captioning.json")
-        CLOUD.upload_file(dvc_zip, f"{B0_HF_DIR}/results_dense_captioning_test.zip")
-
-        res_dvc_b0 = evaluate_dvc(
-            SoccerNet_path=CFG.LABELS_DIR, Predictions_path=dvc_zip, split=["test"],
-            version=2, prediction_file="results_dense_captioning.json", window_size=30, include_SODA=True,
-        )
-        dvc_div = compute_diversity_metrics(all_dvc_hyps)
-        B0_RESULTS = {
-            "spotting": b0_spot_final,
-            "oracle_gt": b0_oracle_scores or {},
-            "dvc": {**{k: (float(v) if v is not None else None) for k, v in res_dvc_b0.items()}, **dvc_div},
-        }
-        CLOUD.upload_json(B0_RESULTS, B0_EVAL_PATH, tmp_dir=b0_tmp)
-        print(f"[B0_full DONE] A0 a_mAP={b0_spot_final['a_mAP']:.4f} | B0 Oracle CIDEr={B0_RESULTS['oracle_gt'].get('CIDEr', 0):.4f} | DVC CIDEr@30={B0_RESULTS['dvc'].get('CIDEr', 0):.4f} | SODA_c={B0_RESULTS['dvc'].get('SODA_c')}")
-        del cap_net, ds_pred_b0
-        free_gpu()
-        shutil.rmtree(b0_tmp, ignore_errors=True)
+if B0_RESULTS is not None:
+    print(f"[B0_REF] Da nap ket qua B0_full tu HF -> Spot a_mAP={B0_RESULTS['spotting'].get('a_mAP', 0):.4f} | Oracle CIDEr={B0_RESULTS['oracle_gt'].get('CIDEr', 0):.4f} | DVC CIDEr@30={B0_RESULTS['dvc'].get('CIDEr', 0):.4f}")
+else:
+    print("[B0_REF] Chua co ket qua B0_full tren HF (co the chay 00_DeLTA_Lab_E2ESpot_Original_Baseline.ipynb doc lap sau). Tiep tuc chay Nhanh A...")
 """)
 
     # ==========================================================================
@@ -2013,11 +1936,11 @@ for exp_id, arch, loss_n, rad, lr, wd in RUNS_1A1_CFG:
         res_1a1.append(r)
         BRANCH_A_RUNS.append(r)
 
-res_1a1_sorted = sorted(res_1a1, key=lambda x: (x["best_a_mAP"], x["best_f1_30s"]), reverse=True)
+res_1a1_sorted = sorted(res_1a1, key=lambda x: (x.get("best_val_a_mAP", 0.0), x.get("best_val_f1_30s", 0.0)), reverse=True)
 top2_1a1 = res_1a1_sorted[:2] if len(res_1a1_sorted) >= 2 else res_1a1_sorted
-print(f"[1A.1 RANK] Top-2 kien truc: {[ (r['arch_name'], round(r['best_a_mAP'], 4), round(r['best_f1_30s'], 4)) for r in top2_1a1 ]}")
+print(f"[1A.1 RANK (on Valid)] Top-2 kien truc: {[ (r['arch_name'], round(r.get('best_val_a_mAP', 0), 4), round(r.get('best_val_f1_30s', 0), 4)) for r in top2_1a1 ]}")
 
-# --- ĐỢT 1A.2 (3 models): Top-2 x L2_Focal (lr=8e-4) + Top-1 x R0 ---
+# --- ĐỢT 1A.2 (3 models): Top-2 x L2_Focal + Top-1 x R0 ---
 res_1a2 = []
 if len(top2_1a1) >= 2:
     top1_arch = top2_1a1[0]["arch_name"]
@@ -2036,10 +1959,10 @@ if len(top2_1a1) >= 2:
             res_1a2.append(r)
             BRANCH_A_RUNS.append(r)
 
-all_1a1_1a2 = sorted(res_1a1 + res_1a2, key=lambda x: (x["best_a_mAP"], x["best_f1_30s"]), reverse=True)
+all_1a1_1a2 = sorted(res_1a1 + res_1a2, key=lambda x: (x.get("best_val_a_mAP", 0.0), x.get("best_val_f1_30s", 0.0)), reverse=True)
 winner_1a2 = all_1a1_1a2[0] if all_1a1_1a2 else None
 if winner_1a2:
-    print(f"[1A.2 WINNER] Chot Top-1 (arch*, loss*, radius*): {winner_1a2['exp_id']} -> arch={winner_1a2['arch_name']}, loss={winner_1a2['loss_name']}, R={winner_1a2['radius']} (a_mAP={winner_1a2['best_a_mAP']:.4f})")
+    print(f"[1A.2 WINNER (on Valid)] Chot Top-1 (arch*, loss*, radius*): {winner_1a2['exp_id']} -> arch={winner_1a2['arch_name']}, loss={winner_1a2['loss_name']}, R={winner_1a2['radius']} (Val a_mAP={winner_1a2.get('best_val_a_mAP', 0):.4f})")
 
 # --- ĐỢT 1A.3 (2 models): Tinh chỉnh (LR, WD) cho Top-1 ---
 res_1a3 = []
@@ -2058,48 +1981,78 @@ if winner_1a2 is not None:
             res_1a3.append(r)
             BRANCH_A_RUNS.append(r)
 
-# --- Quét lưới Actionness Greedy NMS (4 x 17) trên các ứng viên tốt nhất Nhánh A ---
-top_candidates_for_nms = sorted(BRANCH_A_RUNS, key=lambda x: (x["best_a_mAP"], x["best_f1_30s"]), reverse=True)[:5]
+# --- Quét lưới Actionness Greedy NMS (4 x 17) & đối chứng Class-wise NMS trên 92 trận VALID ---
+top_candidates_for_nms = sorted(BRANCH_A_RUNS, key=lambda x: (x.get("best_val_a_mAP", 0.0), x.get("best_val_f1_30s", 0.0)), reverse=True)[:5]
 NMS_BEST_BY_RUN = {}
 
-for cand in top_candidates_for_nms:
+for rank_cand, cand in enumerate(top_candidates_for_nms):
     exp_id = cand["exp_id"]
     hf_dir = f"step1_branch_a_spotting/runs/{exp_id}"
     if CLOUD.exists(f"{hf_dir}/nms_grid_search.json"):
         nms_obj = CLOUD.download_json(f"{hf_dir}/nms_grid_search.json")
-        NMS_BEST_BY_RUN[exp_id] = nms_obj
-        print(f"[NMS SKIP] {exp_id} da co nms_grid_search.json -> best (W={nms_obj['best']['W_nms']}s, th={nms_obj['best']['thresh']:.2f}, a_mAP={nms_obj['best']['a_mAP']:.4f})")
-        continue
+        if nms_obj and "best" in nms_obj and "best_val" in nms_obj:
+            NMS_BEST_BY_RUN[exp_id] = nms_obj
+            print(f"[NMS SKIP] {exp_id} da co nms_grid_search.json -> best Test (W={nms_obj['best']['W_nms']}s, th={nms_obj['best']['thresh']:.2f}, mode={nms_obj['best'].get('nms_mode','actionness')}, a_mAP={nms_obj['best']['a_mAP']:.4f})")
+            continue
 
-    print(f"[NMS GRID] Dang quet luoi {len(CFG.NMS_WINDOWS_SEC)}x{len(CFG.NMS_THRESHOLDS)} cho {exp_id}...")
+    print(f"[NMS GRID (Valid)] Dang quet luoi {len(CFG.NMS_WINDOWS_SEC)}x{len(CFG.NMS_THRESHOLDS)} tren 92 tran Valid cho {exp_id}...")
     tmp_nms = os.path.join(CFG.WORK_TMP, f"nms_{exp_id}")
     ckpt_p = CLOUD.download_file(f"{hf_dir}/best.pth.tar", local_dir=tmp_nms)
     net = build_branch_a_model(cand["arch_name"]).to(DEVICE)
     net.load_state_dict(torch.load(ckpt_p, map_location=DEVICE)["state_dict"])
-    game_probs = infer_spotting_probs_98_games(net, TEST_SPOT_DS, is_sequence_model=True)
 
-    # Quét nhanh toàn bộ 68 cấu hình bằng F1@30s & Spots/Game trên CPU (~2s), sau đó chấm chính thức a_mAP cho Top-8 điểm lưới!
+    val_probs = infer_spotting_probs_98_games(net, VAL_SPOT_DS, is_sequence_model=True)
     fast_grid = []
     for w_s in CFG.NMS_WINDOWS_SEC:
         for th in CFG.NMS_THRESHOLDS:
-            m_fast = evaluate_spotting_from_probs(game_probs, TEST_SPOT_DS, window_sec=w_s, thresh=th, save_dir=None, compute_amap=False)
+            m_fast = evaluate_spotting_from_probs(val_probs, VAL_SPOT_DS, window_sec=w_s, thresh=th, save_dir=None, compute_amap=False, nms_mode="actionness")
             fast_grid.append(m_fast)
 
-    valid_pts = [g for g in fast_grid if CFG.MIN_SPOTS_PER_GAME <= g["spots_per_game"] <= CFG.MAX_SPOTS_PER_GAME]
-    shortlist = sorted(valid_pts or fast_grid, key=lambda x: (x["F1_30s"], -abs(x["spots_per_game"] - 80.0)), reverse=True)[:8]
+    # Đối chứng thêm fg_actionness (1 - P(BG)) & Class-wise NMS trên Valid
+    fg_grid = []
+    for w_s in [15, 20, 30]:
+        for th in [0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.70]:
+            m_fg = evaluate_spotting_from_probs(val_probs, VAL_SPOT_DS, window_sec=w_s, thresh=th, save_dir=None, compute_amap=False, nms_mode="fg_actionness")
+            fg_grid.append(m_fg)
 
-    full_evals = []
+    classwise_grid = []
+    if rank_cand < 2:
+        for th in [0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60]:
+            m_cw = evaluate_spotting_from_probs(val_probs, VAL_SPOT_DS, window_sec=30, thresh=th, save_dir=None, compute_amap=False, nms_mode="classwise")
+            classwise_grid.append(m_cw)
+
+    all_grid = fast_grid + fg_grid + classwise_grid
+    valid_pts = [g for g in all_grid if CFG.MIN_SPOTS_PER_GAME <= g["spots_per_game"] <= CFG.MAX_SPOTS_PER_GAME]
+    shortlist = sorted(valid_pts or all_grid, key=lambda x: (x["F1_30s"], -abs(x["spots_per_game"] - 80.0)), reverse=True)[:8]
+
+    full_val_evals = []
     for pt in shortlist:
-        full_m = evaluate_spotting_from_probs(game_probs, TEST_SPOT_DS, window_sec=pt["W_nms"], thresh=pt["thresh"], save_dir=None, compute_amap=True)
-        full_evals.append(full_m)
+        full_m = evaluate_spotting_from_probs(
+            val_probs, VAL_SPOT_DS, window_sec=pt["W_nms"], thresh=pt["thresh"],
+            save_dir=None, compute_amap=True, nms_mode=pt.get("nms_mode", "actionness")
+        )
+        full_val_evals.append(full_m)
+    del val_probs
 
-    best_pt = max(full_evals, key=lambda x: (x["a_mAP"], x["F1_30s"]))
-    nms_obj = {"exp_id": exp_id, "best": best_pt, "top8_amap": full_evals, "fast_grid": fast_grid}
+    best_val_pt = max(full_val_evals, key=lambda x: (x["F1_30s"], x["a_mAP"]))
+    # Khóa (W*, th*, nms_mode*) từ Valid để chấm ĐÚNG 1 LẦN trên 98 trận Test
+    test_probs = infer_spotting_probs_98_games(net, TEST_SPOT_DS, is_sequence_model=True)
+    best_test_pt = evaluate_spotting_from_probs(
+        test_probs, TEST_SPOT_DS, window_sec=best_val_pt["W_nms"], thresh=best_val_pt["thresh"],
+        save_dir=None, compute_amap=True, nms_mode=best_val_pt.get("nms_mode", "actionness")
+    )
+    del test_probs
+
+    nms_obj = {
+        "exp_id": exp_id, "best": best_test_pt, "best_val": best_val_pt,
+        "top8_val_amap": full_val_evals, "fast_grid_val": fast_grid,
+        "fg_grid_val": fg_grid, "classwise_grid_val": classwise_grid,
+    }
     CLOUD.upload_json(nms_obj, f"{hf_dir}/nms_grid_search.json", tmp_dir=tmp_nms)
     NMS_BEST_BY_RUN[exp_id] = nms_obj
-    print(f"[NMS DONE] {exp_id} -> W*={best_pt['W_nms']}s | th*={best_pt['thresh']:.2f} | a_mAP={best_pt['a_mAP']:.4f} | F1@30s={best_pt['F1_30s']:.4f} | Spots/G={best_pt['spots_per_game']:.1f}")
+    print(f"[NMS DONE] {exp_id} -> Valid* (W={best_val_pt['W_nms']}s, th={best_val_pt['thresh']:.2f}, mode={best_val_pt.get('nms_mode')}) | Test: a_mAP={best_test_pt['a_mAP']:.4f}, F1@30s={best_test_pt['F1_30s']:.4f}, Spots/G={best_test_pt['spots_per_game']:.1f}")
 
-    del net, game_probs
+    del net
     free_gpu()
     shutil.rmtree(tmp_nms, ignore_errors=True)
 """)
@@ -2134,24 +2087,46 @@ for r in BRANCH_A_RUNS:
     eid = r["exp_id"]
     if eid in NMS_BEST_BY_RUN:
         b = NMS_BEST_BY_RUN[eid]["best"]
+        bv = NMS_BEST_BY_RUN[eid].get("best_val", b)
         leaderboard.append({
             "exp_id": eid, "arch_name": r["arch_name"], "loss_name": r["loss_name"], "radius": r["radius"],
-            "W_nms": b["W_nms"], "thresh": b["thresh"],
+            "W_nms": b["W_nms"], "nms_mode": b.get("nms_mode", "actionness"), "thresh": b["thresh"],
+            "val_a_mAP": float(bv.get("a_mAP", r.get("best_val_a_mAP", 0.0))),
+            "val_F1_30s": float(bv.get("F1_30s", r.get("best_val_f1_30s", 0.0))),
             "a_mAP": b["a_mAP"], "a_mAP_30": b["a_mAP_30"], "F1_30s": b["F1_30s"], "F1_5s": b["F1_5s"],
             "spots_per_game": b["spots_per_game"], "is_branch_a": True,
         })
     else:
         leaderboard.append({
             "exp_id": eid, "arch_name": r["arch_name"], "loss_name": r["loss_name"], "radius": r["radius"],
-            "W_nms": CFG.PROBE_NMS_WINDOW, "thresh": CFG.PROBE_NMS_THRESH,
-            "a_mAP": r["best_a_mAP"], "a_mAP_30": r["best_a_mAP"], "F1_30s": r["best_f1_30s"], "F1_5s": r["best_f1_5s"],
+            "W_nms": CFG.PROBE_NMS_WINDOW, "nms_mode": "actionness", "thresh": float(r.get("best_probe_th", CFG.PROBE_NMS_THRESH)),
+            "val_a_mAP": float(r.get("best_val_a_mAP", 0.0)), "val_F1_30s": float(r.get("best_val_f1_30s", 0.0)),
+            "a_mAP": r["best_a_mAP"], "a_mAP_30": r.get("test_metrics", {}).get("a_mAP_30", r["best_a_mAP"]),
+            "F1_30s": r["best_f1_30s"], "F1_5s": r["best_f1_5s"],
             "spots_per_game": r["best_spg"], "is_branch_a": True,
         })
 
-branch_a_only = sorted([x for x in leaderboard if x["is_branch_a"]], key=lambda x: (x["a_mAP"], x["F1_30s"]), reverse=True)
+# Chọn Top-3 theo hiệu năng trên VALID (không nhìn Test để tránh rò rỉ), sau đó báo cáo Test chính thức
+branch_a_only = sorted([x for x in leaderboard if x["is_branch_a"]], key=lambda x: (x["val_a_mAP"], x["val_F1_30s"]), reverse=True)
 top3_branch_a = branch_a_only[:3]
 
+# Tổng hợp bảng đối chứng độc lập từng yếu tố (Factor Ablation Summary)
+factor_ablation_a = {
+    "arch_1A1_L1_R1": [
+        {"exp_id": r["exp_id"], "arch": r["arch_name"], "val_a_mAP": r.get("best_val_a_mAP", 0), "test_a_mAP": r["best_a_mAP"], "test_F1_30s": r["best_f1_30s"]}
+        for r in BRANCH_A_RUNS if r["exp_id"].startswith("1A1_")
+    ],
+    "loss_and_radius_1A2": [
+        {"exp_id": r["exp_id"], "arch": r["arch_name"], "loss": r["loss_name"], "radius": r["radius"], "lr": r["lr"], "val_a_mAP": r.get("best_val_a_mAP", 0), "test_a_mAP": r["best_a_mAP"], "test_F1_30s": r["best_f1_30s"]}
+        for r in BRANCH_A_RUNS if r["exp_id"].startswith("1A2_")
+    ],
+    "lr_wd_1A3": [
+        {"exp_id": r["exp_id"], "lr": r["lr"], "wd": r["wd"], "val_a_mAP": r.get("best_val_a_mAP", 0), "test_a_mAP": r["best_a_mAP"], "test_F1_30s": r["best_f1_30s"]}
+        for r in BRANCH_A_RUNS if r["exp_id"].startswith("1A3_")
+    ],
+}
 CLOUD.upload_json({"leaderboard": leaderboard, "top3_branch_a": top3_branch_a}, "step1_branch_a_spotting/branch_a_leaderboard.json")
+CLOUD.upload_json(factor_ablation_a, "step1_branch_a_spotting/factor_ablation_summary.json")
 
 # Xuất bản results_spotting_test.zip (98 trận) cho A_top1, A_top2, A_top3 để Notebook 2 tải về dùng trực tiếp
 for rank_idx, item in enumerate(top3_branch_a, start=1):
@@ -2165,7 +2140,8 @@ for rank_idx, item in enumerate(top3_branch_a, start=1):
     net.load_state_dict(torch.load(ckpt_p, map_location=DEVICE)["state_dict"])
     g_probs = infer_spotting_probs_98_games(net, TEST_SPOT_DS, is_sequence_model=True)
     final_eval = evaluate_spotting_from_probs(
-        g_probs, TEST_SPOT_DS, window_sec=item["W_nms"], thresh=item["thresh"], save_dir=pred_out, compute_amap=True
+        g_probs, TEST_SPOT_DS, window_sec=item["W_nms"], thresh=item["thresh"],
+        save_dir=pred_out, compute_amap=True, nms_mode=item.get("nms_mode", "actionness")
     )
     zip_p = zip_prediction_dir(pred_out, os.path.join(tmp_pub, "results_spotting_test.zip"), "results_spotting.json")
     CLOUD.upload_file(zip_p, f"step1_branch_a_spotting/top3_proposals/{alias}/results_spotting_test.zip")

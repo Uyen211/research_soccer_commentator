@@ -2,6 +2,10 @@
 
 Phân hệ này tập trung vào nghiên cứu, trích xuất và tích hợp các đặc trưng thị giác từ mô hình **E2E-Spot** (End-to-End Action Spotting - *Spotting Temporally Precise, Fine-Grained Events in Video*, ECCV 2022) thay thế cho bộ đặc trưng đóng Baidu Soccer Embeddings, hướng tới mục tiêu bình luận bóng đá thời gian thực.
 
+> [!WARNING]
+> **Cảnh báo về các phiên bản thử nghiệm đầu (`v1–v6` trong `archive_v3_v6/` và `notebooks/01–06`):**
+> Các phiên bản đầu này dùng **feature trích xuất lỗi** (gắn nhầm GSM tại `conv2` mất 40.7% trọng số, làm tròn `FPS=2.0` trôi 108s cuối hiệp) và chứa nhiều **lỗi code/logic nghiêm trọng** (v3 lệch ánh xạ nhãn mất >80% mẫu dương; v4 dùng `max_pool1d` gây 152 events/trận & Mode Collapse 96.7%; v5 vách đá NMS & Mode Collapse 76.8%; v6 tính CIDEr bằng TF-IDF `* 10.0` tự chế & Vocabulary Collapse). **Không dùng làm tham khảo code/kết quả** — hãy dùng chuẩn mới tại [`docs/03_captioning_architecture/`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/03_captioning_architecture) và [`09_NB1`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/notebooks/09_NB1_E2ESpot_Baseline_and_BranchA.ipynb) / [`10_NB2`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/notebooks/10_NB2_E2ESpot_BranchB_and_CrossDVC.ipynb).
+
 ---
 
 ## 📂 Cấu Trúc Thư Mục

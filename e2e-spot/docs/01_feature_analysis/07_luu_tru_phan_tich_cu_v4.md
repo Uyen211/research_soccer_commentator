@@ -1,3 +1,6 @@
+> [!WARNING]
+> **TÀI LIỆU LƯU TRỮ CŨ (KHÔNG DÙNG ĐỂ RA QUYẾT ĐỊNH):** Phân tích này được thực hiện trên bộ E2E-Spot feature trích xuất sai ở `v1–v4` (gắn nhầm GSM tại `conv2` mất 40.7% trọng số, làm tròn `FPS = 2.0` trôi 108s cuối hiệp) và đối chiếu với pipeline `v4` bị lỗi `max_pool1d` / Mode Collapse 96.7%. Xem phân tích chuẩn mới tại [`05_bao_cao_thuc_nghiem_v2_nb07_nb08.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/01_feature_analysis/05_bao_cao_thuc_nghiem_v2_nb07_nb08.md).
+
 # 🔬 BÁO CÁO PHÂN TÍCH CHUYÊN SÂU & ĐỐI CHIẾU SO SÁNH: BAIDU SOCCER EMBEDDINGS VS. E2E-SPOT FEATURES
 ## NGHIÊN CỨU BIỂU DIỄN ĐẶC TRƯNG TRONG BÀI TOÁN DENSE VIDEO CAPTIONING CHO BÓNG ĐÁ
 

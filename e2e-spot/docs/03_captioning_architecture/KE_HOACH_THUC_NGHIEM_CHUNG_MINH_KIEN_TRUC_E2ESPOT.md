@@ -6,7 +6,7 @@
 > 1. **Huấn luyện trên `100% Train`, đánh giá trực tiếp trên `98` trận `Test` cho từng nhánh độc lập:** Không tách vòng lọc qua `Val` và không train lại Pipeline 2.
 > 2. **Đánh giá bằng thước đo thật của bài toán (không dùng `Loss` để chọn):**
 >    * **Nhánh A (Action Spotting):** Chọn bằng **`Test Spotting a_mAP`** + **`F1@30s`** (mật độ hợp lý quanh phân phối GT thật ~80 câu/trận).
->    * **Nhánh B (Oracle Captioning dùng mốc Ground Truth thời gian $t^*$):** Cuối mỗi epoch tự sinh câu (`model.sample`) và chọn bằng **`Oracle CIDEr` + `Oracle METEOR` + `BLEU-4`** (`NLGEval` chuẩn) kèm cổng lọc **`Distinct-2`** chống Mode Collapse.
+>    * **Nhánh B (Oracle Captioning dùng mốc Ground Truth thời gian $t^*$):** Cuối mỗi epoch tự sinh câu (`model.sample`, `max_new_tokens=100`) và chọn bằng **`Oracle CIDEr` + `Oracle METEOR` + `BLEU-4`** (`NLGEval` chuẩn) kèm cổng lọc **`Distinct-2 >= 0.015`** (do `98` trận GT Test có `Distinct-2 = 0.0729` còn `B0_full` bị collapse chỉ đạt `0.0074`) chống Mode Collapse khi chốt Top-3.
 > 3. **Ghép chéo `3 × 3` ở bước cuối:** Chỉ **Top-3 cấu hình tốt nhất của Nhánh A** và **Top-3 cấu hình tốt nhất của Nhánh B** mới được ghép chéo với nhau để đánh giá kết quả **End-to-End DVC cuối cùng** trên `98` trận `Test` (`SODA_c`, `CIDEr@30`, `METEOR@30`, `BLEU-4@30`, `Distinct-1/2`).
 > 4. **Chuẩn bị mốc đối chứng `SODA_c`:** Chạy `evaluate_dvc(..., include_SODA=True)` trên file `results_dense_captioning_test.zip` của DeLTA Lab Baidu (`deltalab/result2/deltalab_gpt2/`) vì [`official_evaluation_results.json`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/deltalab/result2/deltalab_gpt2/official_evaluation_results.json#L30) đang ghi `SODA_c: null`.
 
@@ -26,7 +26,7 @@
 
 ## BƯỚC 0 — DeLTA-Lab Baseline trên E2E-Spot Chuẩn (`1` model: `B0_full`)
 * **Cấu hình:** `window_size = 30s (63f)`, `FPS_eff = 25.0/12.0` (`int(round(...))`), `Linear(736, 768)`, `QFormerVideoPooling` (`4` tầng, `M=8`, `Absolute PE`), `classifying` 15 lớp (`10 epochs`), `captioning` 1 pha Unfrozen GPT-2 (`G1`, `lr=5e-5`, `15–20 epochs`), `spotting` (`Video2Spot`, `15 epochs`), `Actionness Greedy NMS`, `top_k=1`.
-* **Đầu ra trên `98` trận `Test`:** Cho điểm mốc **`A0`** (Spotting), **`B0`** (Oracle Captioning GT) và **End-to-End DVC**.
+* **Đầu ra trên `98` trận `Test`:** Cho điểm mốc **`A0`** (Spotting), **`B0`** (Oracle Captioning GT) và **End-to-End DVC**. *(Đã tách chạy độc lập tại [`00_DeLTA_Lab_E2ESpot_Original_Baseline.ipynb`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/notebooks/00_DeLTA_Lab_E2ESpot_Original_Baseline.ipynb) với Early Stopping theo `Val Loss` / `Val a_mAP` trên `92` trận `Valid` và quét NMS `[0.40, 0.45, 0.50, 0.55]`.)*
 
 ---
 

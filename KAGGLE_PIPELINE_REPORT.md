@@ -869,3 +869,60 @@ Bảng tra cứu phản xạ nhanh giúp kỹ sư AI giải quyết sự cố ng
 ---
 
 > **Lời đúc kết:** Môi trường Kaggle không chấp nhận lối tư duy "viết code tùy tiện rồi bấm chạy". Khi bạn làm chủ được **kiến trúc phân vùng `/tmp/`**, **kỹ thuật Memory Mapping**, **cơ chế Auto-Resume** và **phong cách code chuẩn sạch**, bất kỳ dự án AI nào — dù nặng hàng chục GB dữ liệu hay phức tạp nhiều giai đoạn — đều sẽ vận hành trơn tru và bền bỉ tới đích cuối cùng!
+
+
+---
+
+# 5. HỆ THỐNG LƯU TRỮ & ĐỒNG BỘ GITHUB REPO + GITHUB RELEASES (NB09 & NB10)
+
+Để tránh giới hạn **128 commits/giờ** của Hugging Face Hub khi chạy nhiều mô hình dài hơi, `09_NB1` và `10_NB2` sử dụng cơ chế **GitHub Repo + GitHub Releases** thông qua `CloudSyncManager` (repo `Uyen211/SoccerNet-DeLTA-E2ESpot-Models`).
+
+## 5.1. Cấu hình Secret `GITHUB_TOKEN`
+1. Tạo GitHub Personal Access Token (Classic) với scope **`repo`** (bao gồm quyền `git push` và GitHub Releases API).
+2. Gắn vào **Kaggle Secrets** (hoặc **Colab Secrets** / biến môi trường) với tên **`GITHUB_TOKEN`**.
+3. `HF_TOKEN` là **tùy chọn** (chỉ dùng nếu có khi tải public dataset `Elysia211/SoccerNet-Caption-E2ESpot-Features` và `SoccerNet/SN-Labels`).
+
+## 5.2. Quy tắc phân tầng lưu trữ (tránh giới hạn 100 MB/file của GitHub)
+- **Git Repo (nhánh `main`):** Lưu toàn bộ file nhẹ (`< 45 MB`): `history.json`, `oracle_eval_summary.json`, `nms_grid_search.json`, bảng xếp hạng và logs.
+- **GitHub Releases (tối đa `2 GB/file`):** Lưu toàn bộ checkpoint `.pth.tar`, `.pt`, `.zip` (hoặc file `>= 45 MB`), tự động chia theo từng giai đoạn/nhánh:
+  - `step0-b0-full` — Mốc đối chứng `B0_full` (từ Notebook 00)
+  - `step1-branch-a` — Các run của Nhánh A Action Spotting (`09_NB1`)
+  - `step2-branch-b-stage1` — Cache Stage 1 Pretraining (`10_NB2`)
+  - `step2-branch-b` — Các run Nhánh B Captioning (`10_NB2`)
+  - `step3-cross-dvc` — `B_top1_C2` và các tổ hợp Cross-DVC 3×3 (`10_NB2`)
+  - `final-full-50ep` — Mô hình chính thức Full 50 Epochs & kết quả DVC/Latency (`11_Final_Full_50Ep_E2ESpot_DVC.ipynb`)
+
+> [!TIP]
+> **Lưu ý khi thêm giai đoạn/nhánh mới vào `CloudSyncManager`:**
+> 1. Phải đăng ký prefix thư mục mới vào `CloudSyncManager.RELEASE_GROUPS` trước khi chạy; nếu quên, toàn bộ checkpoint nặng sẽ bị đẩy vào release fallback `misc-checkpoints`.
+> 2. Trong GitHub Releases, mỗi asset upload/ghi đè sẽ xóa asset cũ cùng tên rồi POST lại qua `upload_url`, nên **không upload đúp** cùng một file dưới hai tên (ví dụ chỉ giữ `last.pth.tar`, `opt_resume.pt`, `best.pth.tar`) để tiết kiệm băng thông mạng Kaggle.
+> 3. Khi chạy lâu dài, dùng `git pull --rebase origin main` trước `git push` để tránh xung đột khi nhiều notebook hoặc phiên chạy nối tiếp đẩy file JSON nhẹ lên nhánh `main`.
+
+## 5.3. Tần suất đồng bộ Checkpoint (5-Epoch Sync)
+- Mỗi epoch: luôn lưu `last` và `best` tại `/tmp/` cục bộ, và đẩy `history.json` lên Git Repo để theo dõi tiến độ trực tiếp.
+- Chỉ upload các file checkpoint nặng (`last.pth.tar`, `opt_resume.pt`, `best.pth.tar`) lên GitHub Release khi:
+  - `epoch % 5 == 0`, **hoặc**
+  - `epoch == max_epochs`, **hoặc**
+  - Kích hoạt **Early Stopping**.
+
+## 5.4. Bộ Script tiện ích quản lý GitHub
+- `e2e-spot/scripts/migrate_hf_to_github.py`: Chuyển dữ liệu từ Hugging Face sang GitHub Repo + Releases.
+- `e2e-spot/scripts/reorganize_github_releases.py`: Tách release gộp cũ thành các release theo từng nhánh.
+- `e2e-spot/scripts/reset_github_branch_a.py`: Xóa các run cũ của `step1/step2/step3` trên GitHub để train lại từ đầu mà **giữ nguyên `step0_b0_full`**.
+
+---
+
+# 6. CÁC BÀI HỌC THỰC CHIẾN MỚI NHẤT KHI CHẠY DUAL GPU T4 & ĐÁNH GIÁ DVC
+
+1. **Thread-safety cho `LRUFeatureMmapPool` khi suy luận song song `2× T4`:**
+   * Khi dùng `ThreadPoolExecutor(max_workers=2)` chia đôi trận đấu cho `cuda:0` và `cuda:1` cùng lúc, `OrderedDict` (`move_to_end`, `popitem`) bên trong `LRUFeatureMmapPool` sẽ không an toàn đa luồng. Bắt buộc bọc thao tác đọc/cập nhật `_pool` trong **`threading.Lock()`** và đặt `max_open = 1024` (vì 281 trận Train = 562 hiệp; `max_open = 64` gây đóng/mở header `.npy` liên tục làm nghẽn I/O).
+2. **Chặn log rác `PTBTokenizer tokenized ... tokens at ... tokens/sec`:**
+   * Thư viện đánh giá `pycocoevalcap` bên trong `nlg-eval` và `SoccerNet.Evaluation.DenseVideoCaptioning` tự `print` thống kê tokenizer ra màn hình mỗi lần chấm. Dùng hàm bọc `quiet_call` với `contextlib.redirect_stdout(io.StringIO())` + `contextlib.redirect_stderr(io.StringIO())` để giữ log Kaggle sạch sẽ.
+3. **Sửa lỗi `tqdm` widget & `RecursionError` khi chạy lại Cell 1:**
+   * Trên Kaggle, `from tqdm.auto import tqdm` hay lỗi `Error displaying widget: model not found`; hãy dùng thẳng **`from tqdm import tqdm`** với `file=sys.stdout, leave=False`.
+   * Các monkey-patch (`NLGEval.__init__`, `BaseProcess.is_alive`) phải gắn cờ idempotent (`_spice_patched`, `_safe_is_alive_patched`) để chạy lại Cell 1 nhiều lần không bị `RecursionError`.
+4. **Bẫy key `SODA_c` trong `evaluate_dvc(..., include_SODA=True)`:**
+   * `evaluate_dvc` trả về `SODA_METEOR_f1`, `SODA_Bleu_4_f1`, `SODA_ROUGE_L_f1`, `SODA_CIDEr_f1` chứ **không** có key `"SODA_c"`. Nếu chỉ đọc `res_dvc.get("SODA_c")` sẽ bị ghi `null` dù đã tốn ~15 phút chạy SODA. Cần lưu đủ các key `SODA_*` và lấy `res_dvc.get("SODA_c") or res_dvc.get("SODA_METEOR_f1")`.
+5. **Bảo toàn `ReduceLROnPlateau` + `GradScaler` khi Auto-Resume:**
+   * Không gọi `plateau_scheduler.step(...)` trong các epoch Warmup để tránh đếm nhầm `num_bad_epochs`.
+   * Lưu cả `optimizer.state_dict()`, `scheduler.state_dict()`, và `scaler.state_dict()` vào `opt_resume.pt` để khi Kaggle ngắt phiên giữa chừng và chạy lại, bộ đếm `num_bad_epochs` và `LR` hiện tại được phục hồi nguyên vẹn.

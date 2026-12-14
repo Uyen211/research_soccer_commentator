@@ -50,41 +50,33 @@ SoccerCommentator/
 │   ├── 📑 thong_ke_deltalab.md            # Báo cáo thống kê hiệu năng chi tiết của DeLTA Lab
 │   └── 📑 danh_gia_chuyen_sau_deltalab_vs_baseline.md # Phân tích chuyên sâu đối chiếu độ lệch, ảo giác & lỗi
 │
-└── 📁 e2e-spot/                           # PHÂN HỆ 5: TRÍCH XUẤT ĐẶC TRƯNG E2E-SPOT & KIẾN TRÚC V5/V6
+└── 📁 e2e-spot/                           # PHÂN HỆ 5: E2E-SPOT CHUẨN, FULL 50-EPOCH DVC & GAP-FILL BASELINE
     ├── 📄 README.md                       # Hướng dẫn chi tiết phân hệ E2E-Spot
     │
-    ├── 📁 docs/                           # Tài liệu kỹ thuật, kiến trúc & kế hoạch chi tiết
-    │   ├── 📄 KIENTRUC_LOGIC_DELTALAB_E2ESPOT_V6.md        # [CHUẨN V6] Thiết kế Module 2 Channel-Cross-Attention Resampler + GPT-2
-    │   ├── 📄 KE_HOACH_NOTEBOOK_V6_MODULE2_CELL_BY_CELL.md # [CHUẨN V6] Kế hoạch 10 cells Colab T4 / Kaggle 2x T4
-    │   ├── 📄 KIENTRUC_LOGIC_DELTALAB_E2ESPOT_V5.md        # [CHUẨN V5] Thiết kế kiến trúc & luồng logic Two-Stage From Scratch
-    │   ├── 📄 KE_HOACH_NOTEBOOK_V5_CELL_BY_CELL.md         # [CHUẨN V5] Kế hoạch chi tiết 10 cells tối ưu Kaggle 2x T4
-    │   ├── 📄 TONG_HOP_LOI_V3_V4_VA_BAI_HOC_KINH_NGHIEM.md # Tổng hợp lỗi hệ thống v3-v4, giải phẫu NMS & bài học
-    │   ├── 📄 PHAN_TICH_SO_SANH_BAIDU_VS_E2ESPOT_FEATURES.md # Báo cáo chuyên sâu đối sánh đặc trưng Baidu vs E2E-Spot
-    │   └── 📄 E2E_SPOT_FEATURE_EXTRACTION_PLAN.md          # Kế hoạch & nguyên lý trích xuất Zero-Disk Footprint
+    ├── 📁 docs/                           # Tài liệu kỹ thuật, kiến trúc, đánh giá & nhật ký
+    │   ├── 📁 01_feature_analysis/        # Trích xuất chuẩn (`conv1`, `25/12 FPS`), Giải phẫu V2 & Cửa sổ thời gian
+    │   ├── 📁 02_deltalab_baseline/       # Giải mã nhãn SoccerNet-Caption & phân tích code gốc DeLTA Lab
+    │   ├── 📁 03_captioning_architecture/ # Thiết kế kiến trúc, đánh giá `final-full-50ep` & Pipeline Gap-Fill Baseline V1
+    │   ├── 📁 04_activity_logs/           # Nhật ký làm việc, rà soát lỗi & tối ưu thực nghiệm theo ngày
+    │   └── 📁 archive_v3_v6/              # Lưu trữ thử nghiệm cũ (chỉ tham khảo hạn chế)
     │
-    ├── 📁 notebooks/                      # Jupyter Notebooks thực nghiệm theo từng phiên bản (v1 -> v6, NB1-NB2)
-    │   ├── 📓 09_NB1_E2ESpot_Baseline_and_BranchA.ipynb # [THỰC NGHIỆM MỚI] Baseline B0_full + Nhánh A Action Spotting (9 models)
-    │   ├── 📓 10_NB2_E2ESpot_BranchB_and_CrossDVC.ipynb # [THỰC NGHIỆM MỚI] Nhánh B Captioning + Cross-DVC Integration
-    │   ├── 📓 06_Colab_E2ESpot_Module2_ChannelResampler_Captioning.ipynb # [PHIÊN BẢN CŨ v6 - Colab] Channel-Resampler + GPT-2
-    │   ├── 📓 06_E2ESpot_Module2_ChannelResampler_Captioning.ipynb       # [PHIÊN BẢN CHÍNH THỨC v6 - Kaggle Dual-GPU]
-    │   ├── 📓 06_Check_SoccerNet_Label_Distribution.ipynb                # Kiểm tra phân phối nhãn sự kiện SoccerNet
-    │   ├── 📓 05_DeLTA_E2ESpot_Clean_TwoStage_v5.ipynb     # [Bản thử nghiệm v5] Two-Stage From Scratch, Gaussian NMS
-    │   ├── 📓 04_DeLTA_E2ESpot_Clean_Architecture.ipynb    # [Bản thử nghiệm v4] Clean Architecture, Full GPT-2, Focal Loss
-    │   ├── 📓 03_DeLTA_Lab_E2ESpot_FullGrid_LoRA_Benchmark.ipynb # Thử nghiệm Grid Search LoRA visual adaptation (v3)
-    │   ├── 📓 02_DeLTA_Lab_E2ESpot_Latency_and_Benchmark.ipynb   # Đánh giá độ trễ, FPS và tài nguyên suy luận (v2)
-    │   ├── 📓 01_Feature_Similarity_Analysis_Baidu_vs_E2ESpot.ipynb # Phân tích tương quan Cosine/CKA Baidu vs E2E-Spot (v1)
-    │   └── 📓 E2E_Spot_Feature_Extractor_Kaggle.ipynb      # Notebook trích xuất feature từ video 224p (Zero-Disk)
+    ├── 📁 notebooks/                      # Jupyter Notebooks thực nghiệm & triển khai Kaggle (2x T4)
+    │   ├── 📓 12_GapFill_Baseline_Test_and_VideoDemo.ipynb # [MỚI] Điền khoảng trống 98 trận Test & Render Video Demo (.mp4)
+    │   ├── 📓 11_Final_Full_50Ep_E2ESpot_DVC.ipynb         # [CHÍNH THỨC] Train Full 50 epochs + End-to-End DVC + Latency Benchmark
+    │   ├── 📓 09_NB1_E2ESpot_Baseline_and_BranchA.ipynb    # Baseline B0_full + Nhánh A Action Spotting (9 models)
+    │   ├── 📓 10_NB2_E2ESpot_BranchB_and_CrossDVC.ipynb    # Nhánh B Captioning + Cross-DVC Integration (3x3)
+    │   ├── 📓 00_DeLTA_Lab_E2ESpot_Original_Baseline.ipynb # Mốc đối chứng B0_full
+    │   └── 📓 E2E_Spot_Feature_Extractor_Kaggle.ipynb      # Notebook trích xuất feature chuẩn từ video 224p (Zero-Disk)
     │
     ├── 📁 scripts/                        # Scripts tự động sinh & kiểm tra AST cho Notebooks
-    │   ├── 🐍 build_06_colab_notebook.py  # [SCRIPT V6 COLAB] Tự động biên dịch Notebook v6 Colab
-    │   ├── 🐍 build_06_clean_notebook.py  # [SCRIPT V6 KAGGLE] Tự động biên dịch Notebook v6 Kaggle
-    │   ├── 🐍 build_05_clean_notebook.py  # [SCRIPT V5] Tự động biên dịch & AST test Notebook v5
-    │   └── 🐍 ... (build_04, build_03, build_deltalab, build_label_audit, build_similarity, build_e2espot)
+    │   ├── 🐍 build_gap_fill_baseline_notebook.py # Biên dịch Notebook 12 (Gap-Fill Baseline + Video Demo)
+    │   ├── 🐍 build_final_full_notebook.py        # Biên dịch Notebook 11 (Final Full 50-Epoch + DVC)
+    │   └── 🐍 ... (build_nb1, build_nb2, build_b0, build_deltalab, build_e2espot)
     │
     ├── 📁 spot/                           # Module kiến trúc mạng E2E-Spot (RegNet-Y + GSM + Bi-GRU)
     ├── 📁 e2e-spot-models/                # Checkpoint tiền huấn luyện (soccer_rny002gsm_gru_rgb)
-    ├── 📁 research/                       # Bài báo học thuật (PDF) & tài liệu khảo cứu độc lập
-    └── 📁 result_comparison/              # Kết quả đối chiếu tương quan đặc trưng, độ trễ và các đợt benchmark (v4, v5, v6)
+    ├── 📁 research/                       # Bài báo học thuật (PDF) & nghiên cứu điền khoảng trống (`nghien_cuu_dien_khoang_trong_captioning/`)
+    └── 📁 result_comparison/              # Kết quả đối chiếu tương quan đặc trưng, độ trễ & mô hình `SoccerNet-DeLTA-E2ESpot-Models`
 ```
 
 ---
@@ -111,15 +103,17 @@ SoccerCommentator/
 * **Quy mô:** Thực hiện Greedy Temporal Matching đối chiếu chéo kết quả dự đoán của Baseline và DeLTA Lab trên toàn bộ 98 trận đấu Test Set so với nhãn Ground Truth thực tế.
 * **Đánh giá:** Xuất bản các báo cáo phân tích định lượng (Precision, Recall, F1 ở dung sai 30s & 5s), phân rã theo từng giải đấu châu Âu và từng loại hành động cụ thể.
 
-### 4. Đột Phá Kiến Trúc v4 Clean & Đặc Trưng Thực Thời (DeLTA Lab + E2E-Spot)
-* **Mục tiêu:** Thoát khỏi sự phụ thuộc vào đặc trưng đóng trích xuất sẵn (Baidu Embeddings 8576d) bằng việc tích hợp đặc trưng thời gian thực **E2E-Spot (736d, 2 FPS)**, hướng tới hệ thống bình luận trực tiếp từ stream video thực tế.
-* **Các đột phá và bài học cốt lõi trong phiên bản v4 Clean:**
-  * **Giải quyết tận gốc lỗi lệch nhãn (Data Alignment)**: Xây dựng bảng ánh xạ `CAPTION_EVENT_MAP` bao phủ 100% các icon tag chữ thường trong `Labels-caption.json` (`corner`, `y-card`, `r-card`, `soccer-ball`, `penalty`, `substitution`, `""`), khắc phục hoàn toàn lỗi bỏ sót nhãn âm thầm trong v3 và lỗi case-sensitivity làm sụt Loss về 0.0000.
-  * **Tối ưu hóa Full Video Grid Slicing 30s**: Lát cắt 30s không chồng lấn (`stride=30s = 60 frames`), tạo ra ~50,000 clips tập Train (~780 batches ở batch 64), rút ngắn thời gian huấn luyện từ 8 phút/epoch xuống còn **~50 giây/epoch** trên 2x Tesla T4 GPUs.
-  * **Đầu phân loại Two-Stage MLP Head & Focal Loss**: `Linear(6144, 512) -> LayerNorm -> GELU -> Dropout -> Linear(512, 18)` kết hợp `MultiClassFocalLoss(gamma=2.0, alpha_0=0.25)` triệt tiêu 99% gradient của Background dễ, nâng cao khả năng định vị sự kiện khó.
-  * **Full Finetuned GPT-2 không LoRA**: Nạp 100% trọng số ngôn ngữ từ Baidu `result2` (40.000 câu bình luận). Khối `E2ESpotAdapter` đạt điểm hội tụ tự nhiên ngay từ Epoch 1-2; lưu vết an toàn bằng cơ chế **Best Checkpoint Tracking** kết hợp giải mã **Greedy Decoding (`top_k=1`)** để đạt điểm số BLEU-4, METEOR, CIDEr cao nhất.
-  * **Đo độ trễ thực nghiệm minh bạch ($M_0 \to M_5$)**: Đo đạc chính xác thời gian thực thi từng module trên tập Test, cộng $M_0 = 90.0$s (giới hạn trích xuất vector từ video thô trên 1 trận 90 phút), cho ra tổng độ trễ toàn hệ thống chỉ **~91.5 giây** (~1.5 phút / trận 90 phút).
-* **Tài liệu tham khảo chuyên sâu**: Xem chi tiết tại [TONG_HOP_LOI_V3_V4_VA_BAI_HOC_KINH_NGHIEM.md](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/TONG_HOP_LOI_V3_V4_VA_BAI_HOC_KINH_NGHIEM.md) và [KIENTRUC_LOGIC_DELTALAB_E2ESPOT.md](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/KIENTRUC_LOGIC_DELTALAB_E2ESPOT.md).
+### 4. Thử Nghiệm Tích Hợp DeLTA Lab + E2E-Spot (Các phiên bản đầu v3–v6 & Chuẩn hóa mới)
+
+> [!WARNING]
+> **Cảnh báo tham khảo (v3–v6 là các bản thử nghiệm cũ chứa nhiều lỗi code & logic):**
+> Các phiên bản `v3` đến `v6` (lưu tại [`e2e-spot/docs/archive_v3_v6/`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/archive_v3_v6)) đều chạy trên **feature trích xuất sai** (gắn nhầm GSM tại `conv2` rớt 40.7% trọng số, làm tròn `FPS=2.0` gây trôi 108s cuối hiệp) và tồn tại các **lỗi code/logic nghiêm trọng**:
+> - **v3:** Lệch ánh xạ nhãn âm thầm (`"y-card"`, `"soccer-ball"` bị bỏ qua), mất >80% mẫu dương.
+> - **v4:** Dùng `max_pool1d` gây bùng nổ 152 sự kiện/trận + Mode Collapse 96.7% (chỉ lặp 2 câu).
+> - **v5:** Q-Former 30s làm mờ xung va chạm gây "vách đá NMS" (Recall rơi 53 lần ở $\tau=0.50$) + Mode Collapse 76.8%.
+> - **v6:** Dùng 1 frame đơn lẻ gây Vocabulary Collapse (`Distinct-2 = 1.46%`) và dùng công thức TF-IDF `* 10.0` tự viết gây ảo giác điểm CIDEr (`1.037`).
+>
+> **Không tái sử dụng code/kết quả v3–v6.** Hệ thống chuẩn hiện tại sử dụng feature trích xuất đúng (`conv1`, `25/12 FPS`), tài liệu kiến trúc tại [`e2e-spot/docs/03_captioning_architecture/`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/03_captioning_architecture) và chuỗi notebook [`09_NB1`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/notebooks/09_NB1_E2ESpot_Baseline_and_BranchA.ipynb) $\to$ [`10_NB2`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/notebooks/10_NB2_E2ESpot_BranchB_and_CrossDVC.ipynb) $\to$ [`11_Final_Full_50Ep`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/notebooks/11_Final_Full_50Ep_E2ESpot_DVC.ipynb) $\to$ [`12_GapFill_Baseline_Test_and_VideoDemo`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/notebooks/12_GapFill_Baseline_Test_and_VideoDemo.ipynb). Chi tiết lộ trình đọc xem tại [`HUONG_DAN_DOC_DU_AN.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/HUONG_DAN_DOC_DU_AN.md).
 
 ---
 

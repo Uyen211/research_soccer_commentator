@@ -58,7 +58,12 @@ Mục tiêu: Quét chuỗi `736d` toàn hiệp (`stride = 1`), xuất xác suấ
   * *Bằng chứng:* Tách 15 lớp của `Labels-caption.json` (gồm 62.69% `""` và các lớp phi hành động sân cỏ như `time`, `funfact`) khác với 17 lớp vật lý của SoccerNet-v2 nên có thể cần phép tách phi tuyến mạnh hơn `A1`.
 * **`A3-k5` & `A3-k9` — Local Temporal Conv1D (`k=5` tức ±1.0s; `k=9` tức ±1.9s):**
   * *Cấu tạo:* `LN(736) -> Conv1D(736, 256, kernel_size=k, padding=k//2) -> GELU -> Residual -> Linear(256, 16)`.
-  * *Bằng chứng:* Thực nghiệm V2 chứng minh vận tốc $\Delta(t)$ của E2E-Spot dao động răng cưa ở nhịp `0.48s` (`FWHM = 0.0s`) và `±1.5s Pool` giúp `Linear Probing 3-Action` tăng từ `0.6336` lên `0.6522`. Gom cục bộ `±1s..±2s` khử răng cưa mà không hòa tan đỉnh như `A0`.
+  * *Nguồn gốc chính xác các con số (`0.48s`, `±1.0s`, `±1.9s`):*
+    * Video gốc `25 FPS`, E2E-Spot trích tại `stride = 12` $\implies \text{FPS}_{\text{eff}} = \frac{25}{12} \approx 2.0833\text{ FPS}$ $\implies$ mỗi bước frame cách nhau đúng **$\Delta t = \frac{12}{25} = 0.48\text{ giây}$**.
+    * Kernel `Conv1D` đối xứng kích thước $k$ với `padding = k // 2` nhìn sang mỗi bên tâm `r = (k - 1) // 2` frames:
+      * `k = 5` (`r = 2` frames mỗi bên): bán kính $= 2 \times 0.48\text{s} = 0.96\text{s} \approx \mathbf{\pm 1.0\text{s}}$ (tổng bề rộng `5 × 0.48s = 2.40s`).
+      * `k = 9` (`r = 4` frames mỗi bên): bán kính $= 4 \times 0.48\text{s} = 1.92\text{s} \approx \mathbf{\pm 1.9\text{s}}$ (tổng bề rộng `9 × 0.48s = 4.32s`).
+    * *Lý do chọn cặp `{±1.0s, ±1.9s}` từ thực nghiệm V2:* Vận tốc $\Delta(t)$ của E2E-Spot dao động răng cưa ở nhịp `0.48s` (`FWHM = 0.0s`), và ở NB07 v2 (Stage 5 Linear Probing), phép gộp **`±1.5s Pool`** giúp `3-Action Macro-F1` tăng từ `0.6336` (1 frame) lên `0.6522`. Cặp `k=5` (`±0.96s`) và `k=9` (`±1.92s`) kẹp hai phía quanh ngưỡng `±1.5s` để khử răng cưa mà không làm hòa tan đỉnh như `A0` (`30s`).
 
 ### 2. Hàm mất mát, Bán kính nhãn & Hậu xử lý NMS
 * **Hàm mất mát (`L1` vs `L2`):**
@@ -102,3 +107,34 @@ Bản chất `QFormerVideoPooling` (4 tầng `TransformerDecoder`, `M` queries) 
 * **Prompt & Decoding End-to-End:**
   * Prompt: `C1` (`":"`) vs `C2` (tên nhãn dự đoán từ Nhánh A + Prompt Dropout, train Stage 2 riêng từ Stage 1 để không lệch cấu trúc prefix `FT`).
   * Decoding: `D1` (Greedy `top_k=1` như DeLTA Lab gốc) vs `D2` (Beam Search `k=3` + `repetition_penalty = 1.2`; chỉ bật `no_repeat_ngram_size=3` nếu không làm gãy cụm lặp tự nhiên `[PLAYER] ([TEAM])`).
+
+---
+
+## V. ĐÁNH GIÁ ĐỘC LẬP VS TỔNG QUAN, TỐI ƯU HUẤN LUYỆN & INPUT / OUTPUT
+
+### 1. Đánh giá độc lập (Isolated Factor) vs Đánh giá tổng quan (Holistic End-to-End)
+* **Đánh giá độc lập từng mảnh ghép (*Ceteris Paribus* — cố định các yếu tố khác):**
+  * **Nhánh A (`09_NB1`):**
+    * `1A.1` cô lập thuần kiến trúc (`A1` vs `A2` vs `A3-k5` vs `A3-k9` trên cùng `L1_WCE + R1`).
+    * `1A.2` cô lập bán kính nhãn (`R1` vs `R0` trên `Top-1 arch + L1_WCE`) và đối chứng `L2_Focal` trên `Top-2 arch` *(lưu ý: `L2_Focal` tăng `LR` lên `8e-4` nên khi so `L1` vs `L2` cần ghi nhận khác biệt `LR`)*.
+    * `1A.3` cô lập `(LR, WD)` và quét lưới hậu xử lý NMS (`4 × 17` điểm) trên từng model tốt nhất.
+  * **Nhánh B (`10_NB2`):**
+    * `2B.1a` lập bảng **2×2 đầy đủ** cho `V1/V2 × G1/G2` (trên `P2, T=30s, M=8`) $\implies$ đo được tác động riêng của `V` (`ΔV`) và `G` (`ΔG`) *(lưu ý: `B0_full` dùng `Absolute PE`, còn `2B1_1..3` dùng `Relative Time PE`)*.
+    * `2B.1b` cô lập `P1 vs P2 vs P3` tại `V_best`; `2B.2a` cô lập `T ∈ {16, 20, 24, 30}s` tại `(V*, P*, G*, M=8)`; `2B.2b` cô lập `M ∈ {4, 8, 16}` tại `T*`; `2B.3` cô lập `HP1 (ls=0.05)` vs `HP2 (ls=0.10)`.
+    * **Giới hạn của đánh giá độc lập theo phễu cuốn chiếu:** Để tránh bùng nổ số model, hệ thống không chạy full-grid `V × P3` hay `T × M` toàn phần; đồng thời `C1 vs C2` chỉ kiểm tra trên `B_top1`, còn `D1 vs D2` chỉ kiểm tra ở Bước 3 (không chạy `D2` trong Đợt `2B.1–2B.3`).
+* **Đánh giá tổng quan (Holistic Integration):**
+  * Tiến hành ở **Bước 3 (`10_NB2` Cell 11)** bằng ma trận ghép chéo **`Top-3 Nhánh A × {B_top1..3 (C1), B_top1_C2 (C2)} × {D1, D2}` = 24 cấu hình End-to-End DVC** trên `98` trận Test, phản ánh tương tác thực giữa độ chính xác định vị của Nhánh A và chất lượng diễn đạt của Nhánh B.
+
+### 2. Input, Tối ưu Thời gian Huấn luyện, Early Stopping & Output
+* **Input:** Chuỗi E2E-Spot `.npy` (`[T_half, 736]`, `float16`, `25/12 FPS`) nạp qua `LRUFeatureMmapPool(max_open=1024)` (`mmap_mode='r'`, `num_workers=0`, `pin_memory=True`).
+  * `09_NB1` (Train): chunk `256` frames liên tiếp (`~123s`, `BS=64`); (Test): full hiệp theo chunk `1024` frames gối đầu `16` frames.
+  * `10_NB2` (Stage 1 & 2): lát cắt đối xứng `L_T = int(round(T_sec * 25/12))` (`33f/16s`, `42f/20s`, `50f/24s`, `63f/30s`, `edge` pad); `P3` dùng `TEXT_EMBED_MAP` (`all-MiniLM-L6-v2` 384d `fp16`) pre-compute 1 lần (<5s).
+* **Tối ưu thời gian trên Kaggle `2× Tesla T4`:** `BalancedLossDataParallel` + `AMP fp16` khi train; `ThreadPoolExecutor(2)` song song 2 GPU khi sinh caption Test; Stage 1 cache `S1_{V}_{P}_T{T}_M{M}` dùng lại giữa các đợt; lưới NMS `4 × 17` lọc nhanh bằng `F1@30s` trên CPU (~2s) trước khi chấm `a_mAP` Top-8; `Auto-Resume` & `Auto-Skip` theo từng epoch trên HF Hub (`CommitOperationCopy` tạo `best.pth.tar` 0 MB băng thông).
+* **Early Stopping:**
+  * `00_B0` (chuẩn DeLTA gốc): Stage 1 theo `Val Loss` (`patience=5`); Stage 2 theo `Val Loss` (`patience=6`); Stage 3 theo `Val a_mAP` (`patience=6`).
+  * `09_NB1` (Nhánh A): `max_epochs=20, patience=4` theo `Test (a_mAP + 0.25 * F1@30s)` (sau khi dừng chấm thêm `Valid`).
+  * `10_NB2` (Nhánh B): `G1 max 15 ep` / `G2 (4 ep Pha 2A + max 15 ep Pha 2B)`, `patience=4` theo `Oracle Composite = CIDEr + 0.5*METEOR + 0.5*Bleu_4` (chỉ phạt nếu sụp nặng `Distinct_2 < 0.005` hoặc `Max_Rep_Rate > 0.35`, lọc `Distinct_2 >= 0.015` khi chốt `TOP3_B`).
+* **Output & Chỉ số đánh giá:**
+  * Nhánh A: `a_mAP`, `a_mAP_30`, `a_mAP_tight`, `F1@30s`, `F1@5s`, `spots/game`, và file `results_spotting_test.zip`.
+  * Nhánh B (Oracle GT): `CIDEr`, `METEOR`, `Bleu_1/4`, `ROUGE_L`, `Distinct_1/2`, `Max_Rep_Rate`.
+  * End-to-End DVC: `SODA_c`, `CIDEr@30`, `METEOR@30`, `Bleu_4@30`, `ROUGE_L@30`, `Precision`, `Recall`, `Distinct_1/2`, `Max_Rep_Rate`, và `results_dense_captioning_test.zip`.

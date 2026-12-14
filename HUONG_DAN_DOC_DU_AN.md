@@ -68,15 +68,37 @@ Trước khi xem code cải tiến, cần hiểu **Baidu feature** và **E2E-Spo
 
 ---
 
-### Chặng 4: Đọc Luồng Suy Luận & Kế Hoạch Thực Nghiệm Kiến Trúc Captioning (20 phút)
-Sau khi hiểu hết dữ liệu và bài toán, đây là **2 tài liệu trọng tâm hiện tại** trình bày các phương án kiến trúc đang cân nhắc và kế hoạch thực nghiệm để chứng minh trước khi chốt mô hình:
-* Đọc [`LUONG_SUY_LUAN_VA_THU_NGHIEM_KIEN_TRUC_E2ESPOT.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/03_captioning_architecture/LUONG_SUY_LUAN_VA_THU_NGHIEM_KIEN_TRUC_E2ESPOT.md) — Kẻ bảng đối chiếu mã nguồn gốc DeLTA Lab với E2E-Spot, liệt kê toàn bộ các phương án đang phân vân ở Nhánh A & Nhánh B kèm lý do đề xuất.
-* Đọc [`KE_HOACH_THUC_NGHIEM_CHUNG_MINH_KIEN_TRUC_E2ESPOT.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/03_captioning_architecture/KE_HOACH_THUC_NGHIEM_CHUNG_MINH_KIEN_TRUC_E2ESPOT.md) — Phân loại thí nghiệm **Loại 1** (chứng minh khi triển khai trên Val) vs. **Loại 2** (chứng minh trước khi train pipeline cuối) kèm ma trận kiểm tra tương tác chéo giữa các phương án.
+### Chặng 4: Đọc Luồng Suy Luận, Kết Quả Final 50-Ep & Pipeline Điền Khoảng Trống (25 phút)
+Sau khi hiểu hết dữ liệu và bài toán, đây là các **tài liệu trọng tâm hiện tại** từ thiết kế kiến trúc, đánh giá bản train chính thức `50` epochs đến giải pháp điền khoảng trống bình luận:
+* Đọc [`LUONG_SUY_LUAN_VA_THU_NGHIEM_KIEN_TRUC_E2ESPOT.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/03_captioning_architecture/LUONG_SUY_LUAN_VA_THU_NGHIEM_KIEN_TRUC_E2ESPOT.md) & [`KET_LUAN_THUC_NGHIEM_VA_CHOT_MO_HINH_E2ESPOT.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/03_captioning_architecture/KET_LUAN_THUC_NGHIEM_VA_CHOT_MO_HINH_E2ESPOT.md) — Kẻ bảng đối chiếu mã nguồn gốc DeLTA Lab với E2E-Spot, phân tích thực nghiệm NB09–NB10 và chốt kiến trúc `A3_k9` + `V2 + QFormer(M=16, P3) + GPT-2`.
+* Đọc [`NHAN_XET_FULL_DVC_E2E_V1.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/03_captioning_architecture/NHAN_XET_FULL_DVC_E2E_V1.md) — Phân tích chi tiết kết quả chính thức `final-full-50ep` (`Final_A` & `Final_A × branch_b_c2 × D2`), đối chiếu với DeLTA Lab gốc & Ground Truth, phân tích lỗi mode collapse và learning rate.
+* Đọc [`BAO_CAO_PHAN_TICH_SO_SANH_DIEN_KHOANG_TRONG.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/research/nghien_cuu_dien_khoang_trong_captioning/BAO_CAO_PHAN_TICH_SO_SANH_DIEN_KHOANG_TRONG.md) — Thống kê khoảng trống thời gian giữa các bình luận (GT & 98 trận Test) và so sánh 10 bài báo khoa học về điền khoảng trống.
+* Đọc [`PIPELINE_BASELINE_DIEN_KHOANG_TRONG_V1.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/03_captioning_architecture/PIPELINE_BASELINE_DIEN_KHOANG_TRONG_V1.md) & [`KE_HOACH_NOTEBOOK_GAP_FILL_BASELINE_VA_DEMO_KAGGLE.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/03_captioning_architecture/KE_HOACH_NOTEBOOK_GAP_FILL_BASELINE_VA_DEMO_KAGGLE.md) — Thiết kế cơ chế **Pause-Aware (padding 2 phía `2.14s`)** không cần train lại (`SPEAK_RATE_WPS = 3.0`) và kế hoạch dựng video demo `.mp4` có phụ đề + TTS.
 
 ---
 
 ### Chặng 5: Thư mục lưu trữ cũ (`archive_v3_v6/`) — Đọc có chọn lọc
 > [!WARNING]
-> Toàn bộ các phiên bản **v3 đến v6** trong [`e2e-spot/docs/archive_v3_v6/`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/archive_v3_v6) được thực nghiệm trên **bộ E2E-Spot feature cũ bị trích xuất sai** (rớt 40,7% trọng số do gắn nhầm `conv2`, lệch 108 giây cuối hiệp do làm tròn `FPS = 2.0`).
+> Toàn bộ các phiên bản **v3 đến v6** trong [`e2e-spot/docs/archive_v3_v6/`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/archive_v3_v6) được thực nghiệm trên **bộ E2E-Spot feature cũ bị trích xuất sai** (rớt 40,7% trọng số do gắn nhầm `conv2`, lệch 108 giây cuối hiệp do làm tròn `FPS = 2.0`) **và chứa nhiều lỗi code/logic nghiêm trọng**:
+> - **v3:** Ánh xạ sai tên nhãn (`"y-card"`, `"soccer-ball"` bị drop âm thầm), mất >80% mẫu dương.
+> - **v4:** Dùng `max_pool1d` thay Greedy NMS gây bùng nổ 152 events/trận + Mode Collapse 96.7%.
+> - **v5:** Q-Former 30s làm mờ xung va chạm gây "vách đá NMS" (Recall sập 53 lần ở $\tau=0.50$) + Mode Collapse 76.8%.
+> - **v6:** Single-frame gây Vocabulary Collapse (`Distinct-2 = 1.46%`) và đo CIDEr bằng TF-IDF `* 10.0` tự chế (không phải `pycocoevalcap`/`nlg-eval`).
 
-* Chỉ nên đọc lướt [`TONG_QUAN_KIEN_TRUC_VA_THAT_BAI_V3_V4_V5_V6.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/archive_v3_v6/TONG_QUAN_KIEN_TRUC_VA_THAT_BAI_V3_V4_V5_V6.md) để rút kinh nghiệm về kỹ thuật lập trình (lỗi ánh xạ nhãn, lỗi `max_pool1d` vs Greedy NMS, lỗi đo CIDEr không chuẩn), **tuyệt đối không dùng điểm số của v3–v6 để đánh giá năng lực của bộ E2E-Spot chuẩn hiện tại**.
+* Chỉ nên đọc lướt [`TONG_QUAN_KIEN_TRUC_VA_THAT_BAI_V3_V4_V5_V6.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/archive_v3_v6/TONG_QUAN_KIEN_TRUC_VA_THAT_BAI_V3_V4_V5_V6.md) để tránh lặp lại các lỗi trên, **tuyệt đối không tái sử dụng code hay dùng điểm số của v3–v6 để đánh giá năng lực của bộ E2E-Spot chuẩn hiện tại**.
+
+
+---
+
+### Chặng 6: Chạy Thực Nghiệm & Theo Dõi Kết Quả (Notebooks 00, 09–12 & GitHub Sync)
+Để chạy lại hoặc tiếp tục huấn luyện toàn bộ pipeline E2E-Spot trên **Kaggle 2x Tesla T4** (hoặc Colab):
+
+1. **Chuẩn bị Secret:** Gắn `GITHUB_TOKEN` (Personal Access Token có quyền `repo`) và `HF_TOKEN` vào Kaggle/Colab Secrets để đồng bộ tự động với `Uyen211/SoccerNet-DeLTA-E2ESpot-Models` (xem chi tiết tại Mục 5 của [`KAGGLE_PIPELINE_REPORT.md`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/KAGGLE_PIPELINE_REPORT.md)).
+2. **Thứ tự chạy Notebooks:**
+   - [`00_DeLTA_Lab_E2ESpot_Original_Baseline.ipynb`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/notebooks/00_DeLTA_Lab_E2ESpot_Original_Baseline.ipynb): Chạy mốc đối chứng `B0_full` (đã hoàn tất và lưu tại `step0_b0_full`).
+   - [`09_NB1_E2ESpot_Baseline_and_BranchA.ipynb`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/notebooks/09_NB1_E2ESpot_Baseline_and_BranchA.ipynb): Huấn luyện 9 mô hình Nhánh A (Action Spotting), quét lưới NMS trên 92 trận Valid và xuất bản `Top-3 Proposals`.
+   - [`10_NB2_E2ESpot_BranchB_and_CrossDVC.ipynb`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/notebooks/10_NB2_E2ESpot_BranchB_and_CrossDVC.ipynb): Huấn luyện 15 mô hình Nhánh B (Captioning) + `B_top1_C2` và đánh giá ghép chéo **3×3 End-to-End DVC**.
+   - [`11_Final_Full_50Ep_E2ESpot_DVC.ipynb`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/notebooks/11_Final_Full_50Ep_E2ESpot_DVC.ipynb): Huấn luyện chính thức `50` epochs cho cấu hình tốt nhất (`Final_A_A3k9` + `Stage1_P3` + `Final_B_C1/C2`), chấm DVC & đo độ trễ trên 98 trận Test (Release `final-full-50ep`).
+   - [`12_GapFill_Baseline_Test_and_VideoDemo.ipynb`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/notebooks/12_GapFill_Baseline_Test_and_VideoDemo.ipynb): Tái sử dụng kết quả `final-full-50ep` để điền khoảng trống trên toàn bộ 98 trận Test (`Cross-Game Wave-Batched`) và dựng Video Demo `.mp4` có giọng đọc `edge-tts` + phụ đề phân biệt `[EVENT - <LABEL>]` vs `[BO SUNG]` (Release `gap-fill-baseline-v1`).
+3. **Build lại Notebook sau khi sửa code:** Không sửa trực tiếp file `.ipynb`; hãy sửa trong các script tương ứng như [`build_final_full_notebook.py`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/scripts/build_final_full_notebook.py) hoặc [`build_gap_fill_baseline_notebook.py`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/scripts/build_gap_fill_baseline_notebook.py) rồi chạy lại script để tự động sinh `.ipynb` và kiểm tra AST.
+4. **Nhật ký cập nhật mới nhất:** Xem tại [`e2e-spot/docs/04_activity_logs/`](file:///d:/Projects_Code/AI_Projects/VNU-Lab/SoccerCommentator/e2e-spot/docs/04_activity_logs) để nắm các lần sửa lỗi, tối ưu và thay đổi gần nhất.
