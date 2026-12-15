@@ -185,3 +185,39 @@ Hiện tại đã chạy xong **3 / 24** tổ hợp trong `combinations/`:
 ### Khuyến nghị bước tiếp theo
 1. **Kết luận mô hình tốt nhất từng nhánh đã hoàn toàn chắc chắn:** Nhánh A là **`1A1_A3k9_conv1d_L1_R1`**, Nhánh B là **`2B2_V2_P3_G1_T30_M16`** (và phiên bản có Event Prompt **`B_top1_C2`**).
 2. **Nên chạy bổ sung tối thiểu 1 cặp (`~40 phút`):** Chạy **`A_top1 × B_top1_C2`** với cả `D1` và `D2` để kiểm chứng xem `B_top1_C2` (vốn đạt `0.5110` ở Oracle GT) khi nhận nhãn dự đoán từ `A_top1` có đạt đỉnh End-to-End DVC mới vượt qua mốc DeLTA Lab Baidu (`CIDEr = 0.495`, `METEOR = 0.259`) hay không.
+
+---
+
+## VI. PHÂN TÍCH CHUYÊN SÂU: TỪ ĐẶC TRƯNG KHAI PHÁ (`NB07/08`) ĐẾN KẾT QUẢ THỰC NGHIỆM (`NB09–NB11`) & GÓC NHÌN MỚI
+
+Phần này đối chiếu trực tiếp giữa những gì đã khai phá ở tầng đặc trưng ([`05_bao_cao_thuc_nghiem_v2_nb07_nb08.md`](../../03_feature_analysis/03_reports_and_findings/05_bao_cao_thuc_nghiem_v2_nb07_nb08.md)) với kết quả thực nghiệm model thực tế ([`step0`](../../../03_experiments_and_results/05_models_and_dvc_evals/step0_b0_full), [`step1`](../../../03_experiments_and_results/05_models_and_dvc_evals/step1_branch_a_spotting), [`step2`](../../../03_experiments_and_results/05_models_and_dvc_evals/step2_branch_b_captioning), [`step3`](../../../03_experiments_and_results/05_models_and_dvc_evals/step3_cross_dvc_3x3), [`final_full_50ep`](../../../03_experiments_and_results/05_models_and_dvc_evals/final_full_50ep)) để rút ra luồng logic thực sự và những giới hạn cần thay đổi góc nhìn.
+
+### 1. Những điểm kết quả thực nghiệm KHỚP với dự đoán từ khai phá đặc trưng
+1. **Nhánh A `A3_k9` (`±1.92s`) thắng cả `A1/A2` (`0.48s`) lẫn `A0` (`30s`):**
+   * *Liên kết khai phá:* `NB08 v2` phát hiện đường vận tốc $\Delta(t)$ của E2E-Spot dao động răng cưa mạnh theo nhịp `0.48s` (`FWHM = 0.0s`), còn `NB07 v2` chứng minh `±1.5s Pool` giúp `3-Action Macro-F1` tăng từ `0.6336` lên `0.6522`.
+   * *Kết quả thực nghiệm:* Gộp `30s` như `A0` (`a_mAP = 0.1648`) làm mờ đỉnh; nhìn 1 frame `0.48s` như `A1/A2` (`0.1877–0.1890`) bị nhiễu răng cưa; `A3_k9` (`kernel=9` = `±1.92s` kẹp sát vùng `±1.5s`) đạt đỉnh `Val a_mAP = 0.2314`, `Test a_mAP = 0.2011`, `Test F1@30s = 0.5320`.
+2. **Bỏ Stage 1 (`P1`) sập Mode Collapse, còn `V2 + P3 (15-cls + ITC)` giải phóng đa dạng từ vựng:**
+   * *Liên kết khai phá:* `NB07 v2` chỉ ra E2E-Spot có `Eff Ratio = 58.59%` (gấp 4× Baidu, thông tin đan xen phi tuyến trong Bi-GRU) nhưng `Global CKA = 0.3510` (`high_impact = 0.2936`), nghĩa là hình học lệch xa không gian ngữ nghĩa ngôn ngữ.
+   * *Kết quả thực nghiệm:* Khi giữ nguyên cách train của DeLTA Lab (`B0_full`, `Distinct_2 = 0.0050`) hoặc bỏ Stage 1 (`2B1_4_V2_P1_G1`, `Distinct_2 = 0.0084`, `Max_Rep = 12.84%`), GPT-2 bỏ qua visual prefix và rơi vào Mode Collapse. Khi thay bằng `Adapter V2` + `Stage 1 P3 (15-cls + ITC)` kéo visual tokens về không gian câu bình luận (`all-MiniLM-L6-v2`), `Distinct_2` tăng lên `0.0169–0.0178` (`B_top3` đạt `1,207` unique captions) và `Oracle Test CIDEr` tăng lên `0.3642–0.3722`.
+
+### 2. Những điểm MÂU THUẪN / BẤT NGỜ & Giải mã Luồng Logic Thực sự
+1. **Mâu thuẫn 1 — `NB08 v2` chọn `T* = 20s` (`0.7363`), nhưng trong `10_NB2` (`2B2`) thì `T = 20s, M = 8` lại tụt thấp nhất (`Test CIDEr = 0.3387`), còn `T = 30s, M = 16` thắng (`Val CIDEr = 0.3769`):**
+   * *Tại sao vênh nhau?* `NB08 v2` dùng phép gộp **`[Mean Pool; Max Pool]`** đưa vào **Logistic Regression** cho bài toán phân loại 3 nhóm hành động (`346` mẫu). Với `Mean+Max`, mọi frame đều có trọng số ngang nhau nên `10s` rìa ngoài ở `30s` làm loãng vector (`0.7363 -> 0.7022`). Ngược lại, `Q-Former` (`4` tầng Cross-Attention + `RelativeTimePositionalEncoding`) **chủ động chọn lọc frame trọng tâm** qua `M = 16` queries mà không bị loãng tuyến tính như `Mean Pool`. Đồng thời `temporal_cka_30s` trong `NB07 v2` đạt đỉnh ở **`+5s..+9s`** (`0.411–0.437`), và câu bình luận tiếng Anh thường mô tả cả diễn biến dẫn nhập lẫn kết quả (nên cần cửa sổ `30s` kèm nhiều query `M=16` để tách các pha).
+2. **Mâu thuẫn 2 — Giả thuyết `G2` (đóng băng GPT-2 trước) không thắng `G1` (mở khóa 1 pha) khi đã có Stage 1:**
+   * Ban đầu lo ngại `CKA = 0.3510` sẽ khiến `G1` gây Mode Collapse. Nhưng thực tế khi đã có `Stage 1 (P2/P3)` căn chỉnh `Adapter + Q-Former` từ trước, `G1` (`lr = 5e-5` cả 2 nhánh) đạt `best_val_loss = 0.355` và `Val CIDEr` cao hơn `G2` (`0.3438` vs `0.3273` ở `P2`; `0.3656` vs `0.3411` ở `P3`). Tuy nhiên `G2` giữ `Unique_Captions` cao nhất (`1,207` câu ở `B_top3`), cho thấy đóng băng GPT-2 giúp bảo toàn đa dạng câu nhưng làm chậm hội tụ loss.
+3. **Mâu thuẫn 3 — `L2_Focal` (`1A2_A3_k9_L2_R1`) đạt đỉnh `Test a_mAP = 0.2201` nhưng lại thua `L1_WCE` ở `F1@30s` (`0.4851` vs `0.5320`):**
+   * `a_mAP` đo thứ hạng xác suất trên mọi ngưỡng, còn `F1@30s` phụ thuộc hiệu chuẩn xác suất tại 1 ngưỡng cắt duy nhất. `Focal Loss` cải thiện thứ hạng các lớp hiếm (`a_mAP` cao nhất), nhưng làm lệch phân phối độ tự tin và đẩy mật độ lên `127.5` spots/trận (làm giảm Precision tại ngưỡng cắt).
+4. **Mâu thuẫn 4 — `2B3` tăng `lr_vis` (`1e-4 / 2e-4`) + `label_smoothing` (`0.05 / 0.10`) làm `CIDEr` tăng (`Test 0.3813`) nhưng đánh sập `Distinct-2` (`0.0106–0.0115 < 0.015`):**
+   * Tăng `lr_vis` quá mạnh sau `Stage 1 P3` phá vỡ căn chỉnh ngữ nghĩa tinh tế đã học ở Stage 1, cộng thêm `label_smoothing` khiến GPT-2 ưa chuộng các mẫu câu phổ biến có xác suất N-gram an toàn để ăn điểm `CIDEr` nhưng lặp cấu trúc câu.
+
+### 3. Điểm Mù Cốt Lõi & Đề Xuất Góc Nhìn Mới (Cho Hướng Nghiên Cứu Tiếp Theo)
+Từ chuỗi dữ liệu từ `NB07 v2` $\to$ `NB11` nổi lên **3 giới hạn mang tính hệ thống của góc nhìn hiện tại** (đóng băng feature `E2E-Spot` + tách rời 2 nhánh):
+1. **Bất đồng bộ mục tiêu tiền huấn luyện (`SoccerNet-v2` vs `SoccerNet-Caption`):**
+   * Trong `NB07 v2`, `PBR` quanh $t^*$ chỉ đạt **`1.054` (E2E)** và **`1.049` (Baidu)** — cực kỳ phẳng! Lý do là `E2E-Spot` được huấn luyện và đóng băng trên *SoccerNet-v2* (khoảnh khắc bóng chạm chân), trong khi nhãn `SoccerNet-Caption` gắn theo **lúc BLV nói** (có độ trễ vài giây và chứa các lớp phi thị giác như `time`, `funfact`, `attendance` vốn đạt `0.0%` ở `Final_A`). Điều này giải thích vì sao dù `E2E-Spot` từng đạt `66.73% Tight mAP` trên *SoccerNet-v2*, khi đóng băng chuyển sang *SoccerNet-Caption* thì `F1@5s` kẹt quanh `15.6%–16.4%`.
+   * 👉 **Góc nhìn mới 1:** Không đóng băng hoàn toàn `E2E-Spot`, mà mở khóa fine-tune / chèn **LoRA vào `Bi-GRU` và `RegNet-Y + GSM`** trực tiếp trên mục tiêu của `SoccerNet-Caption` (giải quyết tận gốc sự nhạy cảm ngắn hạn `0.48s` thay vì chỉ vá ở head `A3_k9`).
+2. **Bẫy lan truyền lỗi ở thiết kế tách rời (`Final_A` $\to$ `Event Prompt C2`):**
+   * `C2` nâng `Oracle CIDEr` lên `0.5110`, nhưng khi nhận nhãn dự đoán từ `Final_A` (`Prec@30s = 46.55%`, đúng nhãn `76.88%`) ở `final_full_50ep`, `CIDEr@30` rớt mạnh xuống `0.3485` — vì một nhãn sai (`whistle` $\to$ `substitution`) ép GPT-2 bịa sai hoàn toàn bối cảnh.
+   * 👉 **Góc nhìn mới 2:** Thay vì truyền **chuỗi nhãn cứng (`argmax` string)**, truyền **soft probability / continuous event embedding** từ Nhánh A (hoặc huấn luyện đồng thời Spotting + Captioning trên cùng bộ visual tokens) để GPT-2 biết mức độ bất định của Nhánh A.
+3. **Giới hạn của cửa sổ cô lập `30s` & khoảng trống bình luận (`60s–250s`):**
+   * Cả `NB09–NB11` đều xử lý từng cửa sổ `30s` độc lập không có trí nhớ về các câu đã nói trước đó (dẫn đến lỗi lặp 2 câu liền kề `5.21%` và lỗi nhầm hiệp đấu).
+   * 👉 **Góc nhìn mới 3:** Kết hợp bộ nhớ ngữ cảnh dài hạn (**Match-Aware Visual & Dialogue Memory**) và dữ liệu bình luận tự nhiên dày hơn (`SoccerNet-Echoes`) cho các pha bóng sống và khoảng lặng, phát triển tiếp từ nền tảng Zero-Retrain [`PIPELINE_BASELINE_DIEN_KHOANG_TRONG_V1.md`](../01_reasoning_and_logic_plans/PIPELINE_BASELINE_DIEN_KHOANG_TRONG_V1.md).
