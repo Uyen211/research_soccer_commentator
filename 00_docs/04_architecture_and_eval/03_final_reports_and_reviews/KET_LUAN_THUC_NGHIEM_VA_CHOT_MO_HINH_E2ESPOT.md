@@ -190,34 +190,80 @@ Hiện tại đã chạy xong **3 / 24** tổ hợp trong `combinations/`:
 
 ## VI. PHÂN TÍCH CHUYÊN SÂU: TỪ ĐẶC TRƯNG KHAI PHÁ (`NB07/08`) ĐẾN KẾT QUẢ THỰC NGHIỆM (`NB09–NB11`) & GÓC NHÌN MỚI
 
-Phần này đối chiếu trực tiếp giữa những gì đã khai phá ở tầng đặc trưng ([`05_bao_cao_thuc_nghiem_v2_nb07_nb08.md`](../../03_feature_analysis/03_reports_and_findings/05_bao_cao_thuc_nghiem_v2_nb07_nb08.md)) với kết quả thực nghiệm model thực tế ([`step0`](../../../03_experiments_and_results/05_models_and_dvc_evals/step0_b0_full), [`step1`](../../../03_experiments_and_results/05_models_and_dvc_evals/step1_branch_a_spotting), [`step2`](../../../03_experiments_and_results/05_models_and_dvc_evals/step2_branch_b_captioning), [`step3`](../../../03_experiments_and_results/05_models_and_dvc_evals/step3_cross_dvc_3x3), [`final_full_50ep`](../../../03_experiments_and_results/05_models_and_dvc_evals/final_full_50ep)) để rút ra luồng logic thực sự và những giới hạn cần thay đổi góc nhìn.
+Mục tiêu của phần này là trả lời câu hỏi cốt lõi: **Từ những tính chất mà ta đã đo được của vector E2E-Spot (`NB07 v2` & `NB08 v2`), tại sao khi lắp vào các mô hình thật (`B0`, `NB09`, `NB10`, `NB11`) lại cho ra những kết quả như vậy?** Chỗ nào khớp với suy luận ban đầu, chỗ nào đi ngược dự đoán, và toàn bộ chuỗi dữ liệu đó đang chỉ ra **góc nhìn mới nào** cho bước tiếp theo?
 
-### 1. Những điểm kết quả thực nghiệm KHỚP với dự đoán từ khai phá đặc trưng
-1. **Nhánh A `A3_k9` (`±1.92s`) thắng cả `A1/A2` (`0.48s`) lẫn `A0` (`30s`):**
-   * *Liên kết khai phá:* `NB08 v2` phát hiện đường vận tốc $\Delta(t)$ của E2E-Spot dao động răng cưa mạnh theo nhịp `0.48s` (`FWHM = 0.0s`), còn `NB07 v2` chứng minh `±1.5s Pool` giúp `3-Action Macro-F1` tăng từ `0.6336` lên `0.6522`.
-   * *Kết quả thực nghiệm:* Gộp `30s` như `A0` (`a_mAP = 0.1648`) làm mờ đỉnh; nhìn 1 frame `0.48s` như `A1/A2` (`0.1877–0.1890`) bị nhiễu răng cưa; `A3_k9` (`kernel=9` = `±1.92s` kẹp sát vùng `±1.5s`) đạt đỉnh `Val a_mAP = 0.2314`, `Test a_mAP = 0.2011`, `Test F1@30s = 0.5320`.
-2. **Bỏ Stage 1 (`P1`) sập Mode Collapse, còn `V2 + P3 (15-cls + ITC)` giải phóng đa dạng từ vựng:**
-   * *Liên kết khai phá:* `NB07 v2` chỉ ra E2E-Spot có `Eff Ratio = 58.59%` (gấp 4× Baidu, thông tin đan xen phi tuyến trong Bi-GRU) nhưng `Global CKA = 0.3510` (`high_impact = 0.2936`), nghĩa là hình học lệch xa không gian ngữ nghĩa ngôn ngữ.
-   * *Kết quả thực nghiệm:* Khi giữ nguyên cách train của DeLTA Lab (`B0_full`, `Distinct_2 = 0.0050`) hoặc bỏ Stage 1 (`2B1_4_V2_P1_G1`, `Distinct_2 = 0.0084`, `Max_Rep = 12.84%`), GPT-2 bỏ qua visual prefix và rơi vào Mode Collapse. Khi thay bằng `Adapter V2` + `Stage 1 P3 (15-cls + ITC)` kéo visual tokens về không gian câu bình luận (`all-MiniLM-L6-v2`), `Distinct_2` tăng lên `0.0169–0.0178` (`B_top3` đạt `1,207` unique captions) và `Oracle Test CIDEr` tăng lên `0.3642–0.3722`.
+---
 
-### 2. Những điểm MÂU THUẪN / BẤT NGỜ & Giải mã Luồng Logic Thực sự
-1. **Mâu thuẫn 1 — `NB08 v2` chọn `T* = 20s` (`0.7363`), nhưng trong `10_NB2` (`2B2`) thì `T = 20s, M = 8` lại tụt thấp nhất (`Test CIDEr = 0.3387`), còn `T = 30s, M = 16` thắng (`Val CIDEr = 0.3769`):**
-   * *Tại sao vênh nhau?* `NB08 v2` dùng phép gộp **`[Mean Pool; Max Pool]`** đưa vào **Logistic Regression** cho bài toán phân loại 3 nhóm hành động (`346` mẫu). Với `Mean+Max`, mọi frame đều có trọng số ngang nhau nên `10s` rìa ngoài ở `30s` làm loãng vector (`0.7363 -> 0.7022`). Ngược lại, `Q-Former` (`4` tầng Cross-Attention + `RelativeTimePositionalEncoding`) **chủ động chọn lọc frame trọng tâm** qua `M = 16` queries mà không bị loãng tuyến tính như `Mean Pool`. Đồng thời `temporal_cka_30s` trong `NB07 v2` đạt đỉnh ở **`+5s..+9s`** (`0.411–0.437`), và câu bình luận tiếng Anh thường mô tả cả diễn biến dẫn nhập lẫn kết quả (nên cần cửa sổ `30s` kèm nhiều query `M=16` để tách các pha).
-2. **Mâu thuẫn 2 — Giả thuyết `G2` (đóng băng GPT-2 trước) không thắng `G1` (mở khóa 1 pha) khi đã có Stage 1:**
-   * Ban đầu lo ngại `CKA = 0.3510` sẽ khiến `G1` gây Mode Collapse. Nhưng thực tế khi đã có `Stage 1 (P2/P3)` căn chỉnh `Adapter + Q-Former` từ trước, `G1` (`lr = 5e-5` cả 2 nhánh) đạt `best_val_loss = 0.355` và `Val CIDEr` cao hơn `G2` (`0.3438` vs `0.3273` ở `P2`; `0.3656` vs `0.3411` ở `P3`). Tuy nhiên `G2` giữ `Unique_Captions` cao nhất (`1,207` câu ở `B_top3`), cho thấy đóng băng GPT-2 giúp bảo toàn đa dạng câu nhưng làm chậm hội tụ loss.
-3. **Mâu thuẫn 3 — `L2_Focal` (`1A2_A3_k9_L2_R1`) đạt đỉnh `Test a_mAP = 0.2201` nhưng lại thua `L1_WCE` ở `F1@30s` (`0.4851` vs `0.5320`):**
-   * `a_mAP` đo thứ hạng xác suất trên mọi ngưỡng, còn `F1@30s` phụ thuộc hiệu chuẩn xác suất tại 1 ngưỡng cắt duy nhất. `Focal Loss` cải thiện thứ hạng các lớp hiếm (`a_mAP` cao nhất), nhưng làm lệch phân phối độ tự tin và đẩy mật độ lên `127.5` spots/trận (làm giảm Precision tại ngưỡng cắt).
-4. **Mâu thuẫn 4 — `2B3` tăng `lr_vis` (`1e-4 / 2e-4`) + `label_smoothing` (`0.05 / 0.10`) làm `CIDEr` tăng (`Test 0.3813`) nhưng đánh sập `Distinct-2` (`0.0106–0.0115 < 0.015`):**
-   * Tăng `lr_vis` quá mạnh sau `Stage 1 P3` phá vỡ căn chỉnh ngữ nghĩa tinh tế đã học ở Stage 1, cộng thêm `label_smoothing` khiến GPT-2 ưa chuộng các mẫu câu phổ biến có xác suất N-gram an toàn để ăn điểm `CIDEr` nhưng lặp cấu trúc câu.
+### 1. Những điểm kết quả thực nghiệm KHỚP ĐÚNG với tính chất đã khai phá
 
-### 3. Điểm Mù Cốt Lõi & Đề Xuất Góc Nhìn Mới (Cho Hướng Nghiên Cứu Tiếp Theo)
-Từ chuỗi dữ liệu từ `NB07 v2` $\to$ `NB11` nổi lên **3 giới hạn mang tính hệ thống của góc nhìn hiện tại** (đóng băng feature `E2E-Spot` + tách rời 2 nhánh):
-1. **Bất đồng bộ mục tiêu tiền huấn luyện (`SoccerNet-v2` vs `SoccerNet-Caption`):**
-   * Trong `NB07 v2`, `PBR` quanh $t^*$ chỉ đạt **`1.054` (E2E)** và **`1.049` (Baidu)** — cực kỳ phẳng! Lý do là `E2E-Spot` được huấn luyện và đóng băng trên *SoccerNet-v2* (khoảnh khắc bóng chạm chân), trong khi nhãn `SoccerNet-Caption` gắn theo **lúc BLV nói** (có độ trễ vài giây và chứa các lớp phi thị giác như `time`, `funfact`, `attendance` vốn đạt `0.0%` ở `Final_A`). Điều này giải thích vì sao dù `E2E-Spot` từng đạt `66.73% Tight mAP` trên *SoccerNet-v2*, khi đóng băng chuyển sang *SoccerNet-Caption* thì `F1@5s` kẹt quanh `15.6%–16.4%`.
-   * 👉 **Góc nhìn mới 1:** Không đóng băng hoàn toàn `E2E-Spot`, mà mở khóa fine-tune / chèn **LoRA vào `Bi-GRU` và `RegNet-Y + GSM`** trực tiếp trên mục tiêu của `SoccerNet-Caption` (giải quyết tận gốc sự nhạy cảm ngắn hạn `0.48s` thay vì chỉ vá ở head `A3_k9`).
-2. **Bẫy lan truyền lỗi ở thiết kế tách rời (`Final_A` $\to$ `Event Prompt C2`):**
-   * `C2` nâng `Oracle CIDEr` lên `0.5110`, nhưng khi nhận nhãn dự đoán từ `Final_A` (`Prec@30s = 46.55%`, đúng nhãn `76.88%`) ở `final_full_50ep`, `CIDEr@30` rớt mạnh xuống `0.3485` — vì một nhãn sai (`whistle` $\to$ `substitution`) ép GPT-2 bịa sai hoàn toàn bối cảnh.
-   * 👉 **Góc nhìn mới 2:** Thay vì truyền **chuỗi nhãn cứng (`argmax` string)**, truyền **soft probability / continuous event embedding** từ Nhánh A (hoặc huấn luyện đồng thời Spotting + Captioning trên cùng bộ visual tokens) để GPT-2 biết mức độ bất định của Nhánh A.
-3. **Giới hạn của cửa sổ cô lập `30s` & khoảng trống bình luận (`60s–250s`):**
-   * Cả `NB09–NB11` đều xử lý từng cửa sổ `30s` độc lập không có trí nhớ về các câu đã nói trước đó (dẫn đến lỗi lặp 2 câu liền kề `5.21%` và lỗi nhầm hiệp đấu).
-   * 👉 **Góc nhìn mới 3:** Kết hợp bộ nhớ ngữ cảnh dài hạn (**Match-Aware Visual & Dialogue Memory**) và dữ liệu bình luận tự nhiên dày hơn (`SoccerNet-Echoes`) cho các pha bóng sống và khoảng lặng, phát triển tiếp từ nền tảng Zero-Retrain [`PIPELINE_BASELINE_DIEN_KHOANG_TRONG_V1.md`](../01_reasoning_and_logic_plans/PIPELINE_BASELINE_DIEN_KHOANG_TRONG_V1.md).
+#### 1.1. Tại sao ở Nhánh A (Action Spotting), `A3_k9` (`±1.92s`) thắng cả kiểu nhìn 1 frame (`A1/A2`) lẫn kiểu gộp `30s` (`A0`)?
+* **Tính chất gốc của E2E-Spot (`NB07/08 v2`):**
+  * Baidu trích xuất từ cửa sổ trượt `5 giây` nên mỗi vector tự nó đã mượt theo thời gian. Ngược lại, E2E-Spot trích xuất **từng `0.48 giây` một vector** (`2.0833 FPS`).
+  * Khi đo tốc độ biến đổi giữa 2 frame liên tiếp trong `NB08 v2`, đồ thị của E2E-Spot bị **dao động răng cưa lên xuống liên tục** (`FWHM = 0.0s`): một frame biến động mạnh, frame ngay sau lại dịu xuống.
+  * Khi thử gộp trung bình các frame trong khoảng ngắn **`±1.5 giây`** quanh tâm sự kiện (`NB07 v2`), khả năng phân loại 3 nhóm hành động tăng từ `0.6336` lên **`0.6522`**.
+* **Điều gì xảy ra khi đem vào thực nghiệm Nhánh A (`09_NB1`)?**
+  1. Nếu nhìn **quá hẹp (1 frame = `0.48s`)** như `A1` (`Linear`) và `A2` (`MLP`): Mô hình bị nhiễu bởi chính dao động răng cưa từng nửa giây đó, nên `Test a_mAP` chỉ đạt `0.1877 – 0.1890`.
+  2. Nếu nhìn **quá rộng (`30s` = `63 frames`)** như `A0` (`Q-Former 30s` kiểu DeLTA Lab): Giống như lấy kính lúp mờ quét cả 30 giây, đỉnh chính xác của một pha sút/thẻ phạt bị hòa tan vào bối cảnh xung quanh $\implies$ `Test a_mAP` tụt xuống `0.1648`, `a_mAP_tight` chỉ còn `0.0162`.
+  3. **`A3_k9` (`Conv1D kernel=9`, tương ứng `9 × 0.48s = 4.32s` tức `±1.92s` quanh tâm)** nằm đúng vào "điểm ngọt" `±1.5s` đã khai phá: đủ rộng để làm mượt răng cưa `0.48s`, nhưng đủ hẹp để giữ nguyên độ sắc nét của đỉnh sự kiện $\implies$ thắng áp đảo (`Val a_mAP = 0.2314`, `Test a_mAP = 0.2011`, `F1@30s = 0.5320`, gấp đôi `a_mAP_tight` của `A0`).
+
+#### 1.2. Tại sao phải có Adapter phi tuyến `V2` + Tiền huấn luyện `Stage 1 P3 (ITC)` mới hết Mode Collapse?
+* **Tính chất gốc của E2E-Spot (`NB07 v2`):**
+  * E2E-Spot **không thiếu thông tin** (nó thắng Baidu ở cả 4 bài kiểm tra phân loại tuyến tính). Nhưng mật độ thông tin của nó nén chặt gấp **4 lần** Baidu (`Eff Ratio = 58.59%` vs `14.65%`), các chiều là trạng thái ẩn của mạng `Bi-GRU`.
+  * Quan trọng hơn: E2E-Spot chỉ học từ ảnh tĩnh `ImageNet-1K` + bài toán định vị hành động, chứ không học từ kho ngữ nghĩa video lớn như Baidu (`Kinetics-400`, `IG-65M`). Vì vậy bản đồ sắp xếp sự kiện của E2E-Spot lệch xa Baidu (**`Linear CKA = 0.3510`**, riêng các pha quan trọng `high_impact` chỉ trùng **`0.2936`**).
+* **Điều gì xảy ra khi đem vào thực nghiệm Nhánh B (`00_B0` & `10_NB2`)?**
+  * Khi giữ nguyên kiểu DeLTA Lab cho Baidu (`B0_full`: chỉ dùng `Linear(736→768)` + `classifying` 15 lớp) hoặc **bỏ qua Stage 1 (`2B1_4_V2_P1_G1`)**: Các vector thị giác đi vào GPT-2 vẫn còn "nói tiếng động học Bi-GRU", quá xa lạ với không gian từ vựng tiếng Anh của GPT-2. Kết quả là GPT-2 **phớt lờ luôn tín hiệu video** và chỉ học thuộc lòng các câu bình luận phổ biến nhất $\implies$ **Mode Collapse nặng** (`Distinct_2` tụt xuống `0.0050` ở `B0_full` và `0.0084` ở `P1`, lặp câu `12.84%`).
+  * Khi nâng cấp lên **`Adapter V2`** (thêm nhánh phi tuyến `GELU` để gỡ rối không gian `Bi-GRU`) kết hợp **`Stage 1 P3`** (ép `Q-Former` học kéo `16` visual tokens lại gần vector ý nghĩa của câu bình luận thật từ `all-MiniLM-L6-v2` qua hàm mất mát đối lập `ITC`): Khoảng cách giữa *hình ảnh* và *ngôn ngữ* được thu hẹp trước khi chạm vào GPT-2 $\implies$ triệt tiêu Mode Collapse (`Distinct_2` tăng lên `0.0169–0.0178`, `Unique_Captions` tăng gấp nhiều lần).
+
+---
+
+### 2. Những điểm MÂU THUẪN / BẤT NGỜ so với dự đoán ban đầu & Giải mã nguyên nhân
+
+Khi đối chiếu kỹ giữa kết quả khai phá (`NB07/08`) và thực nghiệm model (`NB09/10`), có **4 kết quả đi ngược lại với suy đoán ban đầu**. Hiểu được 4 điểm này là chìa khóa để làm chủ logic dự án:
+
+#### 2.1. Bất ngờ 1: Tại sao `NB08 v2` kết luận cửa sổ tối ưu là `20s`, nhưng khi chạy `10_NB2` thì `T = 20s` lại thua thảm (`0.3387`), còn `T = 30s, M = 16` lại thắng?
+* **Hiện tượng vênh nhau:**
+  * Ở `NB08 v2` (`05_bao_cao...md`), khi quét độ dài cửa sổ `1s → 30s`, cửa sổ **`20s` (`43 frames`)** đạt đỉnh `Macro-F1 = 0.7363`, còn kéo dài ra **`30s` (`63 frames`)** thì bị tụt `-3.41%` xuống `0.7022`. Lúc đó ta đã dự đoán `T* = 20s` là cửa sổ tốt nhất.
+  * Nhưng khi đưa vào huấn luyện sinh câu (`10_NB2`, đợt `2B2`), kết quả lại đảo ngược:
+    * `T = 20s, M = 8`: `Val CIDEr = 0.3220`, `Test CIDEr = 0.3387` *(thấp nhất trong 4 độ dài!)*
+    * `T = 30s, M = 8`: `Val CIDEr = 0.3656`, `Test CIDEr = 0.3722`
+    * `T = 30s, M = 16`: `Val CIDEr = 0.3769`, `Test CIDEr = 0.3642` *(lặp thấp nhất `4.73%`, được chọn `B_top1`)*.
+* **Giải thích dễ hiểu (Tại sao lại có sự trái ngược này?):**
+  1. **Khác nhau về bộ gộp (`Mean+Max Pool` vs. `Q-Former Cross-Attention`):**
+     * Trong `NB08 v2`, để đo nhanh trên `346` mẫu, ta dùng cách đơn giản là **cộng trung bình và lấy max (`Mean + Max Pool`) toàn bộ các frame trong cửa sổ** rồi đưa vào bộ phân loại tuyến tính. Cách này đối xử với mọi frame như nhau: ở `30s`, `10 giây` rìa ngoài (`[-15,-10]` và `[+10,+15]`) thường dính sang pha bóng khác nên khi cộng trung bình vào sẽ **làm loãng tín hiệu chính** $\implies$ `30s` thua `20s`.
+     * Nhưng ở `10_NB2`, ta không dùng `Mean Pool` mà dùng **`Q-Former` (4 tầng Cross-Attention với `M = 16` queries)**. Mỗi query có thể **tự chú ý (attend) chọn lọc đúng những frame quan trọng** và bỏ qua những frame nhiễu ở rìa! Vì vậy `Q-Former` không bị hiệu ứng "loãng trung bình" như `NB08 v2`.
+  2. **Khác nhau về bản chất 2 bài toán (`Phân loại 3 nhóm` vs. `Viết 1 câu bình luận đầy đủ`):**
+     * Để *đoán nhãn* ("đây là pha bóng sống hay thẻ phạt"), chỉ cần nhìn quanh `20s` là đủ.
+     * Nhưng để *viết một câu bình luận hoàn chỉnh* (ví dụ: *"Cầu thủ A chuyền dài từ cánh phải, B băng vào đánh đầu nhưng thủ môn bay người đẩy bóng ra ngoài"*), mô hình cần thấy cả **pha dẫn nhập trước đó lẫn kết quả sau đó**. Thậm chí trong `NB07 v2` (`temporal_cka_30s`), độ tương đồng ngữ nghĩa giữa E2E-Spot và Baidu đạt đỉnh ở đoạn **`+5s` đến `+9s` sau mốc $t^*$** (`0.411–0.437`). Cửa sổ `30s` kèm **`M = 16` queries** cho phép `Q-Former` phân bổ nhiều token hơn để tóm tắt trọn vẹn cả chuỗi diễn biến trước–trong–sau pha bóng.
+
+#### 2.2. Bất ngờ 2: Tại sao chiến lược 2 pha `G2` (khóa GPT-2 trước rồi mới mở) lại không vượt trội so với mở khóa thẳng `G1`?
+* **Dự đoán ban đầu:** Vì E2E-Spot có `CKA = 0.3510` xa GPT-2, ta lo ngại nếu mở khóa GPT-2 ngay từ đầu (`G1`), GPT-2 sẽ lười không thèm học từ video mà tự tối ưu bằng ngôn ngữ (gây Mode Collapse). Do đó ta đặt giả thuyết `G2` (khóa cứng GPT-2 `4` epochs đầu để ép `Q-Former` phải học trước) sẽ an toàn hơn.
+* **Thực tế (`2B1`):** Khi đã có **Stage 1 (`P2` hoặc `P3`)**, `G1` đạt `Val CIDEr` cao hơn `G2` (`0.3438` vs `0.3273` ở `P2`; `0.3656` vs `0.3411` ở `P3`) và `val_loss` tụt sâu hơn nhiều (`0.355` vs `0.634`).
+* **Giải mã:** Chính **Stage 1 (`P3`) đã làm thay nhiệm vụ "làm quen" rồi**. Nhờ `P3` (Contrastive `ITC` + `15-cls`), đầu ra của `Q-Former` trước khi vào Stage 2 đã mang sẵn ý nghĩa câu bình luận. Khi đó, mở khóa cả 2 nhánh cùng học (`G1`, `lr = 5e-5`) giúp `Q-Former` và `GPT-2` khớp nhịp với nhau nhanh và mượt hơn; còn `G2` khóa GPT-2 lâu và hạ `lr_gpt` xuống `1e-5` làm GPT-2 thích nghi chậm hơn (dù giữ được `Unique_Captions` cao nhất: `1,207` câu ở `B_top3`).
+
+#### 2.3. Bất ngờ 3: Tại sao ở Nhánh A, `Focal Loss (L2)` có `Test a_mAP = 0.2201` cao nhất bảng nhưng lại thua `Weighted CE (L1)` ở `F1@30s` (`0.4851` vs `0.5320`)?
+* **Giải thích trực quan:**
+  * `a_mAP` là thước đo **xếp hạng (ranking)**: nó chỉ kiểm tra xem các điểm mô hình chấm điểm cao có nằm đúng vị trí sự kiện hơn các điểm chấm thấp không, bất kể điểm số tuyệt đối là `0.2` hay `0.8`. `Focal Loss` ép mô hình tập trung vào các ca khó/lớp hiếm nên **xếp hạng tốt nhất (`a_mAP = 0.2201`)**.
+  * Ngược lại, `F1@30s` và pipeline DVC thực tế phải **chọn 1 ngưỡng cắt cứng** (ví dụ `thresh = 0.30`: trên ngưỡng thì giữ lại sinh câu, dưới ngưỡng thì bỏ). `Focal Loss` làm phân phối xác suất đầu ra thay đổi và sinh quá nhiều điểm vượt ngưỡng (`127.5` spots/trận so với `95.4` của `L1_WCE` và `79.9` của Ground Truth), khiến tỷ lệ báo nhầm tăng và kéo `F1@30s` đi xuống.
+
+#### 2.4. Bất ngờ 4: Tại sao ở đợt `2B3`, tăng Learning Rate (`lr_vis`) + `label_smoothing` giúp `CIDEr` tăng lên (`Test 0.3813`) nhưng lại bị loại vì sập `Distinct-2`?
+* Khi tăng `lr_vis` lên gấp 2–4× (`1e-4` / `2e-4`) sau `Stage 1 P3`, các trọng số căn chỉnh tinh tế vừa học được ở `Stage 1` bị xáo trộn mạnh ở các bước đầu. Cộng thêm `label_smoothing` (`0.05–0.10`) làm mềm phân phối từ vựng, GPT-2 có xu hướng chọn những cụm từ an toàn, xuất hiện nhiều nhất để ăn điểm trùng lặp N-gram (`CIDEr` tăng giả tạo lên `0.3813`), nhưng **độ đa dạng từ vựng (`Distinct-2`) rớt xuống `0.0106 – 0.0115`** (dưới ngưỡng sàn `0.015`), tức là có dấu hiệu quay lại lặp khuôn mẫu.
+
+---
+
+### 3. Điểm Mù Cốt Lõi & Đề Xuất Góc Nhìn Mới (Cần Ghi Nhớ Cho Hướng Phát Triển Tiếp)
+
+Nếu lùi lại nhìn toàn bộ bức tranh từ `NB07 v2` $\to$ `NB11` (`final-full-50ep`), ta thấy **3 giới hạn lớn không nằm ở việc chỉnh thêm vài siêu tham số, mà nằm ở chính cách đặt bài toán & kiến trúc hiện tại**:
+
+1. **Giới hạn 1 — Dùng feature đóng băng từ bài toán khác (`SoccerNet-v2` $\neq$ `SoccerNet-Caption`):**
+   * *Bằng chứng:* Trong `NB07 v2`, tỷ số đỉnh biến động trên nền (`PBR`) quanh mốc $t^*$ của cả E2E-Spot (`1.054`) lẫn Baidu (`1.049`) đều gần như phẳng! Tại sao một mô hình Action Spotting sắc bén như E2E-Spot (`66.73% Tight mAP` trên *SoccerNet-v2*) khi sang *SoccerNet-Caption* lại chỉ đạt `F1@5s ~ 15.6%–16.4%`?
+   * *Nguyên nhân gốc:* Trọng số `E2E-Spot` (`checkpoint_088.pt`) được huấn luyện để bắt **khoảnh khắc động tác vật lý** (*SoccerNet-v2*), còn nhãn *SoccerNet-Caption* lại đánh dấu **thời điểm BLV cất tiếng nói** (chậm hơn động tác vài giây, và có tới hàng trăm câu phi thị giác như `time`, `funfact`, `attendance` mà `Final_A` đạt `0.0%` độ chính xác). Khi **đóng băng hoàn toàn** bộ trích xuất `736d`, mọi head phía sau (`A3_k9`, `Q-Former`) chỉ đang cố "vá" lại từ một vector vốn tối ưu cho bài toán khác.
+   * 👉 **Góc nhìn mới 1:** Thử nghiệm **mở khóa fine-tune hoặc gắn LoRA trực tiếp vào `Bi-GRU` / `RegNet-Y + GSM`** của E2E-Spot trên chính nhãn `SoccerNet-Caption`, thay vì trích offline rồi đóng băng cứng `736d`.
+
+2. **Giới hạn 2 — Bẫy truyền nhãn cứng (`Final_A` $\rightarrow$ `Event Prompt C2`):**
+   * *Bằng chứng:* Trên mốc & nhãn chuẩn 100% (`Oracle GT`), Event Prompt `C2` (`"[<label>]:"`) đẩy `CIDEr` vọt lên `0.4551 – 0.5110`. Nhưng khi chạy End-to-End thật ở `NB11` (`Final_A × branch_b_c2`), `CIDEr@30` tụt mạnh `-0.1066` xuống còn **`0.3485`** (thấp hơn cả bản không dùng nhãn `C1` ở `step3` là `0.3818`).
+   * *Nguyên nhân gốc:* Vì `Final_A` chỉ đúng nhãn `76.88%` trên các cặp khớp và có `Prec@30s = 46.55%`, mỗi lần Nhánh A đoán nhầm (ví dụ `whistle` $\to$ `substitution`), chuỗi chữ `"[substitution]:"` ép GPT-2 bịa ra một câu thay người hoàn toàn sai sự thật.
+   * 👉 **Góc nhìn mới 2:** Bỏ kiểu mồi **chữ cứng (`argmax` string)**; thay bằng **Soft Conditioning** (truyền vector phân phối xác suất 15 lớp hoặc embedding ẩn liên tục từ Nhánh A) hoặc huấn luyện **Multi-task chung 1 bộ visual tokens** cho cả Spotting và Captioning để GPT-2 tự cảm nhận độ chắc chắn của sự kiện.
+
+3. **Giới hạn 3 — Cô lập từng cửa sổ `30s` & Không có trí nhớ trận đấu:**
+   * *Bằng chứng:* Mọi mô hình `NB09–NB11` đều cắt từng lát `30s` độc lập rồi ném vào GPT-2, không hề biết trước đó 10 giây BLV đã nói gì hay đang ở Hiệp 1 hay Hiệp 2. Hệ quả là vẫn còn `5.21%` lặp câu liền kề, lỗi nhầm `"second half"` ở Hiệp 1, và bỏ trống `29.82%` khoảng lặng `> 60s`.
+   * 👉 **Góc nhìn mới 3:** Chuyển từ bài toán *"bình luận từng clip rời rạc"* sang *"bình luận dòng chảy trận đấu liên tục"* — kết hợp **trí nhớ câu trước + trạng thái hiệp đấu** (Dialogue/Match Memory) và nguồn dữ liệu bình luận tự nhiên dày hơn (`SoccerNet-Echoes`) phát triển tiếp từ nền tảng Zero-Retrain [`PIPELINE_BASELINE_DIEN_KHOANG_TRONG_V1.md`](../01_reasoning_and_logic_plans/PIPELINE_BASELINE_DIEN_KHOANG_TRONG_V1.md).

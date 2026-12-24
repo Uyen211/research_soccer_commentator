@@ -19,6 +19,11 @@ Bài toán SoccerNet-Caption hoàn toàn không dùng 17 nhãn hành động ph�
 * **`injury` (Chấn thương)**: 1,28% (471 câu).
 * **Các nhãn phụ còn lại**: `penalty`, `r-card`, `funfact`, `attendance`, `penalty-missed`, `yr-card`, `soccer-ball-own` (mỗi loại dưới 0,7%).
 
+> **Lưu ý quan trọng (15 nhãn thô vs. 13 lớp chuẩn `SoccerNet` SDK):**
+> Tuy file `Labels-caption.json` thô có **15** chuỗi nhãn, hàm chính thức `getMetaDataTask("caption", "SoccerNet", 2)` của thư viện `SoccerNet` (được **DeLTA Lab gốc** trong `dataset.py` và toàn bộ các notebook của dự án sử dụng) chỉ giữ **13 lớp**:
+> `{'corner': 0, 'substitution': 1, 'y-card': 2, 'whistle': 3, 'soccer-ball': 4, 'injury': 5, 'penalty': 6, 'yr-card': 7, 'r-card': 8, 'soccer-ball-own': 9, 'penalty-missed': 10, '': 11, 'comments': 12}`.
+> Trong đó **3 nhãn phi thị giác/bên lề** (`time` 732, `funfact` 247, `attendance` 223 — tổng `1.202 / 36.894 ≈ 3,26%`) bị loại khỏi từ điển spotting, và `'comments'` (index `12`, `0` mẫu thực tế) là lớp giữ chỗ của SDK. Mọi bước train & eval đều dùng thống nhất chuẩn **13 lớp** này để so sánh trực tiếp với DeLTA Lab.
+
 ### 2. Ý nghĩa sống còn của nhãn rỗng `""`
 Trước đây, chúng ta ngỡ rằng các câu có nhãn rỗng `""` là "bóng chết vô nghĩa" và dự định loại bỏ chúng. Tuy nhiên, khi đối chiếu trực tiếp vào file kết quả thực tế của Quán quân DeLTA Lab Baidu (tại [results_dense_captioning.json](../../../01_baselines/02_deltalab_baidu/result2/deltalab_gpt2/results_dense_captioning_test/england_epl/2014-2015/2015-05-17 - 18-00 Manchester United 1 - 1 Arsenal/results_dense_captioning.json)), chúng ta phát hiện:
 

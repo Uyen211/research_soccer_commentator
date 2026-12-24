@@ -88,3 +88,12 @@ Tài liệu này ghi lại **toàn bộ tiến trình thực hiện dự án the
 ### Giai đoạn 7: Tái Cấu Trúc Toàn Bộ Kho Lưu Trữ (`00 → 99`)
 * **Việc đã làm:** Sắp xếp lại toàn bộ repo theo trật tự tuần tự (`00_docs`, `01_baselines`, `02_e2e_spot_dvc`, `03_experiments_and_results`, `99_archive`), đưa nhật ký lên cấp dự án (`00_docs/05_activity_logs/`), tách riêng di sản lỗi `v1–v6` có `README.md` cảnh báo ở từng thư mục con, và chuyển toàn bộ link sang dạng tương đối.
 * **Bằng chứng liên kết:** [`2026-12-15_tai_cau_truc_toan_bo_du_an.md`](../05_activity_logs/2026-12-15_tai_cau_truc_toan_bo_du_an.md).
+
+---
+
+### Giai đoạn 8: Đánh Giá Toàn Diện Full DVC V2, Vẽ Sơ Đồ Kiến Trúc & Tổng Kết Báo Cáo
+* **Việc đã làm:** Đồng bộ kết quả từ GitHub Release `v2-full-dvc` (`98` trận Test, `1` trận streaming full), kiểm toán chi tiết chất lượng Spotting, Captioning, Gap-Fill V2 và độ trễ; vẽ sơ đồ kiến trúc đối chiếu giữa **DeLTA Lab gốc** và **Full DVC V2**; tổng hợp báo cáo ngắn gọn (~2 trang) và xuất bản `.docx`.
+* **Bằng chứng liên kết:**
+  * Báo cáo tổng kết: [`BAO_CAO_TONG_KET_NGHIEN_CUU_E2ESPOT_DVC.md`](../04_architecture_and_eval/03_final_reports_and_reviews/BAO_CAO_TONG_KET_NGHIEN_CUU_E2ESPOT_DVC.md) ([`.docx`](../04_architecture_and_eval/03_final_reports_and_reviews/BAO_CAO_TONG_KET_NGHIEN_CUU_E2ESPOT_DVC.docx))
+  * Sơ đồ kiến trúc: [`deltalab_original_architecture.png`](../04_architecture_and_eval/03_final_reports_and_reviews/deltalab_original_architecture.png), [`full_dvc_v2_architecture.png`](../04_architecture_and_eval/03_final_reports_and_reviews/full_dvc_v2_architecture.png)
+  * Nhật ký: [`2026-12-18_tong_ket_bao_cao_va_so_do_kien_truc_v2.md`](../05_activity_logs/2026-12-18_tong_ket_bao_cao_va_so_do_kien_truc_v2.md).

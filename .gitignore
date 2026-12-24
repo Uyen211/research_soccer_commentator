@@ -64,9 +64,11 @@ videos/
 
 # Heavy Machine Learning Model Checkpoints (>50MB/100MB)
 *.pth.tar
-**/models/*.pth.tar
-**/models/*.tar
-**/models/*.pth
-**/models/*.pt
-**/models/*.bin
+*.pth
+*.pt
+*.tar
+*.ckpt
+*.safetensors
+*.bin
+
 
